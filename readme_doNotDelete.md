@@ -626,3 +626,223 @@ node app/utils/appflowgeneratorAI/Commands/8.0.14.1.userStoriesAssestment.js
   -c 4096 \
   -n 10 \
   -p "Reply with OK."
+
+
+
+
+  --metal 
+  cpu 
+  apple@Rizwans-MacBook-Pro llama-metal-inkling2 % LLAMA_ARG_CTX_CHECKPOINTS=0 \
+LLAMA_ARG_CHECKPOINT_EVERY_NT=-1 \
+./build/bin/llama-cli \
+  -hf ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF \
+  --fit off \
+  --single-turn \
+  -c 4096 \
+  -n 100 \
+  -p 'Return only JSON: {"status":"ok"}'
+
+
+METAL GPU
+
+LLAMA_ARG_CTX_CHECKPOINTS=0 \
+LLAMA_ARG_CHECKPOINT_EVERY_NT=-1 \
+./build/bin/llama-cli \
+  -v \
+  -hf ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF \
+  -ngl 4 \
+  --device MTL0 \
+  --fit off \
+  --single-turn \
+  -c 4096 \
+  -n 20 \
+  -p 'Return only JSON: {"status":"ok"}'
+
+
+  --- to get ETA 
+
+{ time (
+  LLAMA_ARG_CTX_CHECKPOINTS=0 \
+  LLAMA_ARG_CHECKPOINT_EVERY_NT=-1 \
+  /Users/apple/Documents/Projects/fastify/llama-metal-inkling2/build/bin/llama-cli \
+    -hf ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF \
+    -ngl 4 \
+    --device MTL0 \
+    --fit off \
+    --single-turn \
+    --reasoning off \
+    -c 4096 \
+    -n 1 \
+    -b 128 \
+    -ub 128 \
+    -t 8 \
+    --verbose \
+    -f "app/utils/appflowgeneratorAI/promptFile/pass1_discovery_1798461229840.txt"
+); } 2>&1 | awk '
+  /"timings":\{/ {
+    match($0, /"timings":\{[^}]+\}/)
+    last_timing = "{" substr($0, RSTART, RLENGTH) "}"
+  }
+  /cpu .* total$/ {
+    last_total = $0
+  }
+  END {
+    if (last_timing != "") print last_timing
+    if (last_total != "")  print last_total
+  }
+'
+
+
+output sample
+get 
+"timings":{"cache_n":0,"prompt_n":1684,"prompt_ms":191713.021,"prompt_per_token_ms":113.8438366983373,"prompt_per_second":8.78396256663234,"predicted_n":1,"predicted_ms":0.001,"predicted_per_token_ms":0.0,"predicted_per_second":0.0}}}
+and the extrapolate 
+
+--then add values from above  
+  wc -c < "app/utils/appflowgeneratorAI/promptFile/pass1_discovery_1798461229840.txt" | awk '{
+  load_overhead = 19
+  prompt_tokens = $1 / 4
+  prompt_speed  = 8.57
+
+  # Estimated generation speed (~40% of prompt_speed) & target output tokens:
+  gen_speed     = 3.4
+  output_tokens = 6500        # Change this to your expected JSON output length
+
+  prompt_eta = prompt_tokens / prompt_speed
+  gen_eta    = output_tokens / gen_speed
+  total_eta  = load_overhead + prompt_eta + gen_eta
+
+  printf "Est. Prompt Tokens: %.0f\n", prompt_tokens
+  printf "Prompt ETA:         %.1f seconds\n", prompt_eta
+  printf "Generation ETA:     %.1f seconds\n", gen_eta
+  printf "Total Full ETA:     %d minutes %02d seconds\n", int(total_eta/60), int(total_eta%60)
+}'
+
+
+---combine baiscally to get ETA 
+PROMPT_FILE="app/utils/appflowgeneratorAI/promptFile/pass1_discovery_1798461229840.txt"
+
+{ time (
+  LLAMA_ARG_CTX_CHECKPOINTS=0 \
+  LLAMA_ARG_CHECKPOINT_EVERY_NT=-1 \
+  /Users/apple/Documents/Projects/fastify/llama-metal-inkling2/build/bin/llama-cli \
+    -hf ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF \
+    -ngl 4 \
+    --device MTL0 \
+    --fit off \
+    --single-turn \
+    --reasoning off \
+    -c 4096 \
+    -n 1 \
+    -b 128 \
+    -ub 128 \
+    -t 8 \
+    --verbose \
+    -f "$PROMPT_FILE"
+); } 2>&1 | awk -v file_chars="$(wc -c < "$PROMPT_FILE")" '
+  /"timings":\{/ {
+    match($0, /"prompt_ms":[0-9.]+/)
+    prompt_ms = substr($0, RSTART + 12, RLENGTH - 12) + 0
+
+    match($0, /"prompt_per_second":[0-9.]+/)
+    prompt_speed = substr($0, RSTART + 20, RLENGTH - 20) + 0
+  }
+  /cpu .* total$/ {
+    # Extract total wall time at the end (e.g., "3:28.02 total" or "45.12 total")
+    match($0, /[0-9:.]+ total$/)
+    time_str = substr($0, RSTART, RLENGTH - 6)
+    n = split(time_str, t, ":")
+    if (n == 3)      wall_sec = (t[1] * 3600) + (t[2] * 60) + t[3]
+    else if (n == 2) wall_sec = (t[1] * 60) + t[2]
+    else             wall_sec = t[1] + 0
+  }
+  END {
+    if (prompt_speed <= 0) {
+      print "Error: Could not extract timings from llama-cli output."
+      exit 1
+    }
+
+    load_overhead = wall_sec - (prompt_ms / 1000)
+    if (load_overhead < 0) load_overhead = 0
+
+    prompt_tokens = file_chars / 4
+    gen_speed     = prompt_speed * 0.40   # ~40% of measured prompt_speed
+    output_tokens = 12288                  # Expected JSON output length
+
+    prompt_eta = prompt_tokens / prompt_speed
+    gen_eta    = output_tokens / gen_speed
+    total_eta  = load_overhead + prompt_eta + gen_eta
+
+    printf "Measured Load Overhead: %.1f seconds\n", load_overhead
+    printf "Measured Prompt Speed:  %.2f t/s\n", prompt_speed
+    printf "Est. Gen Speed (40%%):   %.2f t/s\n", gen_speed
+    printf "----------------------------------------\n"
+    printf "Est. Prompt Tokens:     %.0f\n", prompt_tokens
+    printf "Prompt ETA:             %.1f seconds\n", prompt_eta
+    printf "Generation ETA:         %.1f seconds\n", gen_eta
+    printf "Total Full ETA:         %d minutes %02d seconds\n", int(total_eta/60), int(total_eta%60)
+  }
+'
+
+
+------non metal 
+PROMPT_FILE="app/utils/appflowgeneratorAI/promptFile/pass1_discovery_1798461229840.txt"
+
+{ time (
+  LLAMA_ARG_CTX_CHECKPOINTS=0 \
+  LLAMA_ARG_CHECKPOINT_EVERY_NT=-1 \
+  /usr/local/bin/llama-cli \
+    -hf unsloth/Qwen3.5-9B-GGUF \
+    --single-turn \
+    --reasoning off \
+    -c 4096 \
+    -n 1 \
+    -b 128 \
+    -ub 128 \
+    -t 8 \
+    --verbose \
+    -f "$PROMPT_FILE"
+); } 2>&1 | awk -v file_chars="$(wc -c < "$PROMPT_FILE")" '
+  /"timings":\{/ {
+    match($0, /"prompt_ms":[0-9.]+/)
+    prompt_ms = substr($0, RSTART + 12, RLENGTH - 12) + 0
+
+    match($0, /"prompt_per_second":[0-9.]+/)
+    prompt_speed = substr($0, RSTART + 20, RLENGTH - 20) + 0
+  }
+  /cpu .* total$/ {
+    # Extract total wall time at the end (e.g., "3:28.02 total" or "45.12 total")
+    match($0, /[0-9:.]+ total$/)
+    time_str = substr($0, RSTART, RLENGTH - 6)
+    n = split(time_str, t, ":")
+    if (n == 3)      wall_sec = (t[1] * 3600) + (t[2] * 60) + t[3]
+    else if (n == 2) wall_sec = (t[1] * 60) + t[2]
+    else             wall_sec = t[1] + 0
+  }
+  END {
+    if (prompt_speed <= 0) {
+      print "Error: Could not extract timings from llama-cli output."
+      exit 1
+    }
+
+    load_overhead = wall_sec - (prompt_ms / 1000)
+    if (load_overhead < 0) load_overhead = 0
+
+    prompt_tokens = file_chars / 4
+    gen_speed     = prompt_speed * 0.40   # ~40% of measured prompt_speed
+    output_tokens = 12288                  # Expected JSON output length
+
+    prompt_eta = prompt_tokens / prompt_speed
+    gen_eta    = output_tokens / gen_speed
+    total_eta  = load_overhead + prompt_eta + gen_eta
+
+    printf "Measured Load Overhead: %.1f seconds\n", load_overhead
+    printf "Measured Prompt Speed:  %.2f t/s\n", prompt_speed
+    printf "Est. Gen Speed (40%%):   %.2f t/s\n", gen_speed
+    printf "----------------------------------------\n"
+    printf "Est. Prompt Tokens:     %.0f\n", prompt_tokens
+    printf "Prompt ETA:             %.1f seconds\n", prompt_eta
+    printf "Generation ETA:         %.1f seconds\n", gen_eta
+    printf "Total Full ETA:         %d minutes %02d seconds\n", int(total_eta/60), int(total_eta%60)
+  }
+'
