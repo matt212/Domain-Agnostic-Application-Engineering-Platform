@@ -917,107 +917,106 @@ PROMPT_FILE="app/utils/appflowgeneratorAI/promptFile/pass1_discovery_17984612298
 
 
 
-DEBUG 
-
-
+------------ETA WITH METAL AND QWEN.-----
 
 PROMPT_FILE="app/utils/appflowgeneratorAI/promptFile/pass1_discovery_1798461229840.txt"
-OUTPUT_TOKENS=12288
-{ time (
-  LLAMA_ARG_CTX_CHECKPOINTS=0 \
-  LLAMA_ARG_CHECKPOINT_EVERY_NT=-1 \
-  /Users/apple/Documents/Projects/fastify/llama-metal-inkling2/build/bin/llama-cli \
-    -hf unsloth/Qwen3.5-9B-GGUF \
-    -ngl 4 \
-    --device MTL0 \
-    --fit off \
-    --single-turn \
-    --reasoning off \
-    -c 4096 \
-    -n 100 \
-    -b 128 \
-    -ub 128 \
-    -t 8 \
-    --verbose \
-    -f "$PROMPT_FILE"
-); } 2>&1 | 
-awk '
-/Prompt:|Generation:/ {
-    print "RAW MATCH: [" $0 "]"
 
-    line = $0
-    sub(/^.*Generation: /, "", line)
-    sub(/ t\/s.*$/, "", line)
+CONTEXT_WINDOW_SIZE=12288
+BATCH_SIZE=12288
+BENCHMARK_TOKENS=100
+TARGET_OUTPUT_TOKENS=3072
 
-    print "EXTRACTED: [" line "]"
-    print "NUMERIC:   [" line+0 "]"
-}
-'
+{
+  /usr/bin/time -p env \
+    LLAMA_ARG_CTX_CHECKPOINTS=0 \
+    LLAMA_ARG_CHECKPOINT_EVERY_NT=-1 \
+    /Users/apple/Documents/Projects/fastify/llama-metal-inkling2/build/bin/llama-cli \
+      -hf unsloth/Qwen3.5-9B-GGUF \
+      -ngl 4 \
+      --device MTL0 \
+      --single-turn \
+      --reasoning off \
+      -c "$CONTEXT_WINDOW_SIZE" \
+      -n "$BENCHMARK_TOKENS" \
+      -b "$BATCH_SIZE" \
+      -t 8 \
+      --verbose \
+      -f "$PROMPT_FILE"
+} 2>&1 | awk \
+  -v output_tokens="$TARGET_OUTPUT_TOKENS" '
 
+  /"cache_n":[0-9]+/ {
+    match($0, /"cache_n":[0-9]+/)
+    cache_tokens = substr($0, RSTART + 10, RLENGTH - 10) + 0
+  }
 
-
-
-awk -v output_tokens="$OUTPUT_TOKENS" '
-  /"timings":\{/ {
+  /"prompt_n":[0-9]+/ {
     match($0, /"prompt_n":[0-9]+/)
     prompt_tokens = substr($0, RSTART + 11, RLENGTH - 11) + 0
+  }
 
+  /"prompt_ms":[0-9.]+/ {
     match($0, /"prompt_ms":[0-9.]+/)
     prompt_ms = substr($0, RSTART + 12, RLENGTH - 12) + 0
+  }
 
+  /"prompt_per_second":[0-9.]+/ {
     match($0, /"prompt_per_second":[0-9.]+/)
     prompt_speed = substr($0, RSTART + 20, RLENGTH - 20) + 0
+  }
 
+  /"predicted_n":[0-9]+/ {
     match($0, /"predicted_n":[0-9]+/)
-    generated_tokens = substr($0, RSTART + 13, RLENGTH - 13) + 0
+    generated_tokens = substr($0, RSTART + 14, RLENGTH - 14) + 0
+  }
 
+  /"predicted_ms":[0-9.]+/ {
     match($0, /"predicted_ms":[0-9.]+/)
     generation_ms = substr($0, RSTART + 15, RLENGTH - 15) + 0
+  }
 
+  /"predicted_per_second":[0-9.]+/ {
     match($0, /"predicted_per_second":[0-9.]+/)
     gen_speed = substr($0, RSTART + 23, RLENGTH - 23) + 0
   }
 
-  /cpu .* total$/ {
-    match($0, /[0-9:.]+ total$/)
-    time_str = substr($0, RSTART, RLENGTH - 6)
-    n = split(time_str, t, ":")
-
-    if (n == 3)      wall_sec = t[1]*3600 + t[2]*60 + t[3]
-    else if (n == 2) wall_sec = t[1]*60 + t[2]
-    else             wall_sec = t[1] + 0
+  /^[[:space:]]*real[[:space:]]/ {
+    wall_sec = $2 + 0
   }
 
   END {
-    if (prompt_speed <= 0 || prompt_tokens <= 0) {
-      print "ERROR: Could not extract actual prompt timings."
+    if (prompt_tokens <= 0 || prompt_speed <= 0 ||
+        generated_tokens <= 0 || gen_speed <= 0) {
+      print "\nERROR: Missing timing statistics."
       exit 1
     }
 
-    if (gen_speed <= 0 || generated_tokens <= 0 || generation_ms <= 0) {
-      print "ERROR: Could not extract actual generation timings."
-      print "One-token generation measurement may be too short."
-      exit 1
-    }
+    actual_prompt_tokens = prompt_tokens + cache_tokens
+    prompt_time = prompt_ms / 1000
+    generation_time = generation_ms / 1000
 
-    load_overhead = wall_sec - (prompt_ms/1000) - (generation_ms/1000)
-    if (load_overhead < 0) load_overhead = 0
+    overhead = wall_sec - prompt_time - generation_time
+    if (overhead < 0) overhead = 0
 
-    prompt_eta = prompt_tokens / prompt_speed
-    gen_eta = output_tokens / gen_speed
-    total_eta = load_overhead + prompt_eta + gen_eta
+    projected_generation_time = output_tokens / gen_speed
+    projected_total_time = prompt_time + overhead + projected_generation_time
 
-    printf "\n========== MEASURED INFERENCE ETA ==========\n"
-    printf "Actual Prompt Tokens:       %d\n", prompt_tokens
-    printf "Actual Generated Tokens:    %d\n", generated_tokens
-    printf "Measured Prompt Speed:      %.2f t/s\n", prompt_speed
-    printf "Measured Generation Speed:  %.2f t/s\n", gen_speed
-    printf "Measured Load Overhead:     %.1f seconds\n", load_overhead
-    printf "--------------------------------------------\n"
-    printf "Prompt ETA:                 %.1f seconds\n", prompt_eta
-    printf "Generation ETA:             %.1f seconds\n", gen_eta
-    printf "Total Full ETA:             %d minutes %02d seconds\n", int(total_eta/60), int(total_eta%60)
-    printf "============================================\n"
+    printf "\n========== NODE.JS-MATCHED BENCHMARK ==========\n"
+    printf "Context Window:              %d\n", 12288
+    printf "Batch Size:                  %d\n", 12288
+    printf "Benchmark Output:            %d\n", generated_tokens
+    printf "Actual Prompt Tokens:        %d\n", actual_prompt_tokens
+    printf "Prompt Speed:                %.2f tokens/sec\n", prompt_speed
+    printf "Generation Speed:            %.2f tokens/sec\n", gen_speed
+
+    printf "\n========== PROJECTED FULL RUN ================\n"
+    printf "Target Output Tokens:        %d\n", output_tokens
+    printf "Projected Generation Time:   %.1f seconds\n", projected_generation_time
+    printf "Projected Total Time:        %d minutes %02d seconds\n", int(projected_total_time/60), int(projected_total_time%60)
+    printf "==============================================\n"
   }
 '
+
+
+
 

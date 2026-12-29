@@ -17,8 +17,8 @@ let CONFIG = {
   MODEL: {
    // EXEC_BINARY: 'llama-cli',//NON METAL
     EXEC_BINARY: '/Users/apple/Documents/Projects/fastify/llama-metal-inkling2/build/bin/llama-cli',
-    //IDENTIFIER: 'ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF',
-    IDENTIFIER: 'unsloth/Qwen3.5-9B-GGUF',
+   // IDENTIFIER: 'ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF',
+   IDENTIFIER: 'unsloth/Qwen3.5-9B-GGUF',
    // IDENTIFIER: 'unsloth/Qwen3.5-9B-MTP-GGUF',
     
 NGL: '4',
@@ -30,6 +30,7 @@ NGL: '4',
 //    NGL: '0',
     MAX_TOKENS: '12288',         
     BATCH_SIZE: '12288', 
+    MAX_GENERATION_TOKENS: '3072',
     THREADS: '8',       
     REASONING_MODE: 'off'
   },
@@ -263,7 +264,8 @@ Return raw JSON only. The first character must be { and the last character must 
       //for metal
       // end here
       '--log-disable', 
-      '-n', CONFIG.MODEL.MAX_TOKENS,
+     // '-n', CONFIG.MODEL.MAX_TOKENS,
+      '-n', CONFIG.MODEL.MAX_GENERATION_TOKENS,
       '-f', promptTmpPath1,
        '-o', finalTargetFilePath 
     ];
