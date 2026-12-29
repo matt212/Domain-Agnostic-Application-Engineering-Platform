@@ -264,8 +264,8 @@ Return raw JSON only. The first character must be { and the last character must 
       //for metal
       // end here
       '--log-disable', 
-     // '-n', CONFIG.MODEL.MAX_TOKENS,
-      '-n', CONFIG.MODEL.MAX_GENERATION_TOKENS,
+      '-n', CONFIG.MODEL.MAX_TOKENS,
+     // '-n', CONFIG.MODEL.MAX_GENERATION_TOKENS,
       '-f', promptTmpPath1,
        '-o', finalTargetFilePath 
     ];
