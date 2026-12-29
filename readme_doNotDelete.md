@@ -785,6 +785,74 @@ PROMPT_FILE="app/utils/appflowgeneratorAI/promptFile/pass1_discovery_17984612298
 '
 
 
+--metal with qwen 
+
+PROMPT_FILE="app/utils/appflowgeneratorAI/promptFile/pass1_discovery_1798461229840.txt"
+
+{ time (
+  LLAMA_ARG_CTX_CHECKPOINTS=0 \
+  LLAMA_ARG_CHECKPOINT_EVERY_NT=-1 \
+  /Users/apple/Documents/Projects/fastify/llama-metal-inkling2/build/bin/llama-cli \
+    -hf unsloth/Qwen3.5-9B-GGUF  \
+    -ngl 4 \
+    --device MTL0 \
+    --fit off \
+    --single-turn \
+    --reasoning off \
+    -c 4096 \
+    -n 1 \
+    -b 128 \
+    -ub 128 \
+    -t 8 \
+    --verbose \
+    -f "$PROMPT_FILE"
+); } 2>&1 | awk -v file_chars="$(wc -c < "$PROMPT_FILE")" '
+  /"timings":\{/ {
+    match($0, /"prompt_ms":[0-9.]+/)
+    prompt_ms = substr($0, RSTART + 12, RLENGTH - 12) + 0
+
+    match($0, /"prompt_per_second":[0-9.]+/)
+    prompt_speed = substr($0, RSTART + 20, RLENGTH - 20) + 0
+  }
+  /cpu .* total$/ {
+    # Extract total wall time at the end (e.g., "3:28.02 total" or "45.12 total")
+    match($0, /[0-9:.]+ total$/)
+    time_str = substr($0, RSTART, RLENGTH - 6)
+    n = split(time_str, t, ":")
+    if (n == 3)      wall_sec = (t[1] * 3600) + (t[2] * 60) + t[3]
+    else if (n == 2) wall_sec = (t[1] * 60) + t[2]
+    else             wall_sec = t[1] + 0
+  }
+  END {
+    if (prompt_speed <= 0) {
+      print "Error: Could not extract timings from llama-cli output."
+      exit 1
+    }
+
+    load_overhead = wall_sec - (prompt_ms / 1000)
+    if (load_overhead < 0) load_overhead = 0
+
+    prompt_tokens = file_chars / 4
+    gen_speed     = prompt_speed * 0.40   # ~40% of measured prompt_speed
+    output_tokens = 12288                  # Expected JSON output length
+
+    prompt_eta = prompt_tokens / prompt_speed
+    gen_eta    = output_tokens / gen_speed
+    total_eta  = load_overhead + prompt_eta + gen_eta
+
+    printf "Measured Load Overhead: %.1f seconds\n", load_overhead
+    printf "Measured Prompt Speed:  %.2f t/s\n", prompt_speed
+    printf "Est. Gen Speed (40%%):   %.2f t/s\n", gen_speed
+    printf "----------------------------------------\n"
+    printf "Est. Prompt Tokens:     %.0f\n", prompt_tokens
+    printf "Prompt ETA:             %.1f seconds\n", prompt_eta
+    printf "Generation ETA:         %.1f seconds\n", gen_eta
+    printf "Total Full ETA:         %d minutes %02d seconds\n", int(total_eta/60), int(total_eta%60)
+  }
+'
+
+
+
 ------non metal 
 PROMPT_FILE="app/utils/appflowgeneratorAI/promptFile/pass1_discovery_1798461229840.txt"
 
@@ -846,3 +914,110 @@ PROMPT_FILE="app/utils/appflowgeneratorAI/promptFile/pass1_discovery_17984612298
     printf "Total Full ETA:         %d minutes %02d seconds\n", int(total_eta/60), int(total_eta%60)
   }
 '
+
+
+
+DEBUG 
+
+
+
+PROMPT_FILE="app/utils/appflowgeneratorAI/promptFile/pass1_discovery_1798461229840.txt"
+OUTPUT_TOKENS=12288
+{ time (
+  LLAMA_ARG_CTX_CHECKPOINTS=0 \
+  LLAMA_ARG_CHECKPOINT_EVERY_NT=-1 \
+  /Users/apple/Documents/Projects/fastify/llama-metal-inkling2/build/bin/llama-cli \
+    -hf unsloth/Qwen3.5-9B-GGUF \
+    -ngl 4 \
+    --device MTL0 \
+    --fit off \
+    --single-turn \
+    --reasoning off \
+    -c 4096 \
+    -n 100 \
+    -b 128 \
+    -ub 128 \
+    -t 8 \
+    --verbose \
+    -f "$PROMPT_FILE"
+); } 2>&1 | 
+awk '
+/Prompt:|Generation:/ {
+    print "RAW MATCH: [" $0 "]"
+
+    line = $0
+    sub(/^.*Generation: /, "", line)
+    sub(/ t\/s.*$/, "", line)
+
+    print "EXTRACTED: [" line "]"
+    print "NUMERIC:   [" line+0 "]"
+}
+'
+
+
+
+
+awk -v output_tokens="$OUTPUT_TOKENS" '
+  /"timings":\{/ {
+    match($0, /"prompt_n":[0-9]+/)
+    prompt_tokens = substr($0, RSTART + 11, RLENGTH - 11) + 0
+
+    match($0, /"prompt_ms":[0-9.]+/)
+    prompt_ms = substr($0, RSTART + 12, RLENGTH - 12) + 0
+
+    match($0, /"prompt_per_second":[0-9.]+/)
+    prompt_speed = substr($0, RSTART + 20, RLENGTH - 20) + 0
+
+    match($0, /"predicted_n":[0-9]+/)
+    generated_tokens = substr($0, RSTART + 13, RLENGTH - 13) + 0
+
+    match($0, /"predicted_ms":[0-9.]+/)
+    generation_ms = substr($0, RSTART + 15, RLENGTH - 15) + 0
+
+    match($0, /"predicted_per_second":[0-9.]+/)
+    gen_speed = substr($0, RSTART + 23, RLENGTH - 23) + 0
+  }
+
+  /cpu .* total$/ {
+    match($0, /[0-9:.]+ total$/)
+    time_str = substr($0, RSTART, RLENGTH - 6)
+    n = split(time_str, t, ":")
+
+    if (n == 3)      wall_sec = t[1]*3600 + t[2]*60 + t[3]
+    else if (n == 2) wall_sec = t[1]*60 + t[2]
+    else             wall_sec = t[1] + 0
+  }
+
+  END {
+    if (prompt_speed <= 0 || prompt_tokens <= 0) {
+      print "ERROR: Could not extract actual prompt timings."
+      exit 1
+    }
+
+    if (gen_speed <= 0 || generated_tokens <= 0 || generation_ms <= 0) {
+      print "ERROR: Could not extract actual generation timings."
+      print "One-token generation measurement may be too short."
+      exit 1
+    }
+
+    load_overhead = wall_sec - (prompt_ms/1000) - (generation_ms/1000)
+    if (load_overhead < 0) load_overhead = 0
+
+    prompt_eta = prompt_tokens / prompt_speed
+    gen_eta = output_tokens / gen_speed
+    total_eta = load_overhead + prompt_eta + gen_eta
+
+    printf "\n========== MEASURED INFERENCE ETA ==========\n"
+    printf "Actual Prompt Tokens:       %d\n", prompt_tokens
+    printf "Actual Generated Tokens:    %d\n", generated_tokens
+    printf "Measured Prompt Speed:      %.2f t/s\n", prompt_speed
+    printf "Measured Generation Speed:  %.2f t/s\n", gen_speed
+    printf "Measured Load Overhead:     %.1f seconds\n", load_overhead
+    printf "--------------------------------------------\n"
+    printf "Prompt ETA:                 %.1f seconds\n", prompt_eta
+    printf "Generation ETA:             %.1f seconds\n", gen_eta
+    printf "Total Full ETA:             %d minutes %02d seconds\n", int(total_eta/60), int(total_eta%60)
+    printf "============================================\n"
+  }
+'
+
