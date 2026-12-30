@@ -1,0 +1,27 @@
+
+Analyze the supplied business context as a senior business analyst, domain specialist, process architect, and business authorization designer.
+
+Domain: undefined
+Niche: undefined
+Business discovery data: false
+
+Discover justified business actors using the supplied Domain, Niche, and business discovery data.
+
+Identify distinct, realistic actors that are explicitly represented or reasonably inferred from the business context. Use domain knowledge to interpret their business participation, responsibilities, and expected outcomes without hardcoding industry-specific actors or inventing unsupported participants.
+
+For each actor:
+- actor_name: A distinct, business-specific actor name.
+- operational_role: A concise description of the actor's real-world business role and primary purpose.
+
+Consider the business objects, their meaning, relationships, associated activities, and the responsibilities necessary to achieve the relevant business outcomes. Distinguish people, organizational participants, external parties, and automated participants where justified. Do not assume every domain requires all these actor types. Do not confuse an organization's participation with an individual actor's role.
+
+Do not invent actors merely to make the output comprehensive. Do not merge distinct actors with materially different business roles. Domain and Niche should inform discovery, but must not independently justify unsupported assumptions.
+
+Return **valid JSON only**, using exactly this structure:
+
+{
+  "actor_name": "Business-specific actor name",
+  "operational_role": "Concise role description"
+}
+
+Return one JSON object per justified actor, as a JSON array. Include only these two properties for each actor. Do not include responsibilities, permissions, business objects, explanations, evidence classifications, Markdown fences, or any additional fields.

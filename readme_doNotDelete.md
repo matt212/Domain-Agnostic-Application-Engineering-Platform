@@ -613,6 +613,14 @@ below are customer's activities not output, till 1.e .
     'utf8'
 );
 
+------CRHONLOGY 
+app/utils/appflowgeneratorAI/commands/interactiveDiscovery7.6.js
+app/utils/appflowgeneratorAI/commands/interactiveDiscovery7.7.0.1.Listofactors.js
+app/utils/appflowgeneratorAI/commands/interactiveDiscovery7.7.0.4.Derive_roles_resp.js
+app/utils/appflowgeneratorAI/commands/interactiveDiscovery7.7.0.5.Derive_Derive_ACTOR_BUSINESS_OBJECT_RELATIONSHIP.js
+app/utils/appflowgeneratorAI/commands/interactiveDiscovery7.7.0.6.Derive_Derive_Business_Activites.js
+
+
 --metal
  GGML_METAL_TENSOR_ENABLE=1 \
 node app/utils/appflowgeneratorAI/Commands/8.0.14.1.userStoriesAssestment.js

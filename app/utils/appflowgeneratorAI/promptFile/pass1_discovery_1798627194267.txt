@@ -1,4 +1,3 @@
-User:
 
 
 OBJECTIVE
@@ -160,6 +159,4 @@ STRUCTURE RULES
 OUTPUT FORMAT
 
 Return raw JSON only. The first character must be { and the last character must be }. Do not include Markdown code fences such as ```json or ```, introductory text, explanations, or any text outside the JSON object.
-
-Assistant:
 
