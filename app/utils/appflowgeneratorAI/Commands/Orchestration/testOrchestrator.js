@@ -270,16 +270,16 @@ const STAGES = [
         script: "dummyStage3.js",
         inputStages: "ALL_PREVIOUS"
     },
-    // {
-    //     id: "STAGE_4",
-    //     script: "dummyStage4.js",
-    //     inputStages: "ALL_PREVIOUS"
-    // },
-    // {
-    //     id: "STAGE_5",
-    //     script: "dummyStage5.js",
-    //     inputStages: "ALL_PREVIOUS"
-    // },
+    {
+        id: "STAGE_4",
+        script: "dummyStage4.js",
+        inputStages: "ALL_PREVIOUS"
+    },
+    {
+        id: "STAGE_5",
+        script: "dummyStage5.js",
+        inputStages: "ALL_PREVIOUS"
+    },
     // {
     //     id: "STAGE_6",
     //     script: "dummyStage6.js",
