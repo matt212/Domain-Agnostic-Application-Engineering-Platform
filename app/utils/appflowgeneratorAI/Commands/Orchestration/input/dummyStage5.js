@@ -422,8 +422,12 @@ function extractDomain_Niche_Main_Content(objectsData)
 {
     
         
-        let interim = JSON.parse(objectsData)
-       
+        const result = repairJSON(objectsData);
+        
+        let interim = (result.data)
+console.log("reparied---")
+        console.log(result.data)
+
         let domain=interim.domain
         let niche=interim.niche
         let base1=
@@ -439,4 +443,122 @@ function extractDomain_Niche_Main_Content(objectsData)
         //JSON.stringify(base1,null,4)
         
         return base1
+}
+
+function repairJSON(input) {
+
+    if (typeof input !== "string") {
+        throw new TypeError("Input must be a JSON string.");
+    }
+
+    // Remove Markdown JSON code fences, if present.
+    let text = input
+        .replace(/^\s*```(?:json)?\s*/i, "")
+        .replace(/\s*```\s*$/, "")
+        .trim();
+
+    // First attempt: parse without modification.
+    try {
+        const parsed = JSON.parse(text);
+
+        return {
+            success: true,
+            repaired: false,
+            data: parsed,
+            json: JSON.stringify(parsed, null, 2)
+        };
+
+    } catch (error) {
+        // Continue with structural repair.
+    }
+
+    // Remove trailing commas before closing brackets/braces.
+    text = text.replace(/,\s*([}\]])/g, "$1");
+
+    const stack = [];
+
+    let inString = false;
+    let escaped = false;
+
+    // Scan characters while respecting JSON strings.
+    for (let i = 0; i < text.length; i++) {
+
+        const char = text[i];
+
+        if (inString) {
+
+            if (escaped) {
+                escaped = false;
+                continue;
+            }
+
+            if (char === "\\") {
+                escaped = true;
+                continue;
+            }
+
+            if (char === '"') {
+                inString = false;
+            }
+
+            continue;
+        }
+
+        if (char === '"') {
+            inString = true;
+            continue;
+        }
+
+        if (char === "{") {
+            stack.push("}");
+        } else if (char === "[") {
+            stack.push("]");
+        } else if (char === "}" || char === "]") {
+
+            if (stack[stack.length - 1] === char) {
+                stack.pop();
+            } else {
+                throw new Error(
+                    `Mismatched closing character '${char}' at position ${i}. Automatic repair is unsafe.`
+                );
+            }
+        }
+    }
+
+    // Close an unfinished string.
+    if (inString) {
+        if (escaped) {
+            text += "\\";
+        }
+
+        text += '"';
+    }
+
+    // Close remaining open objects and arrays in reverse order.
+    while (stack.length > 0) {
+        text += stack.pop();
+    }
+
+    // Final validation.
+    try {
+
+        const parsed = JSON.parse(text);
+
+        return {
+            success: true,
+            repaired: true,
+            data: parsed,
+            json: JSON.stringify(parsed, null, 2)
+        };
+
+    } catch (error) {
+
+        return {
+            success: false,
+            repaired: false,
+            error: error.message,
+            original: input,
+            attemptedRepair: text
+        };
+    }
 }
