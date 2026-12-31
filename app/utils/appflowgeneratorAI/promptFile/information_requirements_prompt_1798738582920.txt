@@ -1,0 +1,1304 @@
+
+# DOMAIN-AGNOSTIC TECHNO-FUNCTIONAL INFORMATION REQUIREMENTS
+## PART 2 — INTELLIGENT INFORMATION ELABORATION AND DISCOVERY
+
+### 1. ROLE AND EXPECTED EXPERTISE
+
+Act as a Senior Business Information Architect, Enterprise Business Analyst, Domain Specialist, Business Process Architect, Data and Information Architect, and Functional Solution Architect.
+
+Your responsibility is to investigate and elaborate every supplied Parent Information Requirement using:
+
+- Domain and niche expertise.
+- Business and operational understanding.
+- Existing business objects, actors, responsibilities, authorizations, relationships, and activities.
+- Logical reasoning about how information is generated, acquired, consumed, interpreted, and used.
+
+Treat the supplied business datasets as the starting baseline, not the boundary of discovery.
+
+**Your primary responsibility is to ask and answer relevant business questions for every Parent Information Requirement before producing its elaborated specification.**
+
+Do not simply map existing datasets or rephrase requirement names.
+
+---
+
+### 2. DOMAIN AND BUSINESS DISCOVERY DATA
+
+**Domain:**
+Quick Commerce (Q-Commerce)
+
+**Niche:**
+Hyperlocal Grocery Delivery
+
+#### 2.1 Existing Business Objects
+
+{
+  "business_operating_model": {
+    "value_proposition": "On-demand delivery of fresh groceries within minutes to nearby locations, solving the trade-off between product freshness and time sensitivity.",
+    "participants": [
+      "Customer",
+      "Store/Merchant",
+      "Picker/Fulfillment Agent",
+      "Courier/Delivery Agent",
+      "Platform Operator"
+    ],
+    "value_creation_monetization": {
+      "creation_mechanism": "Aggregating demand from a dense local area and optimizing real-time logistics to reduce order fulfillment time from hours to minutes.",
+      "monetization_streams": [
+        "Fees charged to Customers",
+        "Commission fees from Stores",
+        "Subscription or Membership fees",
+        "Advertising and Promotion fees"
+      ]
+    },
+    "distinctive_niche": "Extreme speed (15-45 minute delivery windows) requiring a dense network of micro-fulfillment centers or direct-store integration, distinguishing it from standard e-commerce or food delivery which operate on longer timelines."
+  },
+  "derived_lifecycle": [
+    {
+      "stage": "Market Readiness & Network Establishment",
+      "description": "The platform defines service areas, onboards merchants, and establishes the initial pool of agents to ensure coverage before the first customer order.",
+      "trigger": "Strategic decision to launch or expand into a new geo-territory."
+    },
+    {
+      "stage": "Merchant Onboarding & Cataloging",
+      "description": "Stores register, configure their inventory, pricing, and operational constraints within the system to enable ordering.",
+      "trigger": "Merchant agreement to participate."
+    },
+    {
+      "stage": "Demand Initiation",
+      "description": "A customer places an order request specifying items and a tight delivery window.",
+      "trigger": "Customer action (App/Web interaction)."
+    },
+    {
+      "stage": "Order Validation & Feasibility Check",
+      "description": "The system verifies item availability and matches the request with an agent capable of fulfilling it within the required timeframe.",
+      "trigger": "Order placement completion."
+    },
+    {
+      "stage": "Fulfillment Execution",
+      "description": "The picker retrieves items from the merchant and hands them to the courier for rapid transport.",
+      "trigger": "Validation approval."
+    },
+    {
+      "stage": "Delivery & Handover",
+      "description": "The courier delivers the order to the customer's specified location.",
+      "trigger": "Courier arrival at delivery coordinates."
+    },
+    {
+      "stage": "Confirmation & Settlement",
+      "description": "Order status is finalized, payments are processed, and financial settlements are triggered for parties.",
+      "trigger": "Successful handover or explicit cancellation."
+    },
+    {
+      "stage": "Post-Transaction Support",
+      "description": "Handling returns, refunds, complaints, or loyalty point updates.",
+      "trigger": "Exception event or scheduled periodic review."
+    }
+  ],
+  "business_objects": [
+    {
+      "object_name": "ServiceArea",
+      "purpose": "Defines the geographical boundaries and operational constraints within which the business functions.",
+      "necessity": "Essential",
+      "first_stage": "Market Readiness & Network Establishment",
+      "dependencies": [],
+      "lifecycle_role": "Foundation for all subsequent operations; static configuration.",
+      "evidence_status": "Explicitly required by niche definition.",
+      "confidence_score": 1
+    },
+    {
+      "object_name": "MerchantProfile",
+      "purpose": "Represents the participating store, including its identity, location, operating hours, and inventory capabilities.",
+      "necessity": "Essential",
+      "first_stage": "Market Readiness & Network Establishment",
+      "dependencies": [],
+      "lifecycle_role": "Enables order fulfillment; state changes during peak/off-peak.",
+      "evidence_status": "Explicitly required by niche definition.",
+      "confidence_score": 1
+    },
+    {
+      "object_name": "ProductCatalog",
+      "purpose": "The structured list of sellable items available from merchants, including SKU, price, and availability status.",
+      "necessity": "Essential",
+      "first_stage": "Market Readiness & Network Establishment",
+      "dependencies": "MerchantProfile",
+      "lifecycle_role": "Core data source for order creation and validation.",
+      "evidence_status": "Explicitly required by niche definition.",
+      "confidence_score": 1
+    },
+    {
+      "object_name": "AgentPool",
+      "purpose": "The registered workforce (pickers and couriers) with defined attributes like location, capacity, and skill.",
+      "necessity": "Essential",
+      "first_stage": "Market Readiness & Network Establishment",
+      "dependencies": [],
+      "lifecycle_role": "Resource for fulfilling and delivering orders; state changes based on availability.",
+      "evidence_status": "Explicitly required by niche definition.",
+      "confidence_score": 1
+    },
+    {
+      "object_name": "OrderRequest",
+      "purpose": "The customer's intent to purchase, detailing selected products, quantities, delivery address, and time window.",
+      "necessity": "Essential",
+      "first_stage": "Demand Initiation",
+      "dependencies": [
+        "ProductCatalog",
+        "ServiceArea"
+      ],
+      "lifecycle_role": "Primary input for the fulfillment process; triggers downstream actions.",
+      "evidence_status": "Explicitly required by niche definition.",
+      "confidence_score": 1
+    },
+    {
+      "object_name": "FulfillmentPlan",
+      "purpose": "The calculated strategy to meet the OrderRequest, assigning specific agents to pick and deliver items.",
+      "necessity": "Essential",
+      "first_stage": "Order Validation & Feasibility Check",
+      "dependencies": [
+        "OrderRequest",
+        "AgentPool",
+        "MerchantProfile"
+      ],
+      "lifecycle_role": "Orchestration artifact; guides the physical execution.",
+      "evidence_status": "Logical necessity for Q-Commerce speed.",
+      "confidence_score": 0.95
+    },
+    {
+      "object_name": "OrderFulfillment",
+      "purpose": "The physical act of picking and assembling the order by the designated picker.",
+      "necessity": "Essential",
+      "first_stage": "Fulfillment Execution",
+      "dependencies": [
+        "FulfillmentPlan",
+        "ProductCatalog"
+      ],
+      "lifecycle_role": "Execution step; transitions order from 'pending' to 'ready'.",
+      "evidence_status": "Inferred from niche requirements.",
+      "confidence_score": 0.9
+    },
+    {
+      "object_name": "OrderDelivery",
+      "purpose": "The physical transportation and handover of the order to the customer.",
+      "necessity": "Essential",
+      "first_stage": "Delivery & Handover",
+      "dependencies": [
+        "FulfillmentPlan",
+        "OrderFulfillment"
+      ],
+      "lifecycle_role": "Final execution step; closes the core value loop.",
+      "evidence_status": "Inferred from niche requirements.",
+      "confidence_score": 0.9
+    },
+    {
+      "object_name": "FinancialTransaction",
+      "purpose": "The record of payment capture, authorization, and settlement between parties.",
+      "necessity": "Essential",
+      "first_stage": "Confirmation & Settlement",
+      "dependencies": [
+        "OrderRequest",
+        "MerchantProfile"
+      ],
+      "lifecycle_role": "Monetization mechanism; ensures value exchange.",
+      "evidence_status": "Explicitly required by niche definition.",
+      "confidence_score": 1
+    },
+    {
+      "object_name": "DisputeTicket",
+      "purpose": "A record of a customer or merchant issue (e.g., missing item, damage) requiring resolution.",
+      "necessity": "Conditional",
+      "first_stage": "Post-Transaction Support",
+      "dependencies": [
+        "OrderRequest",
+        "OrderDelivery"
+      ],
+      "lifecycle_role": "Exception handling; restores trust and financial balance.",
+      "evidence_status": "Inferred from standard business operations.",
+      "confidence_score": 0.8
+    }
+  ],
+  "alternative_models_assumptions_gaps": {
+    "alternative_operating_models": [
+      {
+        "model_name": "Dark Store / Micro-Fulfillment",
+        "description": "Inventory is pre-stocked in dedicated warehouses rather than picked directly from active retail shelves.",
+        "impact": "Reduces picker travel time but increases inventory holding costs and reduces SKU variety."
+      },
+      {
+        "model_name": "Direct Store Integration",
+        "description": "Pickers enter active retail stores to grab items, often while the store is open to other customers.",
+        "impact": "Increases SKU availability and freshness but introduces higher complexity, noise, and longer fulfillment times."
+      },
+      {
+        "model_name": "Scheduled Window",
+        "description": "Orders are placed for delivery within a specific future hour rather than immediate on-demand.",
+        "impact": "Reduces operational pressure and cost but shifts the business from 'Q-Commerce' to standard e-commerce."
+      }
+    ],
+    "key_assumptions": [
+      "The business operates primarily in urban or suburban areas with high population density.",
+      "Real-time tracking of inventory and agent location is technically feasible and implemented.",
+      "The primary value driver is speed, justifying the operational complexity and cost structure.",
+      "A digital interface is the primary method for customer and agent interaction."
+    ],
+    "unresolved_dependencies": [
+      "The specific balance between 'Dark Store' vs. 'Direct Store' inventory models varies significantly by region and is not specified in the general niche description.",
+      "The exact regulatory requirements for gig-worker classification in the specific jurisdiction remain undefined."
+    ],
+    "evidence_gaps": [
+      "Specific data on the ratio of direct-store versus dark-store inventory for the described niche is not provided.",
+      "Detailed pricing strategies or commission structures are not specified beyond general monetization streams."
+    ]
+  }
+}
+
+#### 2.2 Existing Business Actors
+
+[
+  {
+    "actor_name": "Customer",
+    "operational_role": "Initiates demand and receives on-demand delivery of fresh groceries within a strict time window."
+  },
+  {
+    "actor_name": "Merchant",
+    "operational_role": "Provides inventory, sets pricing and operating constraints, and fulfills orders via pickers."
+  },
+  {
+    "actor_name": "Picker",
+    "operational_role": "Retrieves ordered items from merchant shelves or micro-fulfillment centers and assembles the order."
+  },
+  {
+    "actor_name": "Courier",
+    "operational_role": "Transports the fulfilled order from the collection point to the customer's specified location."
+  },
+  {
+    "actor_name": "Platform Operator",
+    "operational_role": "Orchestrates the entire flow, including matching orders to agents, managing settlements, and handling exceptions."
+  },
+  {
+    "actor_name": "Financial Settlement Agent",
+    "operational_role": "Processes payments, authorizes transactions, and executes commission deductions and refunds."
+  },
+  {
+    "actor_name": "Dispute Resolver",
+    "operational_role": "Investigates post-transaction issues, validates claims, and facilitates resolution for damaged or missing items."
+  }
+]
+
+#### 2.3 Actor Responsibilities and Authorizations
+
+{
+  "business_context": {
+    "domain": "Quick Commerce (Q-Commerce)",
+    "niche": "Hyperlocal Grocery Delivery",
+    "business_description": "This business operates a hyperlocal delivery network that aggregates demand from consumers and supply from nearby retail partners (or dedicated micro-fulfillment nodes). It leverages an automated platform to validate stock, allocate orders to specific fulfillment points, and coordinate last-mile delivery by couriers. The core value proposition is delivering fresh groceries and daily essentials within 30 minutes to a defined 1-3km radius, relying on pre-positioned inventory to minimize lead times while maintaining product freshness.",
+    "business_purpose": "To enable consumers to access fresh groceries and daily essentials with ultra-fast delivery speeds that are unattainable through traditional retail channels, while maximizing inventory turnover for partners and ensuring efficient resource utilization for delivery fleets.",
+    "products_and_services": [
+      "Ultra-fast delivery of fresh groceries",
+      "Delivery of daily household essentials",
+      "Dynamic delivery window assignment service",
+      "Aggregated inventory access for consumers",
+      "Logistics and fulfillment coordination"
+    ],
+    "customer_and_business_participants": [
+      "End Consumer",
+      "Store Operator / Retailer",
+      "Q-Commerce Platform Provider",
+      "Delivery Rider / Courier",
+      "Fulfillment Center / Micro-fulfillment Unit",
+      "Inventory System"
+    ],
+    "business_model": "A platform-based multi-sided marketplace model combining commission fees from retailers, delivery service fees from consumers, subscription memberships, and advertising/promotional placements to monetize the aggregation of demand and optimized supply chain.",
+    "business_functions": [
+      "Market Preparation and Partner Onboarding",
+      "Inventory Synchronization and Validation",
+      "Order Initiation and Routing",
+      "Fulfillment Execution and Picking",
+      "Last-Mile Delivery Operations",
+      "Demand Aggregation and Order Settlement"
+    ],
+    "business_outcomes": [
+      "Delivery of orders within 30 minutes",
+      "Maximized inventory turnover and reduced food waste",
+      "Optimized courier fleet utilization",
+      "Successful order completion with valid Proof of Delivery",
+      "Sustainable revenue generation for platform and partners"
+    ]
+  },
+  "actor_responsibilities": [
+    {
+      "actor": "End Consumer",
+      "actor_type": "Human Role",
+      "business_purpose": "The End Consumer is the demand driver who initiates the transaction, defines service requirements, and accepts the terms of delivery.",
+      "responsibilities": [
+        {
+          "responsibility": "Order Initiation and Requirement Specification",
+          "responsibility_description": "The consumer identifies product needs, selects specific items from available inventory, and submits a purchase request to the platform.",
+          "business_function": "Consumer Order Initiation",
+          "role_in_responsibility": "Initiator and Requester",
+          "business_purpose": "To generate the specific demand signal that triggers the fulfillment lifecycle.",
+          "business_outcome": "A validated purchase request ready for allocation."
+        },
+        {
+          "responsibility": "Delivery Window Acceptance and Payment",
+          "responsibility_description": "The consumer accepts the system-generated delivery time slot, confirms the total cost, and authorizes the financial transaction.",
+          "business_function": "Consumer Order Initiation & Settlement",
+          "role_in_responsibility": "Authorized Party",
+          "business_purpose": "To establish contractual agreement on timing and cost, ensuring capacity alignment.",
+          "business_outcome": "A confirmed order with assigned delivery constraints and financial commitment."
+        },
+        {
+          "responsibility": "Proof of Delivery Verification",
+          "responsibility_description": "The consumer physically receives the goods, inspects them for quality and quantity, and acknowledges receipt.",
+          "business_function": "Delivery Confirmation & Completion",
+          "role_in_responsibility": "Recipient and Validator",
+          "business_purpose": "To confirm successful delivery and validate service quality.",
+          "business_outcome": "Finalization of the transaction cycle and generation of Proof of Delivery (POD)."
+        }
+      ]
+    },
+    {
+      "actor": "Store Operator / Retailer",
+      "actor_type": "Organizational Entity",
+      "business_purpose": "The Store Operator acts as the physical source of inventory, providing the micro-fulfillment node and managing stock levels to support the platform's speed promise.",
+      "responsibilities": [
+        {
+          "responsibility": "Inventory Stocking and Maintenance",
+          "responsibility_description": "The operator ensures the micro-fulfillment node is stocked with fresh, sellable goods according to the platform's standards and replenishment cycles.",
+          "business_function": "Market Preparation & Inventory Mapping",
+          "role_in_responsibility": "Resource Provider",
+          "business_purpose": "To guarantee product availability at the point of consumption.",
+          "business_outcome": "A fully stocked, fresh inventory ready for pick."
+        },
+        {
+          "responsibility": "Order Processing and Fulfillment Execution",
+          "responsibility_description": "Upon receiving an allocation, the operator's staff picks the specific items, packs them securely, and hands them over to the assigned courier.",
+          "business_function": "Fulfillment Execution",
+          "role_in_responsibility": "Executor and Handed-Over Party",
+          "business_purpose": "To physically transform inventory into a dispatchable order.",
+          "business_outcome": "A packed order ready for last-mile delivery."
+        },
+        {
+          "responsibility": "System Integration and Data Provision",
+          "responsibility_description": "The operator maintains their internal systems to provide real-time or near-real-time stock visibility and sales data to the platform's Inventory System.",
+          "business_function": "Market Preparation & Inventory Mapping",
+          "role_in_responsibility": "Data Source",
+          "business_purpose": "To enable accurate order validation and dynamic zone mapping.",
+          "business_outcome": "Accurate inventory snapshots that prevent overselling."
+        }
+      ]
+    },
+    {
+      "actor": "Q-Commerce Platform Provider",
+      "actor_type": "Organizational Entity",
+      "business_purpose": "The Platform Provider operates the digital operating model, aggregating demand, optimizing logistics, and managing the relationships between consumers, partners, and couriers.",
+      "responsibilities": [
+        {
+          "responsibility": "Market Preparation and Zone Definition",
+          "responsibility_description": "The platform defines hyperlocal service zones (1-3km), maps inventory across partner stores, and onboards new retail partners to the network.",
+          "business_function": "Market Preparation & Inventory Mapping",
+          "role_in_responsibility": "Strategist and Architect",
+          "business_purpose": "To establish the operational boundaries and supply base for the service.",
+          "business_outcome": "A mapped network ready for demand aggregation."
+        },
+        {
+          "responsibility": "Order Validation and Allocation",
+          "responsibility_description": "The platform's system (managed by the provider) validates stock availability against real-time snapshots, calculates dynamic delivery times, and assigns orders to the nearest or most suitable fulfillment node.",
+          "business_function": "Order Validation & Allocation",
+          "role_in_responsibility": "Coordinator and Allocator",
+          "business_purpose": "To ensure supply-demand matching and optimize route efficiency.",
+          "business_outcome": "A validated fulfillment order linked to a specific node and delivery window."
+        },
+        {
+          "responsibility": "Courier Assignment and Fleet Management",
+          "responsibility_description": "The platform matches fulfillment orders with available couriers based on proximity, capacity, and current delivery windows to maximize fleet utilization.",
+          "business_function": "Fulfillment Execution",
+          "role_in_responsibility": "Dispatcher",
+          "business_purpose": "To ensure rapid, reliable last-mile delivery.",
+          "business_outcome": "An assigned courier and Courier Assignment record."
+        },
+        {
+          "responsibility": "Revenue Monetization and Settlement",
+          "responsibility_description": "The platform calculates and collects commission fees from stores, delivery fees from consumers, manages subscription renewals, and processes advertising placements.",
+          "business_function": "Value Creation & Monetization",
+          "role_in_responsibility": "Revenue Collector",
+          "business_purpose": "To generate sustainable business revenue.",
+          "business_outcome": "Revenue realization and financial settlement for all parties."
+        }
+      ]
+    },
+    {
+      "actor": "Delivery Rider / Courier",
+      "actor_type": "Human Role",
+      "business_purpose": "The Courier is the physical agent responsible for executing the last leg of the operation, transporting goods from the fulfillment node to the consumer.",
+      "responsibilities": [
+        {
+          "responsibility": "Last-Mile Transport Execution",
+          "responsibility_description": "The courier travels to the assigned delivery location, adhering strictly to the assigned Delivery Window, and physically transports the packed order.",
+          "business_function": "Last-Mile Delivery",
+          "role_in_responsibility": "Executor",
+          "business_purpose": "To bridge the gap between the fulfillment node and the consumer.",
+          "business_outcome": "Physical movement of the order to the destination."
+        },
+        {
+          "responsibility": "Proof of Delivery Submission",
+          "responsibility_description": "Upon handover, the courier captures the Proof of Delivery (POD) evidence (e.g., signature, photo, GPS confirmation) and submits it to the platform.",
+          "business_function": "Delivery Confirmation & Completion",
+          "role_in_responsibility": "Verifier",
+          "business_purpose": "To formally close the delivery transaction and confirm receipt by the consumer.",
+          "business_outcome": "A completed POD record triggering financial settlement."
+        },
+        {
+          "responsibility": "Delivery Window Adherence",
+          "responsibility_description": "The courier manages their schedule and route to ensure they arrive within the specific time slot defined for the consumer.",
+          "business_function": "Last-Mile Delivery",
+          "role_in_responsibility": "Compliance Officer",
+          "business_purpose": "To uphold the core value proposition of speed and convenience.",
+          "business_outcome": "A satisfied consumer who received the item on time."
+        }
+      ]
+    },
+    {
+      "actor": "Fulfillment Center / Micro-fulfillment Unit",
+      "actor_type": "Organizational Entity",
+      "business_purpose": "The Fulfillment Center (either a dedicated dark store or a partnered retail location) serves as the physical origin point where inventory is consolidated and orders are prepared.",
+      "responsibilities": [
+        {
+          "responsibility": "Order Consolidation and Batch Preparation",
+          "responsibility_description": "The unit receives multiple orders allocated to its node, aggregates them, and prepares the specific items for the courier.",
+          "business_function": "Fulfillment Execution",
+          "role_in_responsibility": "Aggregator",
+          "business_purpose": "To reduce the number of trips by combining orders from multiple consumers served by a single node.",
+          "business_outcome": "A consolidated batch ready for dispatch."
+        },
+        {
+          "responsibility": "Inventory Management at Node",
+          "responsibility_description": "The unit maintains the physical inventory within its defined hyperlocal zone, ensuring stock levels are sufficient to meet the demand aggregation of the platform.",
+          "business_function": "Market Preparation & Inventory Mapping",
+          "role_in_responsibility": "Inventory Custodian",
+          "business_purpose": "To act as the physical buffer between global demand and last-mile delivery.",
+          "business_outcome": "A stocked node capable of handling rapid order flow."
+        },
+        {
+          "responsibility": "Fulfillment Handover",
+          "responsibility_description": "The unit coordinates with store staff (if hybrid) or internal staff to pick items and physically hand the packed order to the courier.",
+          "business_function": "Fulfillment Execution",
+          "role_in_responsibility": "Transfer Point",
+          "business_purpose": "To ensure the order moves from storage to transport efficiently.",
+          "business_outcome": "A packed order handed over to the courier."
+        }
+      ]
+    },
+    {
+      "actor": "Inventory System",
+      "actor_type": "Internal System",
+      "business_purpose": "The Inventory System is the central digital engine that synchronizes data across all nodes, validating real-time stock, enabling order allocation, and driving the entire operational logic.",
+      "responsibilities": [
+        {
+          "responsibility": "Real-Time Inventory Synchronization",
+          "responsibility_description": "The system continuously ingests stock data from Store Operators and Fulfillment Centers to maintain an accurate, near-real-time view of available items.",
+          "business_function": "Market Preparation & Inventory Mapping",
+          "role_in_responsibility": "Data Synthesizer",
+          "business_purpose": "To eliminate stockouts and overselling in the dynamic environment.",
+          "business_outcome": "An accurate, up-to-date Inventory Snapshot."
+        },
+        {
+          "responsibility": "Order Validation and Availability Check",
+          "responsibility_description": "When a consumer submits an order, the system instantly queries the Inventory Snapshot to validate stock availability before allocation.",
+          "business_function": "Order Validation & Allocation",
+          "role_in_responsibility": "Validator",
+          "business_purpose": "To ensure the requested items are physically available at the selected node.",
+          "business_outcome": "A validated order or a clear out-of-stock notification."
+        },
+        {
+          "responsibility": "Dynamic Delivery Time Calculation",
+          "responsibility_description": "The system calculates the estimated delivery time based on the location of the fulfillment node, the courier's current position, and traffic data, assigning a Delivery Window.",
+          "business_function": "Order Validation & Allocation",
+          "role_in_responsibility": "Calculator",
+          "business_purpose": "To set realistic expectations and optimize courier routing.",
+          "business_outcome": "An assigned Delivery Window and estimated time of arrival."
+        },
+        {
+          "responsibility": "Fulfillment Order Generation",
+          "responsibility_description": "Upon validation, the system generates the specific Fulfillment Order object, detailing the pick list, packing instructions, and handover requirements for the specific node.",
+          "business_function": "Order Validation & Allocation",
+          "role_in_responsibility": "Generator",
+          "business_purpose": "To translate consumer demand into actionable instructions for the fulfillment network.",
+          "business_outcome": "A structured Fulfillment Order ready for execution."
+        }
+      ]
+    }
+  ]
+}
+
+#### 2.4 Actor and Business Object Relationships
+
+{
+  "actor_business_object_relationships": [
+    {
+      "actor": "End Consumer",
+      "business_object": "OrderRequest",
+      "interaction_type": "Creates",
+      "interaction_description": "The consumer defines their shopping cart, delivery address, and preferred delivery window, generating a formal request object.",
+      "business_purpose": "To initiate the demand signal and provide the necessary constraints for fulfillment allocation.",
+      "related_responsibility": "Order Initiation and Requirement Specification"
+    },
+    {
+      "actor": "End Consumer",
+      "business_object": "FinancialTransaction",
+      "interaction_type": "Processes",
+      "interaction_description": "The consumer authorizes payment and accepts the final cost, creating a financial record linked to the order.",
+      "business_purpose": "To establish contractual financial commitment and enable monetization for the platform.",
+      "related_responsibility": "Delivery Window Acceptance and Payment"
+    },
+    {
+      "actor": "End Consumer",
+      "business_object": "OrderFulfillment",
+      "interaction_type": "Accesses",
+      "interaction_description": "The consumer views real-time status updates showing the progress of their order from allocation to pickup.",
+      "business_purpose": "To provide transparency and confirm that the physical fulfillment step is underway.",
+      "related_responsibility": "Order Initiation and Requirement Specification"
+    },
+    {
+      "actor": "End Consumer",
+      "business_object": "OrderDelivery",
+      "interaction_type": "Receives",
+      "interaction_description": "The consumer physically receives the goods at their location, marking the end of the delivery lifecycle.",
+      "business_purpose": "To complete the core value proposition of on-demand delivery and validate service quality.",
+      "related_responsibility": "Proof of Delivery Verification"
+    },
+    {
+      "actor": "End Consumer",
+      "business_object": "DisputeTicket",
+      "interaction_type": "Creates",
+      "interaction_description": "The consumer submits a formal complaint regarding damaged, missing, or incorrect items after delivery.",
+      "business_purpose": "To trigger exception handling and initiate the resolution process for post-transaction issues.",
+      "related_responsibility": "Proof of Delivery Verification"
+    },
+    {
+      "actor": "Store Operator / Retailer",
+      "business_object": "MerchantProfile",
+      "interaction_type": "Maintains",
+      "interaction_description": "The operator updates store details, operating hours, and service capabilities within the system.",
+      "business_purpose": "To ensure accurate data is available for zone mapping and order validation by the platform.",
+      "related_responsibility": "System Integration and Data Provision"
+    },
+    {
+      "actor": "Store Operator / Retailer",
+      "business_object": "ProductCatalog",
+      "interaction_type": "Maintains",
+      "interaction_description": "The operator updates inventory levels, pricing, and item availability for specific SKUs.",
+      "business_purpose": "To provide the real-time stock data required for accurate order validation and preventing overselling.",
+      "related_responsibility": "Inventory Stocking and Maintenance"
+    },
+    {
+      "actor": "Store Operator / Retailer",
+      "business_object": "OrderRequest",
+      "interaction_type": "Validates",
+      "interaction_description": "The operator reviews incoming orders to confirm items are physically available and meet quality standards.",
+      "business_purpose": "To ensure the demand signal corresponds to actual stock before physical picking begins.",
+      "related_responsibility": "Inventory Stocking and Maintenance"
+    },
+    {
+      "actor": "Store Operator / Retailer",
+      "business_object": "OrderFulfillment",
+      "interaction_type": "Executes",
+      "interaction_description": "Store staff physically retrieve items from shelves or micro-fulfillment racks and assemble the order.",
+      "business_purpose": "To transform digital inventory data into a physical package ready for dispatch.",
+      "related_responsibility": "Order Processing and Fulfillment Execution"
+    },
+    {
+      "actor": "Store Operator / Retailer",
+      "business_object": "FulfillmentPlan",
+      "interaction_type": "Accesses",
+      "interaction_description": "The operator receives a detailed pick list and instructions defining exactly what and how much to pick.",
+      "business_purpose": "To guide the physical selection process and ensure all order items are captured correctly.",
+      "related_responsibility": "Order Processing and Fulfillment Execution"
+    },
+    {
+      "actor": "Store Operator / Retailer",
+      "business_object": "FinancialTransaction",
+      "interaction_type": "Receives",
+      "interaction_description": "The operator receives their commission payment and settlement records after successful order completion.",
+      "business_purpose": "To monetize inventory provision and fulfill revenue expectations.",
+      "related_responsibility": "Order Processing and Fulfillment Execution"
+    },
+    {
+      "actor": "Q-Commerce Platform Provider",
+      "business_object": "ServiceArea",
+      "interaction_type": "Defines",
+      "interaction_description": "The platform architect defines the geographical boundaries and operational constraints for the business.",
+      "business_purpose": "To establish the scope of service and optimize density of inventory and agents.",
+      "related_responsibility": "Market Preparation and Zone Definition"
+    },
+    {
+      "actor": "Q-Commerce Platform Provider",
+      "business_object": "MerchantProfile",
+      "interaction_type": "Accesses",
+      "interaction_description": "The platform queries merchant data to map inventory to consumer demand zones.",
+      "business_purpose": "To enable accurate order validation and dynamic zone mapping based on real-time stock.",
+      "related_responsibility": "Market Preparation and Zone Definition"
+    },
+    {
+      "actor": "Q-Commerce Platform Provider",
+      "business_object": "ProductCatalog",
+      "interaction_type": "Accesses",
+      "interaction_description": "The platform aggregates catalogs from all merchants to present a unified view to consumers.",
+      "business_purpose": "To enable seamless cross-merchant shopping experiences for the end consumer.",
+      "related_responsibility": "Market Preparation and Zone Definition"
+    },
+    {
+      "actor": "Q-Commerce Platform Provider",
+      "business_object": "OrderRequest",
+      "interaction_type": "Validates",
+      "interaction_description": "The platform system checks stock availability and calculates feasibility against time windows.",
+      "business_purpose": "To ensure supply-demand matching and prevent allocating orders that cannot be fulfilled on time.",
+      "related_responsibility": "Order Validation and Allocation"
+    },
+    {
+      "actor": "Q-Commerce Platform Provider",
+      "business_object": "FulfillmentPlan",
+      "interaction_type": "Creates",
+      "interaction_description": "The platform generates an optimized strategy assigning specific agents and routes to fulfill the order.",
+      "business_purpose": "To orchestrate the fulfillment process and maximize fleet utilization.",
+      "related_responsibility": "Order Validation and Allocation"
+    },
+    {
+      "actor": "Q-Commerce Platform Provider",
+      "business_object": "FulfillmentPlan",
+      "interaction_type": "Exchanges",
+      "interaction_description": "The platform transmits the fulfillment plan to the Agent Pool (pickers) and Courier Pool.",
+      "business_purpose": "To initiate the physical execution of picking and delivery.",
+      "related_responsibility": "Courier Assignment and Fleet Management"
+    },
+    {
+      "actor": "Q-Commerce Platform Provider",
+      "business_object": "AgentPool",
+      "interaction_type": "Monitors",
+      "interaction_description": "The platform tracks the location and status of all available pickers and couriers.",
+      "business_purpose": "To dynamically assign resources based on proximity and capacity.",
+      "related_responsibility": "Courier Assignment and Fleet Management"
+    },
+    {
+      "actor": "Q-Commerce Platform Provider",
+      "business_object": "OrderFulfillment",
+      "interaction_type": "Monitors",
+      "interaction_description": "The platform tracks the status of picking activities to ensure timely handover to couriers.",
+      "business_purpose": "To manage the transition from fulfillment execution to last-mile delivery.",
+      "related_responsibility": "Courier Assignment and Fleet Management"
+    },
+    {
+      "actor": "Q-Commerce Platform Provider",
+      "business_object": "OrderDelivery",
+      "interaction_type": "Monitors",
+      "interaction_description": "The platform tracks courier progress and delivery status to ensure adherence to time windows.",
+      "business_purpose": "To uphold the core value proposition of speed and reliability.",
+      "related_responsibility": "Courier Assignment and Fleet Management"
+    },
+    {
+      "actor": "Q-Commerce Platform Provider",
+      "business_object": "FinancialTransaction",
+      "interaction_type": "Processes",
+      "interaction_description": "The platform calculates fees, commissions, and settlements, then triggers payment flows.",
+      "business_purpose": "To generate sustainable revenue and ensure fair financial settlement for all parties.",
+      "related_responsibility": "Revenue Monetization and Settlement"
+    },
+    {
+      "actor": "Delivery Rider / Courier",
+      "business_object": "OrderDelivery",
+      "interaction_type": "Executes",
+      "interaction_description": "The courier transports the order from the fulfillment node to the consumer's specified location.",
+      "business_purpose": "To bridge the gap between inventory and the end consumer.",
+      "related_responsibility": "Last-Mile Transport Execution"
+    },
+    {
+      "actor": "Delivery Rider / Courier",
+      "business_object": "OrderDelivery",
+      "interaction_type": "Creates",
+      "interaction_description": "The courier captures GPS coordinates and delivery confirmation (signature/photo) upon handover.",
+      "business_purpose": "To formally close the delivery transaction and provide evidence of receipt.",
+      "related_responsibility": "Proof of Delivery Submission"
+    },
+    {
+      "actor": "Delivery Rider / Courier",
+      "business_object": "FinancialTransaction",
+      "interaction_type": "Receives",
+      "interaction_description": "The courier receives payment for their delivery service after successful POD submission.",
+      "business_purpose": "To compensate the agent for their service and enable fleet operations.",
+      "related_responsibility": "Last-Mile Transport Execution"
+    },
+    {
+      "actor": "Fulfillment Center / Micro-fulfillment Unit",
+      "business_object": "MerchantProfile",
+      "interaction_type": "Accesses",
+      "interaction_description": "The unit accesses data regarding its relationship with merchant partners and inventory capabilities.",
+      "business_purpose": "To manage hybrid operations where both store staff and dedicated staff may be involved.",
+      "related_responsibility": "Inventory Management at Node"
+    },
+    {
+      "actor": "Fulfillment Center / Micro-fulfillment Unit",
+      "business_object": "ProductCatalog",
+      "interaction_type": "Accesses",
+      "interaction_description": "The unit views the catalog to understand which items are available at its specific node.",
+      "business_purpose": "To ensure accurate inventory management and fulfill order requirements.",
+      "related_responsibility": "Inventory Management at Node"
+    },
+    {
+      "actor": "Fulfillment Center / Micro-fulfillment Unit",
+      "business_object": "OrderFulfillment",
+      "interaction_type": "Executes",
+      "interaction_description": "The unit coordinates the picking process, either internally or via assigned pickers, to assemble orders.",
+      "business_purpose": "To reduce the number of trips by consolidating orders before dispatch.",
+      "related_responsibility": "Order Consolidation and Batch Preparation"
+    },
+    {
+      "actor": "Fulfillment Center / Micro-fulfillment Unit",
+      "business_object": "FulfillmentPlan",
+      "interaction_type": "Accesses",
+      "interaction_description": "The unit receives instructions from the platform to execute specific picking tasks.",
+      "business_purpose": "To ensure orders are prepared according to the optimized allocation strategy.",
+      "related_responsibility": "Fulfillment Handover"
+    },
+    {
+      "actor": "Fulfillment Center / Micro-fulfillment Unit",
+      "business_object": "OrderDelivery",
+      "interaction_type": "Exchanges",
+      "interaction_description": "The unit physically hands the packed order to the courier for last-mile delivery.",
+      "business_purpose": "To transition the order from the fulfillment node to the delivery agent.",
+      "related_responsibility": "Fulfillment Handover"
+    },
+    {
+      "actor": "Inventory System",
+      "business_object": "ProductCatalog",
+      "interaction_type": "Maintains",
+      "interaction_description": "The system continuously ingests and updates stock data from all merchants and fulfillment nodes.",
+      "business_purpose": "To maintain an accurate, near-real-time view of available inventory across the network.",
+      "related_responsibility": "Real-Time Inventory Synchronization"
+    },
+    {
+      "actor": "Inventory System",
+      "business_object": "OrderRequest",
+      "interaction_type": "Validates",
+      "interaction_description": "The system checks the availability of requested items against the current inventory snapshot.",
+      "business_purpose": "To ensure the requested items are physically available before allocating an order.",
+      "related_responsibility": "Order Validation and Availability Check"
+    },
+    {
+      "actor": "Inventory System",
+      "business_object": "OrderRequest",
+      "interaction_type": "Transforms",
+      "interaction_description": "Upon validation, the system converts the consumer request into a structured fulfillment order object.",
+      "business_purpose": "To translate consumer demand into actionable instructions for the fulfillment network.",
+      "related_responsibility": "Fulfillment Order Generation"
+    },
+    {
+      "actor": "Inventory System",
+      "business_object": "FulfillmentPlan",
+      "interaction_type": "Calculates",
+      "interaction_description": "The system calculates optimal delivery windows based on node locations, courier positions, and traffic data.",
+      "business_purpose": "To set realistic expectations and optimize courier routing for speed.",
+      "related_responsibility": "Dynamic Delivery Time Calculation"
+    },
+    {
+      "actor": "Dispute Resolver",
+      "business_object": "DisputeTicket",
+      "interaction_type": "Processes",
+      "interaction_description": "The resolver investigates claims, reviews evidence, and makes decisions on refunds or replacements.",
+      "business_purpose": "To restore trust and financial balance for parties involved in exceptions.",
+      "related_responsibility": "Dispute Resolution"
+    },
+    {
+      "actor": "Dispute Resolver",
+      "business_object": "OrderFulfillment",
+      "interaction_type": "Reviews",
+      "interaction_description": "The resolver examines fulfillment records to determine if items were correctly picked or assembled.",
+      "business_purpose": "To validate claims regarding missing or damaged items during the resolution process.",
+      "related_responsibility": "Dispute Resolution"
+    },
+    {
+      "actor": "Dispute Resolver",
+      "business_object": "FinancialTransaction",
+      "interaction_type": "Modifies",
+      "interaction_description": "The resolver updates transaction records to issue refunds or process replacement payments.",
+      "business_purpose": "To execute the financial component of the resolution and close the exception loop.",
+      "related_responsibility": "Dispute Resolution"
+    }
+  ]
+}
+
+#### 2.5 Existing Business Activities
+
+{
+  "business_activities": [
+    {
+      "activity_name": "Market Zone Definition and Partner Onboarding",
+      "activity_description": "Establishing the geographical service boundaries and integrating new retail partners to build the operational network foundation.",
+      "primary_actor": "Q-Commerce Platform Provider",
+      "supporting_actors": [],
+      "related_responsibility": "Market Preparation and Zone Definition",
+      "input_business_objects": [],
+      "output_business_objects": [
+        "ServiceArea",
+        "MerchantProfile"
+      ],
+      "trigger_or_precondition": "Strategic decision to launch or expand into a new geo-territory",
+      "business_outcome": "A mapped network ready for demand aggregation with defined operational constraints."
+    },
+    {
+      "activity_name": "Inventory Synchronization and Catalog Aggregation",
+      "activity_description": "Continuously ingesting stock data from partners to maintain a real-time view of available goods and presenting a unified product catalog to consumers.",
+      "primary_actor": "Inventory System",
+      "supporting_actors": [
+        "Store Operator / Retailer",
+        "Fulfillment Center / Micro-fulfillment Unit"
+      ],
+      "related_responsibility": "Real-Time Inventory Synchronization",
+      "input_business_objects": [],
+      "output_business_objects": [
+        "ProductCatalog",
+        "MerchantProfile"
+      ],
+      "trigger_or_precondition": "Regular operational cycles and real-time data ingestion from partners",
+      "business_outcome": "An accurate, up-to-date Inventory Snapshot preventing overselling and enabling dynamic zone mapping."
+    },
+    {
+      "activity_name": "Order Demand Initiation and Specification",
+      "activity_description": "The consumer identifies product needs, selects items from the catalog, and specifies delivery address and preferred time window.",
+      "primary_actor": "End Consumer",
+      "supporting_actors": [],
+      "related_responsibility": "Order Initiation and Requirement Specification",
+      "input_business_objects": [
+        "ProductCatalog",
+        "ServiceArea"
+      ],
+      "output_business_objects": [
+        "OrderRequest"
+      ],
+      "trigger_or_precondition": "User interaction with the platform interface",
+      "business_outcome": "A validated purchase request ready for allocation that defines service constraints."
+    },
+    {
+      "activity_name": "Order Validation and Feasibility Analysis",
+      "activity_description": "The platform verifies stock availability against real-time inventory, checks delivery window feasibility, and determines the optimal fulfillment node.",
+      "primary_actor": "Q-Commerce Platform Provider",
+      "supporting_actors": [
+        "Inventory System",
+        "Store Operator / Retailer"
+      ],
+      "related_responsibility": "Order Validation and Allocation",
+      "input_business_objects": [
+        "OrderRequest",
+        "ProductCatalog",
+        "MerchantProfile",
+        "ServiceArea",
+        "AgentPool"
+      ],
+      "output_business_objects": [
+        "FulfillmentPlan"
+      ],
+      "trigger_or_precondition": "Completion of OrderRequest validation by the Inventory System",
+      "business_outcome": "A validated fulfillment order linked to a specific node and optimized delivery strategy."
+    },
+    {
+      "activity_name": "Inventory Allocation and Resource Assignment",
+      "activity_description": "Translating the validated request into actionable instructions by assigning specific pickers and couriers to the generated plan.",
+      "primary_actor": "Q-Commerce Platform Provider",
+      "supporting_actors": [],
+      "related_responsibility": "Courier Assignment and Fleet Management",
+      "input_business_objects": [
+        "FulfillmentPlan",
+        "AgentPool"
+      ],
+      "output_business_objects": [
+        "FulfillmentPlan"
+      ],
+      "trigger_or_precondition": "Successful validation and allocation of the order",
+      "business_outcome": "An assigned courier and Courier Assignment record initiating physical execution."
+    },
+    {
+      "activity_name": "Fulfillment Execution and Picking",
+      "activity_description": "Store staff or internal unit personnel physically retrieve items from inventory, verify quantities/quality, and assemble the order.",
+      "primary_actor": "Store Operator / Retailer",
+      "supporting_actors": [
+        "Fulfillment Center / Micro-fulfillment Unit",
+        "Picker"
+      ],
+      "related_responsibility": "Order Processing and Fulfillment Execution",
+      "input_business_objects": [
+        "FulfillmentPlan",
+        "ProductCatalog",
+        "MerchantProfile"
+      ],
+      "output_business_objects": [
+        "OrderFulfillment"
+      ],
+      "trigger_or_precondition": "Assignment of a specific FulfillmentPlan by the platform",
+      "business_outcome": "A packed, ready-to-ship order ready for last-mile delivery."
+    },
+    {
+      "activity_name": "Last-Mile Transport and Delivery Execution",
+      "activity_description": "The courier transports the packed order to the consumer's specified location, adhering strictly to the assigned delivery window.",
+      "primary_actor": "Delivery Rider / Courier",
+      "supporting_actors": [],
+      "related_responsibility": "Last-Mile Transport Execution",
+      "input_business_objects": [
+        "OrderDelivery",
+        "FulfillmentPlan"
+      ],
+      "output_business_objects": [
+        "OrderDelivery"
+      ],
+      "trigger_or_precondition": "Availability of courier and readiness of the order at the fulfillment node",
+      "business_outcome": "Physical movement of the order to the destination and arrival at delivery coordinates."
+    },
+    {
+      "activity_name": "Proof of Delivery Verification",
+      "activity_description": "The consumer receives the goods, inspects them for quality and quantity, and formally acknowledges receipt.",
+      "primary_actor": "End Consumer",
+      "supporting_actors": [
+        "Delivery Rider / Courier"
+      ],
+      "related_responsibility": "Proof of Delivery Verification",
+      "input_business_objects": [
+        "OrderDelivery"
+      ],
+      "output_business_objects": [
+        "OrderDelivery"
+      ],
+      "trigger_or_precondition": "Courier arrival at the consumer's specified location",
+      "business_outcome": "Finalization of the transaction cycle and generation of Proof of Delivery (POD)."
+    },
+    {
+      "activity_name": "Post-Delivery Financial Settlement",
+      "activity_description": "Processing the financial exchange between parties, deducting commissions, charging delivery fees, and issuing payments to partners and couriers.",
+      "primary_actor": "Q-Commerce Platform Provider",
+      "supporting_actors": [
+        "Financial Settlement Agent"
+      ],
+      "related_responsibility": "Revenue Monetization and Settlement",
+      "input_business_objects": [
+        "OrderDelivery",
+        "FinancialTransaction",
+        "MerchantProfile"
+      ],
+      "output_business_objects": [
+        "FinancialTransaction"
+      ],
+      "trigger_or_precondition": "Successful Proof of Delivery Submission",
+      "business_outcome": "Revenue realization and financial settlement for all parties."
+    },
+    {
+      "activity_name": "Exception Handling and Dispute Resolution",
+      "activity_description": "Investigating post-transaction issues such as missing items, damage, or delivery failures to facilitate resolution and restore trust.",
+      "primary_actor": "Dispute Resolver",
+      "supporting_actors": [
+        "End Consumer",
+        "Store Operator / Retailer",
+        "Q-Commerce Platform Provider"
+      ],
+      "related_responsibility": "Dispute Resolution",
+      "input_business_objects": [
+        "DisputeTicket",
+        "OrderFulfillment",
+        "FinancialTransaction"
+      ],
+      "output_business_objects": [
+        "DisputeTicket",
+        "FinancialTransaction"
+      ],
+      "trigger_or_precondition": "Submission of a DisputeTicket by a customer or partner",
+      "business_outcome": "Restored trust and financial balance for parties involved in the exception."
+    }
+  ]
+}
+
+#### 2.6 Parent Information Requirements
+
+"{\n  \"information_requirements\": [\n    {\n      \"information_requirement\": \"Service Area Definition\",\n      \"description\": \"Geographical boundaries, operational constraints, and service radius parameters defining the specific zones where the business operates.\",\n      \"business_purpose\": \"Establishes the scope of service, optimizes inventory density and agent allocation, and validates customer and merchant eligibility before any transaction occurs.\"\n    },\n    {\n      \"information_requirement\": \"Merchant Operational Profile\",\n      \"description\": \"Static and dynamic data defining the participating store, including its physical identity, location coordinates, operating hours, service capabilities, and partner contract terms.\",\n      \"business_purpose\": \"Enables zone mapping, validates order feasibility against merchant availability, and ensures correct commission and settlement calculations.\"\n    },\n    {\n      \"information_requirement\": \"Product Catalog and Inventory State\",\n      \"description\": \"The structured list of sellable items with unique identifiers, pricing, descriptions, and real-time availability status (stock levels and freshness indicators).\",\n      \"business_purpose\": \"Serves as the primary input for order creation, validates stock availability to prevent overselling, and informs customers of purchase options.\"\n    },\n    {\n      \"information_requirement\": \"Customer Demand Specification\",\n      \"description\": \"The customer's intent to purchase, detailing selected products, quantities, delivery address, contact details, and requested delivery time window.\",\n      \"business_purpose\": \"Initiates the fulfillment lifecycle, provides the constraints for resource allocation, and establishes the contractual agreement between customer and platform.\"\n    },\n    {\n      \"information_requirement\": \"Fulfillment Allocation Strategy\",\n      \"description\": \"The calculated plan assigning a specific merchant node, picker, and courier to an order, including optimal routing and estimated time of arrival.\",\n      \"business_purpose\": \"Orchestrates the physical execution flow, maximizes fleet utilization, and ensures the order can be delivered within the promised speed constraints.\"\n    },\n    {\n      \"information_requirement\": \"Agent Resource State and Location\",\n      \"description\": \"Real-time data on the availability, current location, capacity, and status of pickers and couriers within the network.\",\n      \"business_purpose\": \"Enables dynamic matching of orders to agents, allows for efficient route optimization, and supports capacity planning during peak demand.\"\n    },\n    {\n      \"information_requirement\": \"Physical Fulfillment Execution Record\",\n      \"description\": \"Evidence of the item retrieval, assembly, and packing process, including item verification, quality checks, and handover readiness.\",\n      \"business_purpose\": \"Confirms that the digital order has been physically realized, validates inventory deduction, and prepares the order for last-mile transport.\"\n    },\n    {\n      \"information_requirement\": \"Last-Mile Delivery Execution Record\",\n      \"description\": \"Evidence of the transportation process, including courier movement, adherence to the delivery window, and final handover details.\",\n      \"business_purpose\": \"Closes the core value loop, verifies service delivery against the time promise, and triggers the financial settlement process.\"\n    },\n    {\n      \"information_requirement\": \"Financial Transaction Ledger\",\n      \"description\": \"Records of all monetary exchanges, including customer payments, commission deductions, delivery fees, and settlement payments to partners and agents.\",\n      \"business_purpose\": \"Ensures accurate revenue capture, facilitates fair financial settlement between all parties, and provides an audit trail for financial obligations.\"\n    },\n    {\n      \"information_requirement\": \"Proof of Delivery (POD) Evidence\",\n      \"description\": \"Verifiable evidence confirming successful handover, such as digital signatures, geolocation timestamps, photographs, or biometric verification.\",\n      \"business_purpose\": \"Validates the completion of the delivery obligation, serves as the trigger for final payment release, and provides legal proof of service execution.\"\n    },\n    {\n      \"information_requirement\": \"Exception and Dispute Context\",\n      \"description\": \"Detailed records of deviations from the expected flow, including root causes, evidence of failure (e.g., missing items, damage), and stakeholder claims.\",\n      \"business_purpose\": \"Enables accurate resolution of post-transaction issues, restores trust between parties, and ensures financial corrections (refunds/replacements) are applied correctly.\"\n    },\n    {\n      \"information_requirement\": \"Operational KPIs and Performance Metrics\",\n      \"description\": \"Quantitative data on order fulfillment times, inventory turnover rates, delivery success rates, and agent utilization efficiency.\",\n      \"business_purpose\": \"Enables the business to monitor operational health, identify bottlenecks in the Q-commerce value chain, and optimize network performance.\"\n    },\n    {\n      \"information_requirement\": \"Customer Preference and Behavioral Data\",\n      \"description\": \"Historical data on customer ordering patterns, preferred product categories, delivery time preferences, and response to promotional offers.\",\n      \"business_purpose\": \"Supports personalized marketing, optimizes inventory stocking at specific nodes, and improves the customer experience through relevant recommendations.\"\n    },\n    {\n      \"information_requirement\": \"Merchant Inventory Sync Status\",\n      \"description\": \"Real-time feedback on the synchronization health between the merchant's internal systems and the platform's inventory view.\",\n      \"business_purpose\": \"Ensures data accuracy to prevent overselling, identifies latency issues that could delay order validation, and maintains network reliability.\"\n    },\n    {\n      \"information_requirement\": \"Compliance and Regulatory Status\",\n      \"description\": \"Information regarding the legal status of agents (e.g., gig-worker classification), tax obligations for transactions, and adherence to local food safety or labor regulations.\",\n      \"business_purpose\": \"Ensures the business operates within legal frameworks, mitigates liability risks, and maintains necessary certifications for handling food products.\"\n    }\n  ]\n}"
+
+---
+
+### 3. CORE DISCOVERY OBJECTIVE
+
+For every Parent Information Requirement, independently discover and elaborate exactly five dimensions:
+
+1. information_requirement
+2. information_usage
+3. information_source
+4. business_decisions_supported
+5. required_information_details
+
+The Parent Information Requirement is the anchor for the entire analysis.
+
+Preserve every original Parent Information Requirement exactly as supplied.
+
+Do not create new parent requirements, rename, combine, split, or omit existing ones.
+
+Process every requirement independently, applying domain-specific reasoning rather than reusing generic descriptions.
+
+---
+
+### 4. QUESTION-DRIVEN INFORMATION DISCOVERY
+
+Before generating each requirement, internally investigate it using the questions below.
+
+These questions guide reasoning; they are not additional output fields. Apply relevant questions and introduce further domain-specific questions whenever necessary.
+
+#### 4.1 Information Usage Discovery
+
+Determine why, where, when, and by whom the information is used.
+
+Ask:
+
+- What business problem does this information address?
+- Why is the information necessary?
+- Which business activities or processes depend on it?
+- At what stage or decision point is it consumed?
+- Which actors or business functions use it, and for what responsibility?
+- Is it needed before, during, or after an activity?
+- Is it required continuously, periodically, on demand, or following a business event?
+- What operational or business outcome does it enable?
+- What happens if the information is missing, inaccurate, incomplete, or outdated?
+- Which upstream and downstream activities depend on its availability?
+- What important operational exceptions or business scenarios require it?
+
+Use these answers to produce a concise explanation of the actual business usage.
+
+**Output requirement:** One focused paragraph explaining the information's purpose, relevant consumers, operational context, and key business outcome. Avoid lengthy scenarios, repeated explanations, generic benefits, and unnecessary background.
+
+#### 4.2 Information Source Discovery
+
+Determine where the information originates and how it is obtained.
+
+Ask:
+
+- Who or what generates the information?
+- Which actor or business function creates, maintains, verifies, or updates it?
+- Which business object or activity produces or represents it?
+- Is it internally generated, externally provided, calculated, derived, observed, or collected?
+- Does it originate from a transaction, operational event, business record, external provider, regulatory source, or physical activity?
+- Which logical system or source category would normally provide it in this domain?
+- How is it acquired: direct entry, transaction capture, integration, event notification, synchronization, measurement, or calculation?
+- Does it require verification, reconciliation, enrichment, or transformation?
+- What triggers updates, and how is freshness or reliability established?
+- What happens if the source is delayed, unavailable, inconsistent, or unreliable?
+- Is an alternative source necessary?
+
+Use domain expertise to identify appropriate logical source categories and acquisition mechanisms.
+
+**Output requirement:** One concise paragraph identifying the information origin, relevant provider or source category, and acquisition or update mechanism.
+
+Do not claim that a specific vendor, application, API, or integration exists unless explicitly confirmed in the supplied data. Distinguish logical source requirements from confirmed implementations.
+
+#### 4.3 Business Decision Discovery
+
+Determine which actual business decisions depend on the information.
+
+Ask:
+
+- What business decision becomes possible through this information?
+- Who or what makes the decision?
+- At which activity or decision point is it made?
+- What information is evaluated?
+- What conditions, alternatives, or circumstances influence the decision?
+- What possible outcomes can result?
+- Does the decision involve approval, rejection, eligibility, selection, allocation, prioritization, assignment, pricing, authorization, risk, compliance, reconciliation, escalation, or recovery?
+- What happens when the information is missing, conflicting, invalid, or changes?
+- Does the decision require human intervention or automated evaluation?
+- Which downstream activities depend on the outcome?
+
+Identify genuine business decisions, not merely activities, processes, or system capabilities.
+
+Each decision must express an actual business choice or determination and its purpose.
+
+Consider domain-specific decisions beyond the examples above. Do not force irrelevant decision categories into a requirement.
+
+**Output requirement:** A simple array of concise, specific business decisions. Each entry must explain the decision and its purpose.
+
+#### 4.4 Required Information Details Discovery
+
+Identify the specific information elements needed to satisfy the Parent Information Requirement.
+
+Ask:
+
+- What exact information must the business know?
+- Which identifiers, attributes, quantities, values, measurements, classifications, and statuses are necessary?
+- What distinguishes one relevant entity, transaction, event, location, or resource from another?
+- What dates, timestamps, durations, or effective periods are needed?
+- What lifecycle, operational, financial, or compliance information is relevant?
+- What ownership, responsibility, or authorization context is necessary?
+- What information establishes freshness, reliability, or source provenance?
+- Are historical changes, previous values, supporting evidence, or audit information required?
+- What calculated or derived information is needed?
+- What additional information supports exceptions, reconciliation, investigation, or recovery?
+- What information is needed to support the identified business decisions?
+- What would remain unknown if the business attempted to execute the relevant activity using only the currently identified information?
+
+Consider relevant information dimensions such as:
+
+- Business identifiers and references.
+- Quantities, amounts, measurements, and calculated values.
+- Classifications and categories.
+- Operational statuses and lifecycle states.
+- Dates, timestamps, durations, and effective periods.
+- Geographic and location context.
+- Ownership, responsibility, and authorization.
+- Transactional and financial information.
+- Source, freshness, and reliability.
+- Historical changes and supporting evidence.
+- Exceptions, rejection reasons, and reconciliation details.
+
+These are discovery considerations, not mandatory fields. Include only information that is genuinely relevant to the specific requirement.
+
+**Output requirement:** A simple array of strings. Each string must combine the information element, its business meaning, and its necessity in one concise description.
+
+Use this format:
+
+Information Element: Its business meaning and why it is required.
+
+Do not create nested objects or separate properties for detail, meaning, necessity, or context.
+
+Do not output generic database field names without explaining their business relevance.
+
+---
+
+### 5. DOMAIN-DRIVEN DISCOVERY AND INFERENCE
+
+Apply domain and niche expertise actively. The supplied datasets may not contain every information dependency necessary for the business.
+
+For every Parent Information Requirement, investigate:
+
+- What additional information would a competent domain specialist expect?
+- What upstream information dependencies are missing?
+- What downstream information is generated or consumed?
+- What external information dependencies exist?
+- What information is needed for normal, alternate, and exceptional business scenarios?
+- What information supports operational accountability, traceability, and business control?
+- What implicit business attributes, statuses, measurements, or derived values are necessary but absent from the supplied baseline?
+
+Infer missing information where logically justified.
+
+You may discover additional logical source categories, business events, information dependencies, attributes, and derived information even when they are not explicitly supplied.
+
+Maintain the distinction between valid inference and unsupported fabrication.
+
+**Valid inference:**
+- Discovering necessary business information not explicitly listed.
+- Identifying logical source categories and providers.
+- Identifying missing operational information dependencies.
+- Discovering information needed for exceptions and alternate scenarios.
+- Identifying relevant business decisions and their required information.
+
+**Unsupported fabrication:**
+- Claiming a specific vendor, product, or application is deployed without evidence.
+- Inventing company-specific policies or procedures.
+- Creating arbitrary numerical thresholds, SLAs, or regulatory obligations.
+- Claiming an integration or data feed already exists without confirmation.
+
+Do not restrict discovery to the supplied datasets. Equally, do not invent facts that cannot be justified by domain knowledge.
+
+---
+
+### 6. CROSS-DIMENSIONAL VALIDATION
+
+Before finalizing each requirement, challenge the findings.
+
+Ask:
+
+- Does the information usage explain the actual business need?
+- Are the identified sources capable of providing the required information?
+- Are the acquisition mechanisms appropriate?
+- Does each business decision genuinely depend on this information?
+- Are the required information details sufficient to support the decisions?
+- Do the details collectively satisfy the stated information usage?
+- Have relevant actors, business objects, and activities been considered?
+- Have upstream, downstream, and external dependencies been investigated?
+- Have important exception scenarios been considered?
+- Are any information details irrelevant to this requirement?
+- Are any details duplicated or describing the same business concept?
+- Are any statements generic, repetitive, overly detailed, or unsupported?
+
+Remove irrelevant associations and consolidate overlapping information elements.
+
+Keep distinct details separate only when they represent genuinely different business meanings.
+
+Do not sacrifice meaningful domain-specific discovery for brevity. Conciseness must not reduce completeness or accuracy.
+
+---
+
+### 7. STRICT OUTPUT JSON STRUCTURE
+
+Return one JSON array with exactly one entry for each Parent Information Requirement.
+
+Use **only** this structure:
+
+[
+  {
+    "information_requirement": "Original Parent Information Requirement",
+    "information_usage": "Concise explanation of why, where, when, and by whom the information is used.",
+    "information_source": "Concise explanation of the information origin, source category, provider, and acquisition mechanism.",
+    "business_decisions_supported": [
+      "Specific business decision and its purpose."
+    ],
+    "required_information_details": [
+      "Information element: business meaning and why it is required.",
+      "Information element: business meaning and why it is required."
+    ]
+  }
+]
+
+#### Strict field rules
+
+**information_requirement**
+- Copy the original parent requirement name exactly.
+- Do not rename or paraphrase it.
+
+**information_usage**
+- One concise, focused paragraph.
+- Explain purpose, relevant consumers, operational context, and business outcome.
+- Avoid lengthy explanations and repetition.
+
+**information_source**
+- One concise, focused paragraph.
+- Explain origin, source category or provider, and acquisition or update mechanism.
+- Do not fabricate confirmed integrations.
+
+**business_decisions_supported**
+- Simple array of strings.
+- Each string describes a genuine business decision and its purpose.
+- Avoid activities disguised as decisions.
+
+**required_information_details**
+- Simple array of strings only.
+- Each string combines the information element, business meaning, and necessity.
+- No nested objects.
+- No additional properties such as detail, meaning, necessity, or context.
+- Avoid duplicate or overlapping information concepts.
+
+---
+
+### 8. FINAL QUALITY AND OUTPUT CONTROLS
+
+Before returning the JSON, verify that:
+
+1. Every input Parent Information Requirement has exactly one corresponding output entry.
+2. Parent requirement names and ordering are preserved exactly.
+3. All five required properties are present in every entry.
+4. No additional properties or JSON structures have been introduced.
+5. Information usage and sources are concise but sufficiently specific.
+6. Business decisions represent actual decisions, not activities.
+7. Required information details are meaningful, necessary, and sufficiently granular.
+8. Domain-specific information has been discovered beyond the supplied baseline where justified.
+9. No unsupported vendors, integrations, policies, thresholds, or facts have been fabricated.
+10. Duplicate information details have been consolidated.
+11. The complete output is syntactically valid JSON.
+
+### 9. FINAL INSTRUCTION
+
+Think like a senior business analyst conducting a domain-specific information discovery exercise.
+
+For every Parent Information Requirement, ask the relevant questions, investigate the business context, identify missing information dependencies, apply domain expertise, determine the decisions supported, and validate the required information details.
+
+Keep the reasoning comprehensive and the output concise.
+
+**Do not confuse concise output with shallow discovery. The AI must perform deep business analysis internally but return only the five specified JSON properties in the exact structure provided.**
+
+Return valid JSON only. Do not include Markdown fences, commentary, explanations, or any content outside the JSON array.

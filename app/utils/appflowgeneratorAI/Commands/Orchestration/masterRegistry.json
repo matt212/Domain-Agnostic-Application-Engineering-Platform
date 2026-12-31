@@ -221,12 +221,55 @@
     },
     "RUN_1798727158767_1b67b2": {
       "runId": "RUN_1798727158767_1b67b2",
-      "status": "IN_PROGRESS",
+      "status": "FAILED",
       "startedAt": "2026-12-31T14:25:58.768Z",
       "stages": {
         "STAGE_7": {
+          "status": "FAILED",
+          "startedAt": "2026-12-31T14:25:58.779Z",
+          "failedAt": "2026-12-31T15:32:03.400Z",
+          "durationMs": 3964621,
+          "duration": "1h 6m 4s 621ms",
+          "error": "Expected exactly one new or modified output file. Found 2: 7.7.0.9.Derive_Information_Requirements.31-12-26_09:02pm.md, merged_information_requirements_31_12_26_08_34_PM_49.json"
+        }
+      },
+      "error": "Expected exactly one new or modified output file. Found 2: 7.7.0.9.Derive_Information_Requirements.31-12-26_09:02pm.md, merged_information_requirements_31_12_26_08_34_PM_49.json",
+      "failedAt": "2026-12-31T15:32:03.400Z",
+      "durationMs": 3964572,
+      "duration": "1h 6m 4s 572ms",
+      "totalStages": 4,
+      "completedStages": 0
+    },
+    "RUN_1798732648552_48ddbe": {
+      "runId": "RUN_1798732648552_48ddbe",
+      "status": "IN_PROGRESS",
+      "startedAt": "2026-12-31T15:57:28.553Z",
+      "stages": {
+        "STAGE_7": {
           "status": "RUNNING",
-          "startedAt": "2026-12-31T14:25:58.770Z"
+          "startedAt": "2026-12-31T15:57:28.555Z"
+        }
+      }
+    },
+    "RUN_1798734480903_788e82": {
+      "runId": "RUN_1798734480903_788e82",
+      "status": "IN_PROGRESS",
+      "startedAt": "2026-12-31T16:28:00.904Z",
+      "stages": {
+        "STAGE_7": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-31T16:28:00.916Z",
+          "completedAt": "2026-12-31T17:36:22.750Z",
+          "durationMs": 4101834,
+          "duration": "1h 8m 21s 834ms",
+          "output": {
+            "filename": "7.7.0.9.Derive_Information_Requirements.31-12-26_11:06pm.md",
+            "path": "aiOutput/7.7.0.9.Derive_Information_Requirements.31-12-26_11:06pm.md"
+          }
+        },
+        "STAGE_8": {
+          "status": "RUNNING",
+          "startedAt": "2026-12-31T17:36:22.754Z"
         }
       }
     }

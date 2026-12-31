@@ -1,0 +1,70 @@
+{
+  "runs": {
+    "RUN_1798739136710_d1eb36": {
+      "runId": "RUN_1798739136710_d1eb36",
+      "status": "COMPLETED",
+      "startedAt": "2026-12-31T17:45:36.711Z",
+      "stages": {
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-31T17:45:36.723Z",
+          "completedAt": "2026-12-31T17:45:36.943Z",
+          "durationMs": 220,
+          "duration": "0h 0m 0s 220ms",
+          "output": {
+            "filename": "merged_information_requirements_31_12_26_11_15_PM.json",
+            "path": "aiOutput/merged_information_requirements_31_12_26_11_15_PM.json"
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-31T17:45:36.952Z",
+          "completedAt": "2026-12-31T17:45:37.635Z",
+          "durationMs": 683,
+          "duration": "0h 0m 0s 683ms",
+          "output": {
+            "filename": "information_requirements_structural_validation-31-12-26_23:15.json",
+            "path": "aiOutput/information_requirements_structural_validation-31-12-26_23:15.json"
+          }
+        }
+      },
+      "completedAt": "2026-12-31T17:45:37.639Z",
+      "durationMs": 928,
+      "duration": "0h 0m 0s 928ms",
+      "totalStages": 2
+    },
+    "RUN_1798739309239_87bed2": {
+      "runId": "RUN_1798739309239_87bed2",
+      "status": "COMPLETED",
+      "startedAt": "2026-12-31T17:48:29.240Z",
+      "stages": {
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-31T17:48:29.257Z",
+          "completedAt": "2026-12-31T17:48:29.493Z",
+          "durationMs": 236,
+          "duration": "0h 0m 0s 236ms",
+          "output": {
+            "filename": "merged_information_requirements_31_12_26_11_18_PM.json",
+            "path": "aiOutput/merged_information_requirements_31_12_26_11_18_PM.json"
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-31T17:48:29.509Z",
+          "completedAt": "2026-12-31T17:48:30.463Z",
+          "durationMs": 954,
+          "duration": "0h 0m 0s 954ms",
+          "output": {
+            "filename": "information_requirements_structural_validation-31-12-26_23:18.json",
+            "path": "aiOutput/information_requirements_structural_validation-31-12-26_23:18.json"
+          }
+        }
+      },
+      "completedAt": "2026-12-31T17:48:30.466Z",
+      "durationMs": 1226,
+      "duration": "0h 0m 1s 226ms",
+      "totalStages": 2
+    }
+  }
+}

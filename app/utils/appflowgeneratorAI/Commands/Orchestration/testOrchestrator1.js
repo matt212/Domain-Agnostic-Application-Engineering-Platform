@@ -258,6 +258,7 @@ const STAGES = [
     {
         id: "STAGE_7",
         script: "dummyStage7.js",
+        outputPrefix:"7.7.0.9.",
         inputStages: [],
         inputFiles: [
             path.join(OUTPUT_DIR, "7.6_Business_Objects.30-12-26_06:46pm.md"),
@@ -271,6 +272,7 @@ const STAGES = [
     {
         id: "STAGE_8",
         script: "dummyStage8.js",
+        outputPrefix:"7.7.0.10.",
         inputStages: [],
         inputFiles: [
             path.join(OUTPUT_DIR, "7.6_Business_Objects.30-12-26_06:46pm.md"),
@@ -284,6 +286,7 @@ const STAGES = [
     {
         id: "STAGE_9",
         script: "dummyStage9.js",
+        outputPrefix:"7.7.0.11.",
         inputStages: [],
         inputFiles: [
             path.join(OUTPUT_DIR, "7.6_Business_Objects.30-12-26_06:46pm.md"),
@@ -297,6 +300,7 @@ const STAGES = [
     {
         id: "STAGE_10",
         script: "dummyStage10.js",
+        outputPrefix:"7.7.0.12.",
         inputStages: [],
         inputFiles: [
             path.join(OUTPUT_DIR, "7.6_Business_Objects.30-12-26_06:46pm.md"),
@@ -425,12 +429,17 @@ function getOutputSnapshot() {
 // DETECT STAGE OUTPUT
 // ============================================================
 
-function detectStageOutput(beforeSnapshot) {
+function detectStageOutput(stage, beforeSnapshot) {
 
     const afterSnapshot = getOutputSnapshot();
 
     const changedFiles = Object.keys(afterSnapshot).filter(
         filename => {
+
+            // Only consider files belonging to this stage.
+            if (!filename.startsWith(stage.outputPrefix)) {
+                return false;
+            }
 
             const before = beforeSnapshot[filename];
             const after = afterSnapshot[filename];
@@ -446,7 +455,8 @@ function detectStageOutput(beforeSnapshot) {
     if (changedFiles.length !== 1) {
 
         throw new Error(
-            `Expected exactly one new or modified output file. Found ${changedFiles.length}: ${changedFiles.join(", ")}`
+            `Expected exactly one output for ${stage.id}. ` +
+            `Found ${changedFiles.length}: ${changedFiles.join(", ")}`
         );
     }
 
@@ -512,7 +522,7 @@ function executeStage(stage, inputFiles) {
 
         const durationMs = endTime - startTime;
 
-        const output = detectStageOutput(beforeSnapshot);
+        const output = detectStageOutput(stage, beforeSnapshot);
 
         console.log("\nOUTPUT DETECTED:", output.filename);
         console.log("STARTED AT:", startedAt);

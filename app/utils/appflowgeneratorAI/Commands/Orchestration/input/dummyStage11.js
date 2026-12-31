@@ -342,7 +342,7 @@ function main() {
 try {
   //  main();
 
-  let mains=getOutputFilenames("RUN_1798660378917_20dc9k")
+  let mains=getOutputFilenames(process.env.RUN_ID);
   main1(mains);
 
 } catch (error) {
@@ -386,9 +386,11 @@ function getOutputFilenames(runId) {
 
 */
 
+const REGISTRY_FILE = path.resolve(__dirname, "../masterRegistry.json");
 
+const registry = fs.readFileSync(REGISTRY_FILE, "utf8");
    
-    const registry = fs.readFileSync("app/utils/appflowgeneratorAI/commands/Orchestration/masterRegistry.json", "utf8");
+  //  let registry1 = fs.readFileSync("app/utils/appflowgeneratorAI/commands/Orchestration/masterRegistry.json", "utf8");
 
     const run = JSON.parse(registry).runs[runId];
 
