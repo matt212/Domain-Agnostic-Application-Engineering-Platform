@@ -292,6 +292,94 @@
       "durationMs": 6043532,
       "duration": "1h 40m 43s 532ms",
       "totalStages": 5
+    },
+   
+    "RUN_1798702783833_c20bed": {
+      "runId": "RUN_1798702783833_c20bed",
+      "status": "FAILED",
+      "startedAt": "2026-12-31T07:39:43.834Z",
+      "stages": {
+        "STAGE_7": {
+          "status": "FAILED",
+          "startedAt": "2026-12-31T07:39:43.855Z",
+          "failedAt": "2026-12-31T08:52:50.789Z",
+          "durationMs": 4386934,
+          "duration": "1h 13m 6s 934ms",
+          "error": "Expected exactly one new or modified output file. Found 0: "
+        }
+      },
+      "error": "Expected exactly one new or modified output file. Found 0: ",
+      "failedAt": "2026-12-31T08:52:50.789Z",
+      "durationMs": 4386822,
+      "duration": "1h 13m 6s 822ms",
+      "totalStages": 1,
+      "completedStages": 0
+    },
+    "RUN_1798707788658_9d711c": {
+      "runId": "RUN_1798707788658_9d711c",
+      "status": "COMPLETED",
+      "startedAt": "2026-12-31T09:03:08.659Z",
+      "stages": {
+        "STAGE_8": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-31T09:03:08.666Z",
+          "completedAt": "2026-12-31T10:27:00.270Z",
+          "durationMs": 5031604,
+          "duration": "1h 23m 51s 604ms",
+          "output": {
+            "filename": "7.7.0.10.Derive_Information_Requirements.31-12-26_03:57pm.md",
+            "path": "aiOutput/7.7.0.10.Derive_Information_Requirements.31-12-26_03:57pm.md"
+          }
+        }
+      },
+      "completedAt": "2026-12-31T10:27:00.274Z",
+      "durationMs": 5031504,
+      "duration": "1h 23m 51s 504ms",
+      "totalStages": 1
+    },
+    "RUN_1798718922886_b4cc4c": {
+      "runId": "RUN_1798718922886_b4cc4c",
+      "status": "COMPLETED",
+      "startedAt": "2026-12-31T12:08:42.887Z",
+      "stages": {
+        "STAGE_9": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-31T12:08:42.895Z",
+          "completedAt": "2026-12-31T13:04:09.614Z",
+          "durationMs": 3326719,
+          "duration": "0h 55m 26s 719ms",
+          "output": {
+            "filename": "7.7.0.11.Derive_Information_Requirements.31-12-26_06:34pm.md",
+            "path": "aiOutput/7.7.0.11.Derive_Information_Requirements.31-12-26_06:34pm.md"
+          }
+        }
+      },
+      "durationMs": 3326717,
+      "duration": "0h 55m 26s 717ms",
+      "totalStages": 1,
+      "completedStages": 0
+    },
+    "RUN_1798723724004_2c6b22": {
+      "runId": "RUN_1798723724004_2c6b22",
+      "status": "COMPLETED",
+      "startedAt": "2026-12-31T13:28:44.005Z",
+      "stages": {
+        "STAGE_10": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-31T13:28:44.012Z",
+          "completedAt": "2026-12-31T14:19:12.406Z",
+          "durationMs": 3028394,
+          "duration": "0h 50m 28s 394ms",
+          "output": {
+            "filename": "7.7.0.12.Derive_Information_Requirements.31-12-26_07:49pm.md",
+            "path": "aiOutput/7.7.0.12.Derive_Information_Requirements.31-12-26_07:49pm.md"
+          }
+        }
+      },
+      "completedAt": "2026-12-31T14:19:12.416Z",
+      "durationMs": 3028415,
+      "duration": "0h 50m 28s 415ms",
+      "totalStages": 1
     }
   }
 }

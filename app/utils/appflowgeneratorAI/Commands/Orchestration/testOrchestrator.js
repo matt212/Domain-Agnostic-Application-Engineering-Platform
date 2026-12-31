@@ -239,7 +239,7 @@ const REGISTRY_FILE = path.join(
 const RUN_ID =
     `RUN_${Date.now()}_${randomUUID().slice(0, 6)}`;
 
-fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+fs.mkdirSync(OUTPUT_DIR+"/"+RUN_ID, { recursive: true });
 
 // ============================================================
 // STAGE CONFIGURATION
@@ -280,11 +280,11 @@ const STAGES = [
         script: "dummyStage5.js",
         inputStages: "ALL_PREVIOUS"
     },
-    // {
-    //     id: "STAGE_6",
-    //     script: "dummyStage6.js",
-    //     inputStages: "ALL_PREVIOUS"
-    // },
+    {
+        id: "STAGE_6",
+        script: "dummyStage6.js",
+        inputStages: "ALL_PREVIOUS"
+    },
     // {
     //     id: "STAGE_7",
     //     script: "dummyStage7.js",

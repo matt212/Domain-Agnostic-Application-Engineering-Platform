@@ -623,8 +623,7 @@ app/utils/appflowgeneratorAI/commands/interactiveDiscovery7.7.0.6.Derive_Derive_
 
 
 ----------------
-node app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage5.js  app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/7.6_Business_Objects.30-12-26_06:46pm.md app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/7.7.1_Actors_list.30-12-26_07:13pm.md app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/7.7.0.4.Derive_Actors_Roles_Resonsibility_Authorization.30-12-26_07:50pm.md app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/7.7.0.5.Derive_ACTOR_BUSINESS_OBJECT_RELATIONSHIP.31-12-26_12:16am.md
-app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/7.7.0.6.Derive_ACTOR_BUSINESS_Activities.31-12-26_12:56am.md
+node app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage6.js  app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/7.6_Business_Objects.30-12-26_06:46pm.md app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/7.7.1_Actors_list.30-12-26_07:13pm.md app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/7.7.0.4.Derive_Actors_Roles_Resonsibility_Authorization.30-12-26_07:50pm.md app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/7.7.0.5.Derive_ACTOR_BUSINESS_OBJECT_RELATIONSHIP.31-12-26_12:16am.md app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/7.7.0.6.Derive_ACTOR_BUSINESS_Activities.31-12-26_12:56am.md
 --metal
  GGML_METAL_TENSOR_ENABLE=1 \
 node app/utils/appflowgeneratorAI/Commands/8.0.14.1.userStoriesAssestment.js
