@@ -1382,3 +1382,5 @@ Keep the reasoning comprehensive and the output concise.
 
 Return valid JSON only. Do not include Markdown fences, commentary, explanations, or any content outside the JSON array.
 
+Assistant:
+
