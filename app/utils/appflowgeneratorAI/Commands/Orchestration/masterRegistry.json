@@ -1,232 +1,5 @@
 {
   "runs": {
-    "RUN_1798616718720_df778c": {
-      "runId": "RUN_1798616718720_df778c",
-      "status": "FAILED",
-      "stages": {},
-      "error": "Expected exactly one new output file. Found: 0"
-    },
-    "RUN_1798616902528_1a9da0": {
-      "runId": "RUN_1798616902528_1a9da0",
-      "status": "FAILED",
-      "stages": {},
-      "error": "Expected exactly one new output file. Found: 0"
-    },
-    "RUN_1798617108237_a068e3": {
-      "runId": "RUN_1798617108237_a068e3",
-      "status": "FAILED",
-      "stages": {},
-      "error": "Command failed: /usr/local/Cellar/node/26.15.1_3/bin/node /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage1.js"
-    },
-    "RUN_1798617151962_f8028a": {
-      "runId": "RUN_1798617151962_f8028a",
-      "status": "FAILED",
-      "stages": {},
-      "error": "Command failed: /usr/local/Cellar/node/26.15.1_3/bin/node /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage1.js"
-    },
-    "RUN_1798617262605_dcffe4": {
-      "runId": "RUN_1798617262605_dcffe4",
-      "status": "FAILED",
-      "stages": {
-        "STAGE_1": {
-          "status": "COMPLETED",
-          "filename": "7.6 Business Objects.30-12-26_01:24pm.md",
-          "path": "aiOutput/7.6 Business Objects.30-12-26_01:24pm.md"
-        }
-      },
-      "error": "Command failed: /usr/local/Cellar/node/26.15.1_3/bin/node /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage2.js /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/7.6 Business Objects.30-12-26_01:24pm.md"
-    },
-    "RUN_1798617335814_f4a4f9": {
-      "runId": "RUN_1798617335814_f4a4f9",
-      "status": "FAILED",
-      "stages": {
-        "STAGE_1": {
-          "status": "COMPLETED",
-          "filename": "7.6 Business Objects.30-12-26_01:25pm.md",
-          "path": "aiOutput/7.6 Business Objects.30-12-26_01:25pm.md"
-        }
-      },
-      "error": "Command failed: /usr/local/Cellar/node/26.15.1_3/bin/node /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage2.js /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/7.6 Business Objects.30-12-26_01:25pm.md"
-    },
-    "RUN_1798617370503_234e01": {
-      "runId": "RUN_1798617370503_234e01",
-      "status": "FAILED",
-      "stages": {
-        "STAGE_1": {
-          "status": "COMPLETED",
-          "filename": "7.6 Business Objects.30-12-26_01:26pm.md",
-          "path": "aiOutput/7.6 Business Objects.30-12-26_01:26pm.md"
-        }
-      },
-      "error": "Command failed: /usr/local/Cellar/node/26.15.1_3/bin/node /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage2.js /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/7.6 Business Objects.30-12-26_01:26pm.md"
-    },
-    "RUN_1798617472031_990c4f": {
-      "runId": "RUN_1798617472031_990c4f",
-      "status": "COMPLETED",
-      "stages": {
-        "STAGE_1": {
-          "status": "COMPLETED",
-          "filename": "7.6 Business Objects.30-12-26_01:27pm.md",
-          "path": "aiOutput/7.6 Business Objects.30-12-26_01:27pm.md"
-        },
-        "STAGE_2": {
-          "status": "COMPLETED",
-          "filename": "dummy_stage2_1798617478087.json",
-          "path": "aiOutput/dummy_stage2_1798617478087.json"
-        }
-      }
-    },
-    "RUN_1798620566321_3afb40": {
-      "runId": "RUN_1798620566321_3afb40",
-      "status": "FAILED",
-      "stages": {
-        "STAGE_1": {
-          "status": "COMPLETED",
-          "filename": "7.6 Business Objects.30-12-26_02:19pm.md",
-          "path": "aiOutput/7.6 Business Objects.30-12-26_02:19pm.md"
-        }
-      },
-      "error": "Command failed: /usr/local/Cellar/node/26.15.1_3/bin/node /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage2.js /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/7.6 Business Objects.30-12-26_02:19pm.md"
-    },
-    "RUN_1798624374349_6d0603": {
-      "runId": "RUN_1798624374349_6d0603",
-      "status": "FAILED",
-      "stages": {
-        "STAGE_1": {
-          "status": "COMPLETED",
-          "filename": "7.6_Business_Objects.30-12-26_03:22pm.md",
-          "path": "aiOutput/7.6_Business_Objects.30-12-26_03:22pm.md"
-        }
-      },
-      "error": "Command failed: /usr/local/Cellar/node/26.15.1_3/bin/node /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage2.js /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/7.6_Business_Objects.30-12-26_03:22pm.md"
-    },
-    "RUN_1798627194159_65ebd5": {
-      "runId": "RUN_1798627194159_65ebd5",
-      "status": "IN_PROGRESS",
-      "stages": {}
-    },
-    "RUN_1798627249074_6ba510": {
-      "runId": "RUN_1798627249074_6ba510",
-      "status": "IN_PROGRESS",
-      "stages": {}
-    },
-    "RUN_1798627764124_eda19a": {
-      "runId": "RUN_1798627764124_eda19a",
-      "status": "COMPLETED",
-      "stages": {
-        "STAGE_1": {
-          "status": "COMPLETED",
-          "filename": "7.6_Business_Objects.30-12-26_04:19pm.md",
-          "path": "aiOutput/7.6_Business_Objects.30-12-26_04:19pm.md"
-        },
-        "STAGE_2": {
-          "status": "COMPLETED",
-          "filename": "7.7.1_Actors_list.30-12-26_04:44pm.md",
-          "path": "aiOutput/7.7.1_Actors_list.30-12-26_04:44pm.md"
-        }
-      }
-    },
-    "RUN_1798629908576_dd8d62": {
-      "runId": "RUN_1798629908576_dd8d62",
-      "status": "COMPLETED",
-      "stages": {
-        "STAGE_1": {
-          "status": "COMPLETED",
-          "filename": "7.6_Business_Objects.30-12-26_04:55pm.md",
-          "path": "aiOutput/7.6_Business_Objects.30-12-26_04:55pm.md"
-        },
-        "STAGE_2": {
-          "status": "COMPLETED",
-          "filename": "7.7.1_Actors_list.30-12-26_05:19pm.md",
-          "path": "aiOutput/7.7.1_Actors_list.30-12-26_05:19pm.md"
-        }
-      }
-    },
-    "RUN_1798631645572_f96b02": {
-      "runId": "RUN_1798631645572_f96b02",
-      "status": "COMPLETED",
-      "startedAt": "2026-12-30T11:54:05.573Z",
-      "stages": {
-        "STAGE_1": {
-          "status": "COMPLETED",
-          "output": {
-            "filename": "7.6_Business_Objects.30-12-26_05:24pm.md",
-            "path": "aiOutput/7.6_Business_Objects.30-12-26_05:24pm.md"
-          },
-          "completedAt": "2026-12-30T12:17:53.390Z"
-        },
-        "STAGE_2": {
-          "status": "COMPLETED",
-          "output": {
-            "filename": "7.7.1_Actors_list.30-12-26_05:47pm.md",
-            "path": "aiOutput/7.7.1_Actors_list.30-12-26_05:47pm.md"
-          },
-          "completedAt": "2026-12-30T12:21:06.261Z"
-        }
-      },
-      "completedAt": "2026-12-30T12:21:06.262Z"
-    },
-    "RUN_1798636591645_2dcd4a": {
-      "runId": "RUN_1798636591645_2dcd4a",
-      "status": "FAILED",
-      "startedAt": "2026-12-30T13:16:31.646Z",
-      "stages": {
-        "STAGE_1": {
-          "status": "COMPLETED",
-          "output": {
-            "filename": "7.6_Business_Objects.30-12-26_06:46pm.md",
-            "path": "aiOutput/7.6_Business_Objects.30-12-26_06:46pm.md"
-          },
-          "completedAt": "2026-12-30T13:43:41.978Z"
-        },
-        "STAGE_2": {
-          "status": "COMPLETED",
-          "output": {
-            "filename": "7.7.1_Actors_list.30-12-26_07:13pm.md",
-            "path": "aiOutput/7.7.1_Actors_list.30-12-26_07:13pm.md"
-          },
-          "completedAt": "2026-12-30T13:46:53.303Z"
-        },
-        "STAGE_3": {
-          "status": "RUNNING",
-          "startedAt": "2026-12-30T13:46:53.304Z"
-        }
-      },
-      "error": "Command failed: /usr/local/Cellar/node/26.15.1_3/bin/node /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage3.js /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/7.6_Business_Objects.30-12-26_06:46pm.md /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/7.7.1_Actors_list.30-12-26_07:13pm.md",
-      "failedAt": "2026-12-30T13:46:53.440Z"
-    },
-    "RUN_1798638985484_f529e3": {
-      "runId": "RUN_1798638985484_f529e3",
-      "status": "COMPLETED",
-      "startedAt": "2026-12-30T13:56:25.485Z",
-      "stages": {
-        "STAGE_1": {
-          "status": "COMPLETED",
-          "output": {
-            "filename": "7.6_Business_Objects.30-12-26_07:26pm.md",
-            "path": "aiOutput/7.6_Business_Objects.30-12-26_07:26pm.md"
-          },
-          "completedAt": "2026-12-30T14:18:20.115Z"
-        },
-        "STAGE_2": {
-          "status": "COMPLETED",
-          "output": {
-            "filename": "7.7.1_Actors_list.30-12-26_07:48pm.md",
-            "path": "aiOutput/7.7.1_Actors_list.30-12-26_07:48pm.md"
-          },
-          "completedAt": "2026-12-30T14:20:54.602Z"
-        },
-        "STAGE_3": {
-          "status": "COMPLETED",
-          "output": {
-            "filename": "7.7.0.4.Derive_Actors_Roles_Resonsibility_Authorization.30-12-26_07:50pm.md",
-            "path": "aiOutput/7.7.0.4.Derive_Actors_Roles_Resonsibility_Authorization.30-12-26_07:50pm.md"
-          },
-          "completedAt": "2026-12-30T14:46:19.675Z"
-        }
-      },
-      "completedAt": "2026-12-30T14:46:19.676Z"
-    },
     "RUN_1798660378917_20dc9a": {
       "runId": "RUN_1798660378917_20dc9a",
       "status": "COMPLETED",
@@ -293,7 +66,72 @@
       "duration": "1h 40m 43s 532ms",
       "totalStages": 5
     },
-   
+    "RUN_1798660378917_20dc9k": {
+      "runId": "RUN_1798660378917_20dc9k",
+      "status": "COMPLETED",
+      "startedAt": "2026-12-30T19:52:58.917Z",
+      "stages": {
+        "STAGE_8": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-30T19:52:58.927Z",
+          "completedAt": "2026-12-30T20:19:20.530Z",
+          "durationMs": 1581603,
+          "duration": "0h 26m 21s 603ms",
+          "output": {
+            "filename": "7.7.0.8.Derive_Information_Requirements.31-12-26_12:18pm.md",
+            "path": ""
+          }
+        },
+        "STAGE_9": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-30T20:19:20.539Z",
+          "completedAt": "2026-12-30T20:22:03.652Z",
+          "durationMs": 163113,
+          "duration": "0h 2m 43s 113ms",
+          "output": {
+            "filename": "7.7.0.9.Derive_Information_Requirements.31-12-26_02:22pm.md",
+            "path": ""
+          }
+        },
+        "STAGE_10": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-30T20:22:03.659Z",
+          "completedAt": "2026-12-30T20:43:29.895Z",
+          "durationMs": 1286236,
+          "duration": "0h 21m 26s 236ms",
+          "output": {
+            "filename": "7.7.0.10.Derive_Information_Requirements.31-12-26_03:57pm.md",
+            "path": ""
+          }
+        },
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-30T20:43:29.898Z",
+          "completedAt": "2026-12-30T21:08:00.594Z",
+          "durationMs": 1470696,
+          "duration": "0h 24m 30s 696ms",
+          "output": {
+            "filename": "7.7.0.11.Derive_Information_Requirements.31-12-26_06:34pm.md",
+            "path": ""
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-30T21:08:00.599Z",
+          "completedAt": "2026-12-30T21:33:42.356Z",
+          "durationMs": 1541757,
+          "duration": "0h 25m 41s 757ms",
+          "output": {
+            "filename": "7.7.0.12.Derive_Information_Requirements.31-12-26_07:49pm.md",
+            "path": ""
+          }
+        }
+      },
+      "completedAt": "2026-12-30T21:33:42.357Z",
+      "durationMs": 6043532,
+      "duration": "6h 40m 43s 532ms",
+      "totalStages": 5
+    },
     "RUN_1798702783833_c20bed": {
       "runId": "RUN_1798702783833_c20bed",
       "status": "FAILED",
@@ -380,6 +218,17 @@
       "durationMs": 3028415,
       "duration": "0h 50m 28s 415ms",
       "totalStages": 1
+    },
+    "RUN_1798727158767_1b67b2": {
+      "runId": "RUN_1798727158767_1b67b2",
+      "status": "IN_PROGRESS",
+      "startedAt": "2026-12-31T14:25:58.768Z",
+      "stages": {
+        "STAGE_7": {
+          "status": "RUNNING",
+          "startedAt": "2026-12-31T14:25:58.770Z"
+        }
+      }
     }
   }
 }
