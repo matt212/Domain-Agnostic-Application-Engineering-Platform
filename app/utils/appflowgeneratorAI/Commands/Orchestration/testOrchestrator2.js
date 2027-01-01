@@ -279,6 +279,16 @@ const STAGES = [
         RUN_ID: "RUN_1798660378917_20dc9a"/* run id of first stages business object  and more */
     }
     },
+    {
+        id: "STAGE_13",
+        script: "dummyStage13.js",
+        outputPrefix:"8.0.3.",
+        inputStages: "ALL_PREVIOUS",
+        inputFiles: [],
+        env: {
+        RUN_ID: "RUN_1798660378917_20dc9a"/* run id of first stages business object  and more */
+    }
+    }
     // {
     //     id: "STAGE_9",
     //     script: "dummyStage9.js",

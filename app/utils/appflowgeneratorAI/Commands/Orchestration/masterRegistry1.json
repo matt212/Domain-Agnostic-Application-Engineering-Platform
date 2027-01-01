@@ -65,6 +65,394 @@
       "durationMs": 1226,
       "duration": "0h 0m 1s 226ms",
       "totalStages": 2
+    },
+    "RUN_1798785678290_bebaa1": {
+      "runId": "RUN_1798785678290_bebaa1",
+      "status": "FAILED",
+      "startedAt": "2027-01-01T06:41:18.291Z",
+      "stages": {
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:41:18.300Z",
+          "completedAt": "2027-01-01T06:41:18.402Z",
+          "durationMs": 102,
+          "duration": "0h 0m 0s 102ms",
+          "output": {
+            "filename": "merged_information_requirements_01_01_27_12_11_PM.json",
+            "path": "aiOutput/merged_information_requirements_01_01_27_12_11_PM.json"
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:41:18.407Z",
+          "completedAt": "2027-01-01T06:41:18.733Z",
+          "durationMs": 326,
+          "duration": "0h 0m 0s 326ms",
+          "output": {
+            "filename": "information_requirements_structural_validation-01-01-27_12:11.json",
+            "path": "aiOutput/information_requirements_structural_validation-01-01-27_12:11.json"
+          }
+        },
+        "STAGE_13": {
+          "status": "FAILED",
+          "startedAt": "2027-01-01T06:41:18.737Z",
+          "failedAt": "2027-01-01T06:41:18.837Z",
+          "durationMs": 100,
+          "duration": "0h 0m 0s 100ms",
+          "error": "Expected exactly one output for STAGE_13. Found 0: "
+        }
+      },
+      "error": "Expected exactly one output for STAGE_13. Found 0: ",
+      "failedAt": "2027-01-01T06:41:18.837Z",
+      "durationMs": 546,
+      "duration": "0h 0m 0s 546ms",
+      "totalStages": 3,
+      "completedStages": 2
+    },
+    "RUN_1798785777841_a42f62": {
+      "runId": "RUN_1798785777841_a42f62",
+      "status": "FAILED",
+      "startedAt": "2027-01-01T06:42:57.841Z",
+      "stages": {
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:42:57.849Z",
+          "completedAt": "2027-01-01T06:42:57.993Z",
+          "durationMs": 144,
+          "duration": "0h 0m 0s 144ms",
+          "output": {
+            "filename": "merged_information_requirements_01_01_27_12_12_PM.json",
+            "path": "aiOutput/merged_information_requirements_01_01_27_12_12_PM.json"
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:42:57.999Z",
+          "completedAt": "2027-01-01T06:42:58.303Z",
+          "durationMs": 304,
+          "duration": "0h 0m 0s 304ms",
+          "output": {
+            "filename": "information_requirements_structural_validation-01-01-27_12:12.json",
+            "path": "aiOutput/information_requirements_structural_validation-01-01-27_12:12.json"
+          }
+        },
+        "STAGE_13": {
+          "status": "FAILED",
+          "startedAt": "2027-01-01T06:42:58.308Z",
+          "failedAt": "2027-01-01T06:42:58.403Z",
+          "durationMs": 95,
+          "duration": "0h 0m 0s 95ms",
+          "error": "Expected exactly one output for STAGE_13. Found 0: "
+        }
+      },
+      "error": "Expected exactly one output for STAGE_13. Found 0: ",
+      "failedAt": "2027-01-01T06:42:58.403Z",
+      "durationMs": 562,
+      "duration": "0h 0m 0s 562ms",
+      "totalStages": 3,
+      "completedStages": 2
+    },
+    "RUN_1798786203979_bce19e": {
+      "runId": "RUN_1798786203979_bce19e",
+      "status": "FAILED",
+      "startedAt": "2027-01-01T06:50:03.979Z",
+      "stages": {
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:50:03.988Z",
+          "completedAt": "2027-01-01T06:50:04.091Z",
+          "durationMs": 103,
+          "duration": "0h 0m 0s 103ms",
+          "output": {
+            "filename": "merged_information_requirements_01_01_27_12_20_PM.json",
+            "path": "aiOutput/merged_information_requirements_01_01_27_12_20_PM.json"
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:50:04.095Z",
+          "completedAt": "2027-01-01T06:50:04.395Z",
+          "durationMs": 300,
+          "duration": "0h 0m 0s 300ms",
+          "output": {
+            "filename": "information_requirements_structural_validation-01-01-27_12:20.json",
+            "path": "aiOutput/information_requirements_structural_validation-01-01-27_12:20.json"
+          }
+        },
+        "STAGE_13": {
+          "status": "FAILED",
+          "startedAt": "2027-01-01T06:50:04.400Z",
+          "failedAt": "2027-01-01T06:50:04.496Z",
+          "durationMs": 96,
+          "duration": "0h 0m 0s 96ms",
+          "error": "Command failed: /usr/local/Cellar/node/26.15.1_3/bin/node /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage13.js /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/merged_information_requirements_01_01_27_12_20_PM.json /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/information_requirements_structural_validation-01-01-27_12:20.json"
+        }
+      },
+      "error": "Command failed: /usr/local/Cellar/node/26.15.1_3/bin/node /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage13.js /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/merged_information_requirements_01_01_27_12_20_PM.json /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/information_requirements_structural_validation-01-01-27_12:20.json",
+      "failedAt": "2027-01-01T06:50:04.496Z",
+      "durationMs": 516,
+      "duration": "0h 0m 0s 516ms",
+      "totalStages": 3,
+      "completedStages": 2
+    },
+    "RUN_1798786248438_07b901": {
+      "runId": "RUN_1798786248438_07b901",
+      "status": "FAILED",
+      "startedAt": "2027-01-01T06:50:48.439Z",
+      "stages": {
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:50:48.448Z",
+          "completedAt": "2027-01-01T06:50:48.552Z",
+          "durationMs": 104,
+          "duration": "0h 0m 0s 104ms",
+          "output": {
+            "filename": "merged_information_requirements_01_01_27_12_20_PM_48.json",
+            "path": "aiOutput/merged_information_requirements_01_01_27_12_20_PM_48.json"
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:50:48.557Z",
+          "completedAt": "2027-01-01T06:50:48.870Z",
+          "durationMs": 313,
+          "duration": "0h 0m 0s 313ms",
+          "output": {
+            "filename": "information_requirements_structural_validation-01-01-27_12:20.json",
+            "path": "aiOutput/information_requirements_structural_validation-01-01-27_12:20.json"
+          }
+        },
+        "STAGE_13": {
+          "status": "FAILED",
+          "startedAt": "2027-01-01T06:50:48.875Z",
+          "failedAt": "2027-01-01T06:50:48.971Z",
+          "durationMs": 96,
+          "duration": "0h 0m 0s 96ms",
+          "error": "Command failed: /usr/local/Cellar/node/26.15.1_3/bin/node /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage13.js /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/merged_information_requirements_01_01_27_12_20_PM_48.json /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/information_requirements_structural_validation-01-01-27_12:20.json"
+        }
+      },
+      "error": "Command failed: /usr/local/Cellar/node/26.15.1_3/bin/node /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage13.js /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/merged_information_requirements_01_01_27_12_20_PM_48.json /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/information_requirements_structural_validation-01-01-27_12:20.json",
+      "failedAt": "2027-01-01T06:50:48.971Z",
+      "durationMs": 532,
+      "duration": "0h 0m 0s 532ms",
+      "totalStages": 3,
+      "completedStages": 2
+    },
+    "RUN_1798786283864_b42a7e": {
+      "runId": "RUN_1798786283864_b42a7e",
+      "status": "FAILED",
+      "startedAt": "2027-01-01T06:51:23.865Z",
+      "stages": {
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:51:23.872Z",
+          "completedAt": "2027-01-01T06:51:23.975Z",
+          "durationMs": 103,
+          "duration": "0h 0m 0s 103ms",
+          "output": {
+            "filename": "merged_information_requirements_01_01_27_12_21_PM.json",
+            "path": "aiOutput/merged_information_requirements_01_01_27_12_21_PM.json"
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:51:23.980Z",
+          "completedAt": "2027-01-01T06:51:24.293Z",
+          "durationMs": 313,
+          "duration": "0h 0m 0s 313ms",
+          "output": {
+            "filename": "information_requirements_structural_validation-01-01-27_12:21.json",
+            "path": "aiOutput/information_requirements_structural_validation-01-01-27_12:21.json"
+          }
+        },
+        "STAGE_13": {
+          "status": "FAILED",
+          "startedAt": "2027-01-01T06:51:24.296Z",
+          "failedAt": "2027-01-01T06:51:24.399Z",
+          "durationMs": 103,
+          "duration": "0h 0m 0s 103ms",
+          "error": "Expected exactly one output for STAGE_13. Found 0: "
+        }
+      },
+      "error": "Expected exactly one output for STAGE_13. Found 0: ",
+      "failedAt": "2027-01-01T06:51:24.399Z",
+      "durationMs": 534,
+      "duration": "0h 0m 0s 534ms",
+      "totalStages": 3,
+      "completedStages": 2
+    },
+    "RUN_1798786409197_d8aa5a": {
+      "runId": "RUN_1798786409197_d8aa5a",
+      "status": "FAILED",
+      "startedAt": "2027-01-01T06:53:29.197Z",
+      "stages": {
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:53:29.208Z",
+          "completedAt": "2027-01-01T06:53:29.305Z",
+          "durationMs": 97,
+          "duration": "0h 0m 0s 97ms",
+          "output": {
+            "filename": "merged_information_requirements_01_01_27_12_23_PM.json",
+            "path": "aiOutput/merged_information_requirements_01_01_27_12_23_PM.json"
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:53:29.311Z",
+          "completedAt": "2027-01-01T06:53:29.616Z",
+          "durationMs": 305,
+          "duration": "0h 0m 0s 305ms",
+          "output": {
+            "filename": "information_requirements_structural_validation-01-01-27_12:23.json",
+            "path": "aiOutput/information_requirements_structural_validation-01-01-27_12:23.json"
+          }
+        },
+        "STAGE_13": {
+          "status": "FAILED",
+          "startedAt": "2027-01-01T06:53:29.621Z",
+          "failedAt": "2027-01-01T06:53:29.711Z",
+          "durationMs": 90,
+          "duration": "0h 0m 0s 90ms",
+          "error": "Expected exactly one output for STAGE_13. Found 0: "
+        }
+      },
+      "error": "Expected exactly one output for STAGE_13. Found 0: ",
+      "failedAt": "2027-01-01T06:53:29.711Z",
+      "durationMs": 514,
+      "duration": "0h 0m 0s 514ms",
+      "totalStages": 3,
+      "completedStages": 2
+    },
+    "RUN_1798786449885_9c4b66": {
+      "runId": "RUN_1798786449885_9c4b66",
+      "status": "FAILED",
+      "startedAt": "2027-01-01T06:54:09.886Z",
+      "stages": {
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:54:09.894Z",
+          "completedAt": "2027-01-01T06:54:09.987Z",
+          "durationMs": 93,
+          "duration": "0h 0m 0s 93ms",
+          "output": {
+            "filename": "merged_information_requirements_01_01_27_12_24_PM.json",
+            "path": "aiOutput/merged_information_requirements_01_01_27_12_24_PM.json"
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:54:09.992Z",
+          "completedAt": "2027-01-01T06:54:10.295Z",
+          "durationMs": 303,
+          "duration": "0h 0m 0s 303ms",
+          "output": {
+            "filename": "information_requirements_structural_validation-01-01-27_12:24.json",
+            "path": "aiOutput/information_requirements_structural_validation-01-01-27_12:24.json"
+          }
+        },
+        "STAGE_13": {
+          "status": "FAILED",
+          "startedAt": "2027-01-01T06:54:10.298Z",
+          "failedAt": "2027-01-01T06:54:10.393Z",
+          "durationMs": 95,
+          "duration": "0h 0m 0s 95ms",
+          "error": "Command failed: /usr/local/Cellar/node/26.15.1_3/bin/node /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage13.js /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/merged_information_requirements_01_01_27_12_24_PM.json /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/information_requirements_structural_validation-01-01-27_12:24.json"
+        }
+      },
+      "error": "Command failed: /usr/local/Cellar/node/26.15.1_3/bin/node /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage13.js /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/merged_information_requirements_01_01_27_12_24_PM.json /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/information_requirements_structural_validation-01-01-27_12:24.json",
+      "failedAt": "2027-01-01T06:54:10.393Z",
+      "durationMs": 508,
+      "duration": "0h 0m 0s 508ms",
+      "totalStages": 3,
+      "completedStages": 2
+    },
+    "RUN_1798786480561_76e096": {
+      "runId": "RUN_1798786480561_76e096",
+      "status": "FAILED",
+      "startedAt": "2027-01-01T06:54:40.562Z",
+      "stages": {
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:54:40.571Z",
+          "completedAt": "2027-01-01T06:54:40.668Z",
+          "durationMs": 97,
+          "duration": "0h 0m 0s 97ms",
+          "output": {
+            "filename": "merged_information_requirements_01_01_27_12_24_PM_40.json",
+            "path": "aiOutput/merged_information_requirements_01_01_27_12_24_PM_40.json"
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:54:40.673Z",
+          "completedAt": "2027-01-01T06:54:40.981Z",
+          "durationMs": 308,
+          "duration": "0h 0m 0s 308ms",
+          "output": {
+            "filename": "information_requirements_structural_validation-01-01-27_12:24.json",
+            "path": "aiOutput/information_requirements_structural_validation-01-01-27_12:24.json"
+          }
+        },
+        "STAGE_13": {
+          "status": "FAILED",
+          "startedAt": "2027-01-01T06:54:40.986Z",
+          "failedAt": "2027-01-01T06:54:41.084Z",
+          "durationMs": 98,
+          "duration": "0h 0m 0s 98ms",
+          "error": "Command failed: /usr/local/Cellar/node/26.15.1_3/bin/node /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage13.js /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/merged_information_requirements_01_01_27_12_24_PM_40.json /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/information_requirements_structural_validation-01-01-27_12:24.json"
+        }
+      },
+      "error": "Command failed: /usr/local/Cellar/node/26.15.1_3/bin/node /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage13.js /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/merged_information_requirements_01_01_27_12_24_PM_40.json /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/information_requirements_structural_validation-01-01-27_12:24.json",
+      "failedAt": "2027-01-01T06:54:41.084Z",
+      "durationMs": 522,
+      "duration": "0h 0m 0s 522ms",
+      "totalStages": 3,
+      "completedStages": 2
+    },
+    "RUN_1798786577828_23d06d": {
+      "runId": "RUN_1798786577828_23d06d",
+      "status": "COMPLETED",
+      "startedAt": "2027-01-01T06:56:17.829Z",
+      "stages": {
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:56:17.837Z",
+          "completedAt": "2027-01-01T06:56:17.937Z",
+          "durationMs": 100,
+          "duration": "0h 0m 0s 100ms",
+          "output": {
+            "filename": "merged_information_requirements_01_01_27_12_26_PM.json",
+            "path": "aiOutput/merged_information_requirements_01_01_27_12_26_PM.json"
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:56:17.942Z",
+          "completedAt": "2027-01-01T06:56:18.258Z",
+          "durationMs": 316,
+          "duration": "0h 0m 0s 316ms",
+          "output": {
+            "filename": "information_requirements_structural_validation-01-01-27_12:26.json",
+            "path": "aiOutput/information_requirements_structural_validation-01-01-27_12:26.json"
+          }
+        },
+        "STAGE_13": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T06:56:18.261Z",
+          "completedAt": "2027-01-01T06:56:18.410Z",
+          "durationMs": 149,
+          "duration": "0h 0m 0s 149ms",
+          "output": {
+            "filename": "8.0.3.knowledge_base-01-01-27_12:26.json",
+            "path": "aiOutput/8.0.3.knowledge_base-01-01-27_12:26.json"
+          }
+        }
+      },
+      "completedAt": "2027-01-01T06:56:18.412Z",
+      "durationMs": 584,
+      "duration": "0h 0m 0s 584ms",
+      "totalStages": 3
     }
   }
 }
