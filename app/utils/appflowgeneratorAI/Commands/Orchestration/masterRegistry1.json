@@ -777,6 +777,60 @@
       "duration": "0h 0m 0s 788ms",
       "totalStages": 4,
       "completedStages": 3
+    },
+    "RUN_1798789238100_41219e": {
+      "runId": "RUN_1798789238100_41219e",
+      "status": "FAILED",
+      "startedAt": "2027-01-01T07:40:38.101Z",
+      "stages": {
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T07:40:38.123Z",
+          "completedAt": "2027-01-01T07:40:38.289Z",
+          "durationMs": 166,
+          "duration": "0h 0m 0s 166ms",
+          "output": {
+            "filename": "merged_information_requirements_01_01_27_01_10_PM.json",
+            "path": "aiOutput/merged_information_requirements_01_01_27_01_10_PM.json"
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T07:40:38.295Z",
+          "completedAt": "2027-01-01T07:40:38.621Z",
+          "durationMs": 326,
+          "duration": "0h 0m 0s 326ms",
+          "output": {
+            "filename": "information_requirements_structural_validation-01-01-27_13:10.json",
+            "path": "aiOutput/information_requirements_structural_validation-01-01-27_13:10.json"
+          }
+        },
+        "STAGE_13": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T07:40:38.628Z",
+          "completedAt": "2027-01-01T07:40:38.793Z",
+          "durationMs": 165,
+          "duration": "0h 0m 0s 165ms",
+          "output": {
+            "filename": "8.0.3.knowledge_base-01-01-27_13:10.json",
+            "path": "aiOutput/8.0.3.knowledge_base-01-01-27_13:10.json"
+          }
+        },
+        "STAGE_14": {
+          "status": "FAILED",
+          "startedAt": "2027-01-01T07:40:38.797Z",
+          "failedAt": "2027-01-01T07:40:38.962Z",
+          "durationMs": 165,
+          "duration": "0h 0m 0s 165ms",
+          "error": "Command failed: /usr/local/Cellar/node/26.15.1_3/bin/node /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage14.js /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/merged_information_requirements_01_01_27_01_10_PM.json /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/information_requirements_structural_validation-01-01-27_13:10.json /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/8.0.3.knowledge_base-01-01-27_13:10.json"
+        }
+      },
+      "error": "Command failed: /usr/local/Cellar/node/26.15.1_3/bin/node /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/input/dummyStage14.js /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/merged_information_requirements_01_01_27_01_10_PM.json /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/information_requirements_structural_validation-01-01-27_13:10.json /Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/commands/Orchestration/aiOutput/8.0.3.knowledge_base-01-01-27_13:10.json",
+      "failedAt": "2027-01-01T07:40:38.962Z",
+      "durationMs": 862,
+      "duration": "0h 0m 0s 862ms",
+      "totalStages": 4,
+      "completedStages": 3
     }
   }
 }
