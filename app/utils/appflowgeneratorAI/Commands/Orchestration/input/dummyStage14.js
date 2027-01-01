@@ -154,7 +154,7 @@ function extractKnowledgeRecords(root) {
 function loadBaseline() {
 
 
-     BASELINE_PATH =BASELINE_PATH+"/"+ path.basename(process.argv[2])
+     BASELINE_PATH =BASELINE_PATH+"/"+ path.basename(process.argv[4])
      console.log("BASELINE_PATH",BASELINE_PATH)
     if (!fs.existsSync(BASELINE_PATH)) {
         throw new Error(`Baseline file not found: ${BASELINE_PATH}`);
