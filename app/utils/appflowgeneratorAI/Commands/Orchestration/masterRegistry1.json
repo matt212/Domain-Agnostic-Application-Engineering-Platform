@@ -939,6 +939,339 @@
       "duration": "0h 0m 3s 841ms",
       "totalStages": 4,
       "completedStages": 3
+    },
+    "RUN_1798791387616_bde9a7": {
+      "runId": "RUN_1798791387616_bde9a7",
+      "status": "FAILED",
+      "startedAt": "2027-01-01T08:16:27.617Z",
+      "stages": {
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T08:16:27.638Z",
+          "completedAt": "2027-01-01T08:16:27.742Z",
+          "durationMs": 104,
+          "duration": "0h 0m 0s 104ms",
+          "output": {
+            "filename": "merged_information_requirements_01_01_27_01_46_PM.json",
+            "path": "aiOutput/merged_information_requirements_01_01_27_01_46_PM.json"
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T08:16:27.747Z",
+          "completedAt": "2027-01-01T08:16:28.152Z",
+          "durationMs": 405,
+          "duration": "0h 0m 0s 405ms",
+          "output": {
+            "filename": "information_requirements_structural_validation-01-01-27_13:46.json",
+            "path": "aiOutput/information_requirements_structural_validation-01-01-27_13:46.json"
+          }
+        },
+        "STAGE_13": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T08:16:28.161Z",
+          "completedAt": "2027-01-01T08:16:28.328Z",
+          "durationMs": 167,
+          "duration": "0h 0m 0s 167ms",
+          "output": {
+            "filename": "8.0.3.knowledge_base-01-01-27_13:46.json",
+            "path": "aiOutput/8.0.3.knowledge_base-01-01-27_13:46.json"
+          }
+        },
+        "STAGE_14": {
+          "status": "FAILED",
+          "startedAt": "2027-01-01T08:16:28.333Z",
+          "failedAt": "2027-01-01T08:16:31.400Z",
+          "durationMs": 3067,
+          "duration": "0h 0m 3s 67ms",
+          "error": "Expected exactly one output for STAGE_14. Found 0: "
+        }
+      },
+      "error": "Expected exactly one output for STAGE_14. Found 0: ",
+      "failedAt": "2027-01-01T08:16:31.400Z",
+      "durationMs": 3784,
+      "duration": "0h 0m 3s 784ms",
+      "totalStages": 4,
+      "completedStages": 3
+    },
+    "RUN_1798793366264_7433cf": {
+      "runId": "RUN_1798793366264_7433cf",
+      "status": "FAILED",
+      "startedAt": "2027-01-01T08:49:26.265Z",
+      "stages": {
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T08:49:26.282Z",
+          "completedAt": "2027-01-01T08:49:26.392Z",
+          "durationMs": 110,
+          "duration": "0h 0m 0s 110ms",
+          "output": {
+            "filename": "merged_information_requirements_01_01_27_02_19_PM.json",
+            "path": "aiOutput/merged_information_requirements_01_01_27_02_19_PM.json"
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T08:49:26.401Z",
+          "completedAt": "2027-01-01T08:49:26.738Z",
+          "durationMs": 337,
+          "duration": "0h 0m 0s 337ms",
+          "output": {
+            "filename": "information_requirements_structural_validation-01-01-27_14:19.json",
+            "path": "aiOutput/information_requirements_structural_validation-01-01-27_14:19.json"
+          }
+        },
+        "STAGE_13": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T08:49:26.742Z",
+          "completedAt": "2027-01-01T08:49:26.898Z",
+          "durationMs": 156,
+          "duration": "0h 0m 0s 156ms",
+          "output": {
+            "filename": "8.0.3.knowledge_base-01-01-27_14:19.json",
+            "path": "aiOutput/8.0.3.knowledge_base-01-01-27_14:19.json"
+          }
+        },
+        "STAGE_14": {
+          "status": "FAILED",
+          "startedAt": "2027-01-01T08:49:26.903Z",
+          "failedAt": "2027-01-01T08:49:30.345Z",
+          "durationMs": 3442,
+          "duration": "0h 0m 3s 442ms",
+          "error": "Expected exactly one output for STAGE_14. Found 0: "
+        }
+      },
+      "error": "Expected exactly one output for STAGE_14. Found 0: ",
+      "failedAt": "2027-01-01T08:49:30.345Z",
+      "durationMs": 4080,
+      "duration": "0h 0m 4s 80ms",
+      "totalStages": 4,
+      "completedStages": 3
+    },
+    "RUN_1798793972732_6cbc36": {
+      "runId": "RUN_1798793972732_6cbc36",
+      "status": "FAILED",
+      "startedAt": "2027-01-01T08:59:32.732Z",
+      "stages": {
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T08:59:32.748Z",
+          "completedAt": "2027-01-01T08:59:32.868Z",
+          "durationMs": 120,
+          "duration": "0h 0m 0s 120ms",
+          "output": {
+            "filename": "merged_information_requirements_01_01_27_02_29_PM.json",
+            "path": "aiOutput/merged_information_requirements_01_01_27_02_29_PM.json"
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T08:59:32.877Z",
+          "completedAt": "2027-01-01T08:59:33.224Z",
+          "durationMs": 347,
+          "duration": "0h 0m 0s 347ms",
+          "output": {
+            "filename": "information_requirements_structural_validation-01-01-27_14:29.json",
+            "path": "aiOutput/information_requirements_structural_validation-01-01-27_14:29.json"
+          }
+        },
+        "STAGE_13": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T08:59:33.228Z",
+          "completedAt": "2027-01-01T08:59:33.390Z",
+          "durationMs": 162,
+          "duration": "0h 0m 0s 162ms",
+          "output": {
+            "filename": "8.0.3.knowledge_base-01-01-27_14:29.json",
+            "path": "aiOutput/8.0.3.knowledge_base-01-01-27_14:29.json"
+          }
+        },
+        "STAGE_14": {
+          "status": "FAILED",
+          "startedAt": "2027-01-01T08:59:33.395Z",
+          "failedAt": "2027-01-01T08:59:36.859Z",
+          "durationMs": 3464,
+          "duration": "0h 0m 3s 464ms",
+          "error": "Cannot read properties of null (reading 'filename')"
+        }
+      },
+      "error": "Cannot read properties of null (reading 'filename')",
+      "failedAt": "2027-01-01T08:59:36.859Z",
+      "durationMs": 4127,
+      "duration": "0h 0m 4s 127ms",
+      "totalStages": 4,
+      "completedStages": 3
+    },
+    "RUN_1798794038693_1775cf": {
+      "runId": "RUN_1798794038693_1775cf",
+      "status": "FAILED",
+      "startedAt": "2027-01-01T09:00:38.694Z",
+      "stages": {
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T09:00:38.704Z",
+          "completedAt": "2027-01-01T09:00:38.816Z",
+          "durationMs": 112,
+          "duration": "0h 0m 0s 112ms",
+          "outputMode": "FILE",
+          "output": {
+            "filename": "merged_information_requirements_01_01_27_02_30_PM.json",
+            "path": "aiOutput/merged_information_requirements_01_01_27_02_30_PM.json"
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T09:00:38.822Z",
+          "completedAt": "2027-01-01T09:00:39.127Z",
+          "durationMs": 305,
+          "duration": "0h 0m 0s 305ms",
+          "outputMode": "FILE",
+          "output": {
+            "filename": "information_requirements_structural_validation-01-01-27_14:30.json",
+            "path": "aiOutput/information_requirements_structural_validation-01-01-27_14:30.json"
+          }
+        },
+        "STAGE_13": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T09:00:39.131Z",
+          "completedAt": "2027-01-01T09:00:39.275Z",
+          "durationMs": 144,
+          "duration": "0h 0m 0s 144ms",
+          "outputMode": "FILE",
+          "output": {
+            "filename": "8.0.3.knowledge_base-01-01-27_14:30.json",
+            "path": "aiOutput/8.0.3.knowledge_base-01-01-27_14:30.json"
+          }
+        },
+        "STAGE_14": {
+          "status": "FAILED",
+          "startedAt": "2027-01-01T09:00:39.280Z",
+          "failedAt": "2027-01-01T09:00:42.695Z",
+          "durationMs": 3415,
+          "duration": "0h 0m 3s 415ms",
+          "error": "Cannot read properties of null (reading 'filename')"
+        }
+      },
+      "error": "Cannot read properties of null (reading 'filename')",
+      "failedAt": "2027-01-01T09:00:42.695Z",
+      "durationMs": 4001,
+      "duration": "0h 0m 4s 1ms",
+      "totalStages": 4,
+      "completedStages": 3
+    },
+    "RUN_1798794070174_94cbab": {
+      "runId": "RUN_1798794070174_94cbab",
+      "status": "FAILED",
+      "startedAt": "2027-01-01T09:01:10.175Z",
+      "stages": {
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T09:01:10.186Z",
+          "completedAt": "2027-01-01T09:01:10.293Z",
+          "durationMs": 107,
+          "duration": "0h 0m 0s 107ms",
+          "outputMode": "FILE",
+          "output": {
+            "filename": "merged_information_requirements_01_01_27_02_31_PM.json",
+            "path": "aiOutput/merged_information_requirements_01_01_27_02_31_PM.json"
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T09:01:10.300Z",
+          "completedAt": "2027-01-01T09:01:10.613Z",
+          "durationMs": 313,
+          "duration": "0h 0m 0s 313ms",
+          "outputMode": "FILE",
+          "output": {
+            "filename": "information_requirements_structural_validation-01-01-27_14:31.json",
+            "path": "aiOutput/information_requirements_structural_validation-01-01-27_14:31.json"
+          }
+        },
+        "STAGE_13": {
+          "status": "COMPLETED",
+          "startedAt": "2027-01-01T09:01:10.617Z",
+          "completedAt": "2027-01-01T09:01:10.768Z",
+          "durationMs": 151,
+          "duration": "0h 0m 0s 151ms",
+          "outputMode": "FILE",
+          "output": {
+            "filename": "8.0.3.knowledge_base-01-01-27_14:31.json",
+            "path": "aiOutput/8.0.3.knowledge_base-01-01-27_14:31.json"
+          }
+        },
+        "STAGE_14": {
+          "status": "FAILED",
+          "startedAt": "2027-01-01T09:01:10.773Z",
+          "failedAt": "2027-01-01T09:01:14.142Z",
+          "durationMs": 3369,
+          "duration": "0h 0m 3s 369ms",
+          "error": "Cannot read properties of null (reading 'filename')"
+        }
+      },
+      "error": "Cannot read properties of null (reading 'filename')",
+      "failedAt": "2027-01-01T09:01:14.142Z",
+      "durationMs": 3967,
+      "duration": "0h 0m 3s 967ms",
+      "totalStages": 4,
+      "completedStages": 3
+    },
+    "RUN_1798794152919_57b0da": {
+      "runId": "RUN_1798794152919_57b0da",
+      "status": "COMPLETED",
+      "startedAt": "2027-01-01T09:02:32.919Z",
+      "stages": {
+        "STAGE_11": {
+          "status": "COMPLETED",
+          "outputMode": "FILE",
+          "startedAt": "2027-01-01T09:02:32.930Z",
+          "completedAt": "2027-01-01T09:02:33.032Z",
+          "durationMs": 102,
+          "duration": "0h 0m 0s 102ms",
+          "output": {
+            "filename": "merged_information_requirements_01_01_27_02_32_PM.json",
+            "path": "aiOutput/merged_information_requirements_01_01_27_02_32_PM.json"
+          }
+        },
+        "STAGE_12": {
+          "status": "COMPLETED",
+          "outputMode": "FILE",
+          "startedAt": "2027-01-01T09:02:33.039Z",
+          "completedAt": "2027-01-01T09:02:33.352Z",
+          "durationMs": 313,
+          "duration": "0h 0m 0s 313ms",
+          "output": {
+            "filename": "information_requirements_structural_validation-01-01-27_14:32.json",
+            "path": "aiOutput/information_requirements_structural_validation-01-01-27_14:32.json"
+          }
+        },
+        "STAGE_13": {
+          "status": "COMPLETED",
+          "outputMode": "FILE",
+          "startedAt": "2027-01-01T09:02:33.357Z",
+          "completedAt": "2027-01-01T09:02:33.508Z",
+          "durationMs": 151,
+          "duration": "0h 0m 0s 151ms",
+          "output": {
+            "filename": "8.0.3.knowledge_base-01-01-27_14:32.json",
+            "path": "aiOutput/8.0.3.knowledge_base-01-01-27_14:32.json"
+          }
+        },
+        "STAGE_14": {
+          "status": "COMPLETED",
+          "outputMode": "DATABASE",
+          "startedAt": "2027-01-01T09:02:33.513Z",
+          "completedAt": "2027-01-01T09:02:37.202Z",
+          "durationMs": 3689,
+          "duration": "0h 0m 3s 689ms",
+          "output": null
+        }
+      },
+      "completedAt": "2027-01-01T09:02:37.203Z",
+      "durationMs": 4284,
+      "duration": "0h 0m 4s 284ms",
+      "totalStages": 4,
+      "completedStages": 4
     }
   }
 }

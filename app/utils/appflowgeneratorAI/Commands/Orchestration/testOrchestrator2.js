@@ -1,221 +1,5 @@
 
-// const fs = require("fs");
-// const path = require("path");
-// const { execFileSync } = require("child_process");
-// const { randomUUID } = require("crypto");
-
-// const RUN_ID = `RUN_${Date.now()}_${randomUUID().slice(0, 6)}`;
-
-// const BASE_DIR = __dirname;
-
-// const INPUT_DIR = path.join(BASE_DIR, "input");
-// //const OUTPUT_DIR = path.join(BASE_DIR, "output");
-// const OUTPUT_DIR = path.join(BASE_DIR, "aiOutput");
-
-// const REGISTRY_FILE = path.join(
-//     BASE_DIR,
-//     "masterRegistry.json"
-// );
-
-// const STAGE1 = path.join(INPUT_DIR, "dummyStage1.js");
-// const STAGE2 = path.join(INPUT_DIR, "dummyStage2.js");
-
-// fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-
-// console.log("\n================================");
-// console.log("ORCHESTRATION TEST");
-// console.log("RUN ID:", RUN_ID);
-// console.log("================================");
-
-// // -------------------------------------
-// // MASTER JSON
-// // -------------------------------------
-
-// function loadRegistry() {
-//     if (!fs.existsSync(REGISTRY_FILE)) {
-//         return { runs: {} };
-//     }
-
-//     return JSON.parse(
-//         fs.readFileSync(REGISTRY_FILE, "utf8")
-//     );
-// }
-
-// function saveRegistry(registry) {
-//     fs.writeFileSync(
-//         REGISTRY_FILE,
-//         JSON.stringify(registry, null, 2)
-//     );
-// }
-
-// // -------------------------------------
-// // GET FILES BEFORE EXECUTION
-// // -------------------------------------
-
-// function getFiles() {
-//     return new Set(
-//         fs.readdirSync(OUTPUT_DIR)
-//     );
-// }
-
-// // -------------------------------------
-// // EXECUTE NODE SCRIPT
-// // -------------------------------------
-
-// function executeStage(scriptPath, inputFiles = []) {
-
-//     const before = getFiles();
-
-//     console.log("\nEXECUTING:", scriptPath);
-
-//     execFileSync(
-//         process.execPath,
-//         [scriptPath, ...inputFiles],
-//         {
-//             stdio: "inherit"
-//         }
-//     );
-
-//     const after = getFiles();
-
-//     const newFiles = [...after].filter(
-//         file => !before.has(file)
-//     );
-
-//     if (newFiles.length !== 1) {
-//         throw new Error(
-//             `Expected exactly one new output file. Found: ${newFiles.length}`
-//         );
-//     }
-
-//     const outputPath = path.join(
-//         OUTPUT_DIR,
-//         newFiles[0]
-//     );
-
-//     console.log("\nOUTPUT DETECTED:", newFiles[0]);
-
-//     return {
-//         filename: newFiles[0],
-//         path: outputPath
-//     };
-// }
-
-// // -------------------------------------
-// // REGISTER OUTPUT IN MASTER JSON
-// // -------------------------------------
-
-// function registerOutput(stageId, output) {
-
-//     const registry = loadRegistry();
-
-//     registry.runs[RUN_ID].stages[stageId] = {
-//         status: "COMPLETED",
-//         filename: output.filename,
-//         path: path.relative(BASE_DIR, output.path)
-//     };
-
-//     saveRegistry(registry);
-
-//     console.log("REGISTERED IN MASTER JSON:", stageId);
-// }
-
-// // -------------------------------------
-// // RETRIEVE OUTPUT FROM MASTER JSON
-// // -------------------------------------
-
-// function getRegisteredOutput(stageId) {
-
-//     const registry = loadRegistry();
-
-//     const stage = registry.runs[RUN_ID].stages[stageId];
-
-//     if (!stage) {
-//         throw new Error(`Stage not registered: ${stageId}`);
-//     }
-
-//     const outputPath = path.resolve(
-//         BASE_DIR,
-//         stage.path
-//     );
-
-//     console.log(
-//         "\nREADING INPUT PATH FROM MASTER JSON:",
-//         outputPath
-//     );
-
-//     return outputPath;
-// }
-
-// // -------------------------------------
-// // MAIN
-// // -------------------------------------
-
-// function main() {
-
-//     const registry = loadRegistry();
-
-//     registry.runs[RUN_ID] = {
-//         runId: RUN_ID,
-//         status: "IN_PROGRESS",
-//         stages: {}
-//     };
-
-//     saveRegistry(registry);
-
-//     try {
-
-//         // STAGE 1
-//         console.log("\n========== STAGE 1 ==========");
-
-//         const output1 = executeStage(STAGE1);
-//         console.log("\n========== STAGE 1222 ==========");
-
-// console.log(output1);
-//         registerOutput("STAGE_1", output1);
-
-//         // STAGE 2
-//         console.log("\n========== STAGE 2 ==========");
-
-//         // Retrieve exact output from master JSON.
-//         const stage1Input = getRegisteredOutput("STAGE_1");
-
-//         // Pass that path to the second Node process.
-//         const output2 = executeStage(
-//             STAGE2,
-//             [stage1Input]
-//         );
-
-//         registerOutput("STAGE_2", output2);
-
-//         // COMPLETE
-//         const finalRegistry = loadRegistry();
-
-//         finalRegistry.runs[RUN_ID].status = "COMPLETED";
-
-//         saveRegistry(finalRegistry);
-
-//         console.log("\n================================");
-//         console.log("ORCHESTRATION TEST SUCCESSFUL");
-//         console.log("RUN ID:", RUN_ID);
-//         console.log("================================");
-
-//     } catch (error) {
-
-//         const failedRegistry = loadRegistry();
-
-//         failedRegistry.runs[RUN_ID].status = "FAILED";
-//         failedRegistry.runs[RUN_ID].error = error.message;
-
-//         saveRegistry(failedRegistry);
-
-//         console.error("\nFAILED:", error.message);
-
-//         process.exitCode = 1;
-//     }
-// }
-
-// main();
+"use strict";
 
 const fs = require("fs");
 const path = require("path");
@@ -223,7 +7,7 @@ const { execFileSync } = require("child_process");
 const { randomUUID } = require("crypto");
 
 // ============================================================
-// CONFIGURATION
+// 1. CONFIGURATION
 // ============================================================
 
 const BASE_DIR = __dirname;
@@ -242,147 +26,86 @@ const RUN_ID =
 fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
 // ============================================================
-// STAGE CONFIGURATION
+// 2. STAGE CONFIGURATION
+//
+// outputMode:
+//   FILE     = stage must generate exactly one output file.
+//   DATABASE = stage performs a database operation.
 //
 // inputStages:
-//   "ALL_PREVIOUS" = pass every preceding stage output.
+//   "ALL_PREVIOUS" = pass all preceding FILE outputs.
+//   []              = no previous stage inputs.
+//   ["STAGE_11"]    = pass a specific stage output.
 //
-//   []              = no input files.
+// inputFiles:
+//   Additional explicitly configured input files.
 //
-//   ["STAGE_1"]     = pass only the specified stage output.
-//
-// Scripts receive input file paths as positional arguments.
+// env:
+//   Environment variables passed to the child process.
 // ============================================================
 
 const STAGES = [
+
     {
         id: "STAGE_11",
         script: "dummyStage11.js",
-        outputPrefix:"merged_information_requirements_",
+        outputMode: "FILE",
+        outputPrefix: "merged_information_requirements_",
+
         inputStages: [],
-        inputFiles: [
-         
-        ],
+        inputFiles: [],
+
         env: {
-        RUN_ID: "RUN_1798660378917_20dc9k" /* run id of merging information requirements*/
-    }
+            RUN_ID: "RUN_1798660378917_20dc9k"
+        }
     },
+
     {
         id: "STAGE_12",
         script: "dummyStage12.js",
-        outputPrefix:"information_requirements_structural_validation-",
+        outputMode: "FILE",
+        outputPrefix: "information_requirements_structural_validation-",
+
         inputStages: "ALL_PREVIOUS",
+
         inputFiles: [
-            "7.7.0.8.Derive_Information_Requirements.31-12-26_12:18pm.md",
+            "7.7.0.8.Derive_Information_Requirements.31-12-26_12:18pm.md"
         ],
+
         env: {
-        RUN_ID: "RUN_1798660378917_20dc9a"/* run id of first stages business object  and more */
-    }
+            RUN_ID: "RUN_1798660378917_20dc9a"
+        }
     },
+
     {
         id: "STAGE_13",
         script: "dummyStage13.js",
-        outputPrefix:"8.0.3.",
+        outputMode: "FILE",
+        outputPrefix: "8.0.3.",
+
         inputStages: "ALL_PREVIOUS",
         inputFiles: [],
+
         env: {
-        RUN_ID: "RUN_1798660378917_20dc9a"/* run id of first stages business object  and more */
-    }
+            RUN_ID: "RUN_1798660378917_20dc9a"
+        }
     },
+
     {
         id: "STAGE_14",
         script: "dummyStage14.js",
-        outputPrefix:"8.0.4.",
+        outputMode: "DATABASE",
+
         inputStages: "ALL_PREVIOUS",
         inputFiles: [],
+
+        env: {}
     }
-    // {
-    //     id: "STAGE_9",
-    //     script: "dummyStage9.js",
-    //     outputPrefix:"7.7.0.11.",
-    //     inputStages: [],
-    //     inputFiles: [
-    //         path.join(OUTPUT_DIR, "7.6_Business_Objects.30-12-26_06:46pm.md"),
-    //         path.join(OUTPUT_DIR, "7.7.1_Actors_list.30-12-26_07:13pm.md"),
-    //         path.join(OUTPUT_DIR, "7.7.0.4.Derive_Actors_Roles_Resonsibility_Authorization.30-12-26_07:50pm.md"),
-    //         path.join(OUTPUT_DIR, "7.7.0.5.Derive_ACTOR_BUSINESS_OBJECT_RELATIONSHIP.31-12-26_12:16am.md"),
-    //         path.join(OUTPUT_DIR, "7.7.0.6.Derive_ACTOR_BUSINESS_Activities.31-12-26_12:56am.md"),
-    //         path.join(OUTPUT_DIR, "7.7.0.8.Derive_Information_Requirements.31-12-26_12:18pm.md"),
-    //     ]
-    // },
-    // {
-    //     id: "STAGE_10",
-    //     script: "dummyStage10.js",
-    //     outputPrefix:"7.7.0.12.",
-    //     inputStages: [],
-    //     inputFiles: [
-    //         path.join(OUTPUT_DIR, "7.6_Business_Objects.30-12-26_06:46pm.md"),
-    //         path.join(OUTPUT_DIR, "7.7.1_Actors_list.30-12-26_07:13pm.md"),
-    //         path.join(OUTPUT_DIR, "7.7.0.4.Derive_Actors_Roles_Resonsibility_Authorization.30-12-26_07:50pm.md"),
-    //         path.join(OUTPUT_DIR, "7.7.0.5.Derive_ACTOR_BUSINESS_OBJECT_RELATIONSHIP.31-12-26_12:16am.md"),
-    //         path.join(OUTPUT_DIR, "7.7.0.6.Derive_ACTOR_BUSINESS_Activities.31-12-26_12:56am.md"),
-    //         path.join(OUTPUT_DIR, "7.7.0.8.Derive_Information_Requirements.31-12-26_12:18pm.md"),
-    //     ]
-    // },
-    // {
-    //     id: "STAGE_2",
-    //     script: "dummyStage2.js",
-    //     inputStages: "ALL_PREVIOUS"
-    // },
-    // {
-    //     id: "STAGE_3",
-    //     script: "dummyStage3.js",
-    //     inputStages: "ALL_PREVIOUS"
-    // },
-    // {
-    //     id: "STAGE_4",
-    //     script: "dummyStage4.js",
-    //     inputStages: "ALL_PREVIOUS"
-    // },
-    // {
-    //     id: "STAGE_5",
-    //     script: "dummyStage5.js",
-    //     inputStages: "ALL_PREVIOUS"
-    // },
-    // {
-    //     id: "STAGE_6",
-    //     script: "dummyStage6.js",
-    //     inputStages: "ALL_PREVIOUS"
-    // },
-    // {
-    //     id: "STAGE_7",
-    //     script: "dummyStage7.js",
-    //     inputStages: "ALL_PREVIOUS"
-    // },
-    // {
-    //     id: "STAGE_8",
-    //     script: "dummyStage8.js",
-    //     inputStages: "ALL_PREVIOUS"
-    // },
-    // {
-    //     id: "STAGE_9",
-    //     script: "dummyStage9.js",
-    //     inputStages: "ALL_PREVIOUS"
-    // },
-    // {
-    //     id: "STAGE_10",
-    //     script: "dummyStage10.js",
-    //     inputStages: "ALL_PREVIOUS"
-    // },
-    // {
-    //     id: "STAGE_11",
-    //     script: "dummyStage11.js",
-    //     inputStages: "ALL_PREVIOUS"
-    // },
-    // {
-    //     id: "STAGE_12",
-    //     script: "dummyStage12.js",
-    //     inputStages: "ALL_PREVIOUS"
-    // }
+
 ];
 
 // ============================================================
-// MASTER JSON
+// 3. MASTER REGISTRY
 // ============================================================
 
 function loadRegistry() {
@@ -391,9 +114,18 @@ function loadRegistry() {
         return { runs: {} };
     }
 
-    return JSON.parse(
-        fs.readFileSync(REGISTRY_FILE, "utf8")
+    const content = fs.readFileSync(
+        REGISTRY_FILE,
+        "utf8"
     );
+
+    const registry = JSON.parse(content);
+
+    if (!registry.runs) {
+        registry.runs = {};
+    }
+
+    return registry;
 }
 
 function saveRegistry(registry) {
@@ -402,17 +134,20 @@ function saveRegistry(registry) {
 
     fs.writeFileSync(
         tempFile,
-        JSON.stringify(registry, null, 2)
+        JSON.stringify(registry, null, 2),
+        "utf8"
     );
 
-    fs.renameSync(tempFile, REGISTRY_FILE);
+    fs.renameSync(
+        tempFile,
+        REGISTRY_FILE
+    );
 }
 
 // ============================================================
-// FILESYSTEM SNAPSHOT
+// 4. FILESYSTEM SNAPSHOT
 //
-// Detects newly created OR modified output files.
-// This is more reliable than checking only new filenames.
+// Detects newly created and modified files.
 // ============================================================
 
 function getOutputSnapshot() {
@@ -421,13 +156,16 @@ function getOutputSnapshot() {
 
     for (const filename of fs.readdirSync(OUTPUT_DIR)) {
 
-        const fullPath = path.join(OUTPUT_DIR, filename);
-
-        if (!fs.statSync(fullPath).isFile()) {
-            continue;
-        }
+        const fullPath = path.join(
+            OUTPUT_DIR,
+            filename
+        );
 
         const stats = fs.statSync(fullPath);
+
+        if (!stats.isFile()) {
+            continue;
+        }
 
         snapshot[filename] = {
             size: stats.size,
@@ -439,17 +177,23 @@ function getOutputSnapshot() {
 }
 
 // ============================================================
-// DETECT STAGE OUTPUT
+// 5. DETECT STAGE OUTPUT
 // ============================================================
 
 function detectStageOutput(stage, beforeSnapshot) {
+
+    if (!stage.outputPrefix) {
+
+        throw new Error(
+            `Missing outputPrefix configuration for ${stage.id}`
+        );
+    }
 
     const afterSnapshot = getOutputSnapshot();
 
     const changedFiles = Object.keys(afterSnapshot).filter(
         filename => {
 
-            // Only consider files belonging to this stage.
             if (!filename.startsWith(stage.outputPrefix)) {
                 return false;
             }
@@ -475,14 +219,45 @@ function detectStageOutput(stage, beforeSnapshot) {
 
     const filename = changedFiles[0];
 
+    const outputPath = path.join(
+        OUTPUT_DIR,
+        filename
+    );
+
     return {
         filename,
-        path: path.join(OUTPUT_DIR, filename)
+        path: outputPath
     };
 }
 
 // ============================================================
-// EXECUTE STAGE
+// 6. EXECUTION TIME FORMATTER
+// ============================================================
+
+function formatDuration(durationMs) {
+
+    const totalMs = Math.round(durationMs);
+
+    const totalSeconds = Math.floor(totalMs / 1000);
+
+    const hours = Math.floor(totalSeconds / 3600);
+
+    const minutes = Math.floor(
+        (totalSeconds % 3600) / 60
+    );
+
+    const seconds = totalSeconds % 60;
+
+    const milliseconds = totalMs % 1000;
+
+    return (
+        `${hours}h ${minutes}m ` +
+        `${seconds}s ${milliseconds}ms`
+    );
+}
+
+// ============================================================
+// 7. EXECUTE STAGE
 // ============================================================
 
 function executeStage(stage, inputFiles) {
@@ -493,28 +268,49 @@ function executeStage(stage, inputFiles) {
     );
 
     if (!fs.existsSync(scriptPath)) {
+
         throw new Error(
             `Stage script not found: ${scriptPath}`
+        );
+    }
+
+    const outputMode = stage.outputMode || "FILE";
+
+    if (!["FILE", "DATABASE"].includes(outputMode)) {
+
+        throw new Error(
+            `Unsupported output mode '${outputMode}' for ${stage.id}`
         );
     }
 
     console.log("\n========================================");
     console.log(`EXECUTING ${stage.id}`);
     console.log("SCRIPT:", stage.script);
+    console.log("OUTPUT MODE:", outputMode);
     console.log("INPUT FILE COUNT:", inputFiles.length);
     console.log("========================================");
 
     inputFiles.forEach((file, index) => {
-        console.log(`INPUT ${index + 1}: ${file}`);
+
+        console.log(
+            `INPUT ${index + 1}: ${file}`
+        );
+
     });
 
     const beforeSnapshot = getOutputSnapshot();
 
-    // START TIME
     const startTime = Date.now();
-    const startedAt = new Date(startTime).toISOString();
+
+    const startedAt = new Date(
+        startTime
+    ).toISOString();
 
     try {
+
+        // ----------------------------------------------------
+        // EXECUTE CHILD PROCESS
+        // ----------------------------------------------------
 
         execFileSync(
             process.execPath,
@@ -524,34 +320,85 @@ function executeStage(stage, inputFiles) {
             ],
             {
                 cwd: BASE_DIR,
+
                 stdio: "inherit",
+
                 encoding: "utf8",
+
                 env: {
-            ...process.env,
-            ...stage.env
-        }
+                    ...process.env,
+                    ...(stage.env || {})
+                }
             }
         );
 
-        // END TIME
         const endTime = Date.now();
-        const completedAt = new Date(endTime).toISOString();
+
+        const completedAt = new Date(
+            endTime
+        ).toISOString();
 
         const durationMs = endTime - startTime;
 
-        const output = detectStageOutput(stage, beforeSnapshot);
+        // ----------------------------------------------------
+        // HANDLE OUTPUT BASED ON OUTPUT MODE
+        // ----------------------------------------------------
 
-        console.log("\nOUTPUT DETECTED:", output.filename);
+        let output = null;
+
+        if (outputMode === "DATABASE") {
+
+            console.log(
+                `\n${stage.id} completed successfully.`
+            );
+
+            console.log("OUTPUT TYPE: DATABASE");
+            console.log("FILE OUTPUT: NOT REQUIRED");
+
+        } else {
+
+            output = detectStageOutput(
+                stage,
+                beforeSnapshot
+            );
+
+            console.log(
+                "\nOUTPUT DETECTED:",
+                output.filename
+            );
+        }
+
+        // ----------------------------------------------------
+        // EXECUTION SUMMARY
+        // ----------------------------------------------------
+
         console.log("STARTED AT:", startedAt);
+
         console.log("COMPLETED AT:", completedAt);
-        console.log("EXECUTION TIME:", formatDuration(durationMs));
+
+        console.log(
+            "EXECUTION TIME:",
+            formatDuration(durationMs)
+        );
+
+        // ----------------------------------------------------
+        // RETURN EXECUTION RESULT
+        // ----------------------------------------------------
 
         return {
-            ...output,
+
+            outputMode,
+
+            output,
+
             startedAt,
+
             completedAt,
+
             durationMs,
+
             duration: formatDuration(durationMs)
+
         };
 
     } catch (error) {
@@ -559,10 +406,19 @@ function executeStage(stage, inputFiles) {
         const endTime = Date.now();
 
         error.execution = {
+
             startedAt,
-            failedAt: new Date(endTime).toISOString(),
+
+            failedAt: new Date(
+                endTime
+            ).toISOString(),
+
             durationMs: endTime - startTime,
-            duration: formatDuration(endTime - startTime)
+
+            duration: formatDuration(
+                endTime - startTime
+            )
+
         };
 
         throw error;
@@ -570,40 +426,79 @@ function executeStage(stage, inputFiles) {
 }
 
 // ============================================================
-// REGISTER OUTPUT
+// 8. REGISTER STAGE OUTPUT
 // ============================================================
 
-function registerOutput(stage, output) {
+function registerOutput(stage, result) {
 
     const registry = loadRegistry();
 
-    registry.runs[RUN_ID].stages[stage.id] = {
+    const run = registry.runs[RUN_ID];
+
+    if (!run) {
+
+        throw new Error(
+            `Orchestration run not found: ${RUN_ID}`
+        );
+    }
+
+    const output = result.output;
+
+    const stageRegistryEntry = {
 
         status: "COMPLETED",
 
-        startedAt: output.startedAt,
-        completedAt: output.completedAt,
+        outputMode: result.outputMode,
 
-        durationMs: output.durationMs,
-        duration: output.duration,
+        startedAt: result.startedAt,
 
-        output: {
-            filename: output.filename,
+        completedAt: result.completedAt,
 
-            path: path.relative(
-                BASE_DIR,
-                output.path
-            )
-        }
+        durationMs: result.durationMs,
+
+        duration: result.duration,
+
+        output: result.outputMode === "DATABASE"
+            ? null
+            : {
+                filename: output.filename,
+
+                path: path.relative(
+                    BASE_DIR,
+                    output.path
+                )
+            }
+
     };
+
+    run.stages[stage.id] = stageRegistryEntry;
 
     saveRegistry(registry);
 
-    console.log(`\nREGISTERED OUTPUT: ${stage.id}`);
+    console.log(
+        `\nREGISTERED OUTPUT: ${stage.id}`
+    );
+
+    if (result.outputMode === "DATABASE") {
+
+        console.log("OUTPUT TYPE: DATABASE");
+
+    } else {
+
+        console.log(
+            "OUTPUT FILE:",
+            output.filename
+        );
+
+        console.log(
+            "OUTPUT PATH:",
+            output.path
+        );
+    }
 }
 
 // ============================================================
-// RETRIEVE OUTPUT FROM MASTER JSON
+// 9. RETRIEVE REGISTERED OUTPUT
 // ============================================================
 
 function getRegisteredOutput(stageId) {
@@ -620,6 +515,20 @@ function getRegisteredOutput(stageId) {
         );
     }
 
+    if (stage.outputMode === "DATABASE") {
+
+        throw new Error(
+            `${stageId} is a DATABASE stage and has no file output.`
+        );
+    }
+
+    if (!stage.output?.path) {
+
+        throw new Error(
+            `Output path missing from registry for ${stageId}`
+        );
+    }
+
     const outputPath = path.resolve(
         BASE_DIR,
         stage.output.path
@@ -633,21 +542,25 @@ function getRegisteredOutput(stageId) {
     }
 
     console.log(
-        `RETRIEVED FROM MASTER JSON: ${stageId} -> ${stage.output.filename}`
+        `RETRIEVED FROM MASTER JSON: ${stageId}`
+    );
+
+    console.log(
+        "INPUT PATH:",
+        outputPath
     );
 
     return outputPath;
 }
 
 // ============================================================
-// RESOLVE INPUTS DYNAMICALLY
+// 10. RESOLVE STAGE INPUTS
 //
-// Stage 1:  []
-// Stage 2:  [1]
-// Stage 3:  [1, 2]
-// Stage 4:  [1, 2, 3]
-// ...
-// Stage 12: [1, 2, ..., 11]
+// ALL_PREVIOUS:
+// Pass only preceding FILE stage outputs.
+//
+// DATABASE stages are excluded because they do not generate
+// filesystem artifacts.
 // ============================================================
 
 function resolveStageInputs(stage, completedStages) {
@@ -658,13 +571,18 @@ function resolveStageInputs(stage, completedStages) {
 
     if (stage.inputStages === "ALL_PREVIOUS") {
 
-        requiredStages = completedStages.map(
-            previousStage => previousStage.id
-        );
+        requiredStages = completedStages
+
+            .filter(previousStage =>
+                (previousStage.outputMode || "FILE") === "FILE"
+            )
+
+            .map(previousStage => previousStage.id);
 
     } else {
 
         requiredStages = stage.inputStages || [];
+
     }
 
     const previousStageFiles = requiredStages.map(
@@ -678,34 +596,10 @@ function resolveStageInputs(stage, completedStages) {
 }
 
 // ============================================================
-// EXECUTION TIME FORMATTER
+// 11. INITIALISE ORCHESTRATION RUN
 // ============================================================
 
-function formatDuration(durationMs) {
-
-    const totalSeconds = Math.floor(durationMs / 1000);
-
-    const hours = Math.floor(totalSeconds / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
-    const milliseconds = durationMs % 1000;
-
-    return `${hours}h ${minutes}m ${seconds}s ${milliseconds}ms`;
-}
-// ============================================================
-// MAIN ORCHESTRATOR
-// ============================================================
-
-function main() {
-
-    // ========================================================
-    // ORCHESTRATION START TIME
-    // ========================================================
-
-    const runStartTime = Date.now();
-    const runStartHr = process.hrtime.bigint();
-
-    const startedAt = new Date(runStartTime).toISOString();
+function initialiseRun(startedAt) {
 
     const registry = loadRegistry();
 
@@ -718,112 +612,156 @@ function main() {
         startedAt,
 
         stages: {}
+
     };
 
     saveRegistry(registry);
+}
+
+// ============================================================
+// 12. UPDATE FAILED STAGE
+// ============================================================
+
+function registerFailedStage(
+    stage,
+    error,
+    fallbackStartedAt,
+    failedAt
+) {
+
+    const registry = loadRegistry();
+
+    const run = registry.runs[RUN_ID];
+
+    if (!run) {
+        return;
+    }
+
+    run.stages[stage.id] = {
+
+        status: "FAILED",
+
+        outputMode: stage.outputMode || "FILE",
+
+        startedAt:
+            error.execution?.startedAt ||
+            fallbackStartedAt,
+
+        failedAt:
+            error.execution?.failedAt ||
+            failedAt,
+
+        durationMs:
+            error.execution?.durationMs ?? null,
+
+        duration:
+            error.execution?.duration ?? null,
+
+        error: error.message
+
+    };
+
+    saveRegistry(registry);
+}
+
+// ============================================================
+// 13. MAIN ORCHESTRATOR
+// ============================================================
+
+function main() {
+
+    const runStartTime = Date.now();
+
+    const runStartHr = process.hrtime.bigint();
+
+    const startedAt = new Date(
+        runStartTime
+    ).toISOString();
+
+    initialiseRun(startedAt);
 
     const completedStages = [];
 
+    let currentStage = null;
+
+    let currentStageStartedAt = null;
+
     try {
 
-        // ====================================================
-        // EXECUTE ALL CONFIGURED STAGES
-        // ====================================================
+        // ----------------------------------------------------
+        // EXECUTE CONFIGURED STAGES
+        // ----------------------------------------------------
 
         for (const stage of STAGES) {
 
-            // Register running status.
-            const currentRegistry = loadRegistry();
+            currentStage = stage;
 
-            currentRegistry.runs[RUN_ID].stages[stage.id] = {
+            currentStageStartedAt = new Date().toISOString();
+
+            // -----------------------------------------------
+            // REGISTER RUNNING STATUS
+            // -----------------------------------------------
+
+            const registry = loadRegistry();
+
+            registry.runs[RUN_ID].stages[stage.id] = {
 
                 status: "RUNNING",
 
-                startedAt: new Date().toISOString()
+                outputMode: stage.outputMode || "FILE",
+
+                startedAt: currentStageStartedAt
+
             };
 
-            saveRegistry(currentRegistry);
+            saveRegistry(registry);
 
-            // Resolve required inputs from master JSON.
+            // -----------------------------------------------
+            // RESOLVE INPUT FILES
+            // -----------------------------------------------
+
             const inputFiles = resolveStageInputs(
                 stage,
                 completedStages
             );
 
-            // Execute actual Node.js script.
-            const output = executeStage(
+            // -----------------------------------------------
+            // EXECUTE STAGE
+            // -----------------------------------------------
+
+            const result = executeStage(
                 stage,
                 inputFiles
             );
 
-            // Register output and execution timings.
-            registerOutput(stage, output);
+            // -----------------------------------------------
+            // REGISTER RESULT
+            // -----------------------------------------------
+
+            registerOutput(
+                stage,
+                result
+            );
 
             completedStages.push(stage);
 
-            console.log(`\nSUCCESS: ${stage.id}`);
+            console.log(
+                `\nSUCCESS: ${stage.id}`
+            );
+
+            currentStage = null;
+            currentStageStartedAt = null;
         }
 
-        // ====================================================
+        // ----------------------------------------------------
         // ORCHESTRATION COMPLETED
-        // ====================================================
+        // ----------------------------------------------------
 
         const runEndTime = Date.now();
 
-        const durationMs = Number(
-            process.hrtime.bigint() - runStartHr
-        ) / 1_000_000;
-
-        const completedAt = new Date(runEndTime).toISOString();
-
-        const totalDurationMs = Math.round(durationMs);
-
-        const finalRegistry = loadRegistry();
-
-        const run = finalRegistry.runs[RUN_ID];
-
-        run.status = "COMPLETED";
-
-        run.completedAt = completedAt;
-
-        run.durationMs = totalDurationMs;
-
-        run.duration = formatDuration(totalDurationMs);
-
-        run.totalStages = completedStages.length;
-
-        saveRegistry(finalRegistry);
-
-        // ====================================================
-        // EXECUTION SUMMARY
-        // ====================================================
-
-        console.log("\n========================================");
-        console.log("ORCHESTRATION COMPLETED SUCCESSFULLY");
-        console.log("========================================");
-
-        console.log("RUN ID:", RUN_ID);
-
-        console.log("TOTAL STAGES:", completedStages.length);
-
-        console.log("STARTED AT:", startedAt);
-
-        console.log("COMPLETED AT:", completedAt);
-
-        console.log(
-            "TOTAL EXECUTION TIME:",
-            formatDuration(totalDurationMs)
-        );
-
-        console.log("========================================");
-
-    } catch (error) {
-
-        // ====================================================
-        // ORCHESTRATION FAILED
-        // ====================================================
-
-        const runEndTime = Date.now();
+        const completedAt = new Date(
+            runEndTime
+        ).toISOString();
 
         const durationMs = Math.round(
             Number(
@@ -831,11 +769,71 @@ function main() {
             ) / 1_000_000
         );
 
-        const failedAt = new Date(runEndTime).toISOString();
+        const registry = loadRegistry();
 
-        const failedRegistry = loadRegistry();
+        const run = registry.runs[RUN_ID];
 
-        const run = failedRegistry.runs[RUN_ID];
+        run.status = "COMPLETED";
+
+        run.completedAt = completedAt;
+
+        run.durationMs = durationMs;
+
+        run.duration = formatDuration(durationMs);
+
+        run.totalStages = completedStages.length;
+
+        run.completedStages = completedStages.length;
+
+        saveRegistry(registry);
+
+        // ----------------------------------------------------
+        // SUCCESS SUMMARY
+        // ----------------------------------------------------
+
+        console.log("\n========================================");
+        console.log("ORCHESTRATION COMPLETED SUCCESSFULLY");
+        console.log("========================================");
+
+        console.log("RUN ID:", RUN_ID);
+
+        console.log(
+            "TOTAL STAGES:",
+            completedStages.length
+        );
+
+        console.log("STARTED AT:", startedAt);
+
+        console.log("COMPLETED AT:", completedAt);
+
+        console.log(
+            "TOTAL EXECUTION TIME:",
+            formatDuration(durationMs)
+        );
+
+        console.log("========================================");
+
+    } catch (error) {
+
+        // ----------------------------------------------------
+        // ORCHESTRATION FAILED
+        // ----------------------------------------------------
+
+        const runEndTime = Date.now();
+
+        const failedAt = new Date(
+            runEndTime
+        ).toISOString();
+
+        const durationMs = Math.round(
+            Number(
+                process.hrtime.bigint() - runStartHr
+            ) / 1_000_000
+        );
+
+        const registry = loadRegistry();
+
+        const run = registry.runs[RUN_ID];
 
         run.status = "FAILED";
 
@@ -847,45 +845,28 @@ function main() {
 
         run.duration = formatDuration(durationMs);
 
-        // Capture failed stage execution details.
-        const failedStage = STAGES.find(
-            stage =>
-                run.stages[stage.id]?.status === "RUNNING"
-        );
-
-        if (failedStage) {
-
-            run.stages[failedStage.id] = {
-
-                status: "FAILED",
-
-                startedAt:
-                    error.execution?.startedAt ??
-                    run.stages[failedStage.id].startedAt,
-
-                failedAt:
-                    error.execution?.failedAt ??
-                    failedAt,
-
-                durationMs:
-                    error.execution?.durationMs ?? null,
-
-                duration:
-                    error.execution?.duration ?? null,
-
-                error: error.message
-            };
-        }
-
         run.totalStages = STAGES.length;
 
         run.completedStages = completedStages.length;
 
+        if (currentStage) {
+
+            registerFailedStage(
+                currentStage,
+                error,
+                currentStageStartedAt,
+                failedAt
+            );
+
+        }
+
+        const failedRegistry = loadRegistry();
+
         saveRegistry(failedRegistry);
 
-        // ====================================================
+        // ----------------------------------------------------
         // FAILURE SUMMARY
-        // ====================================================
+        // ----------------------------------------------------
 
         console.error("\n========================================");
         console.error("ORCHESTRATION FAILED");
@@ -893,7 +874,10 @@ function main() {
 
         console.error("RUN ID:", RUN_ID);
 
-        console.error("FAILED STAGE:", failedStage?.id ?? "UNKNOWN");
+        console.error(
+            "FAILED STAGE:",
+            currentStage?.id ?? "UNKNOWN"
+        );
 
         console.error("STARTED AT:", startedAt);
 
@@ -912,5 +896,8 @@ function main() {
     }
 }
 
-main();
+// ============================================================
+// 14. START
+// ============================================================
 
+main();

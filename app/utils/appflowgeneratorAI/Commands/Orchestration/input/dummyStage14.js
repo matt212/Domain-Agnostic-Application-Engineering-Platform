@@ -4,16 +4,35 @@
 /**
  * knowledgeBaseIngestion.js
  *
- * Purpose:
- *   1. Read the consolidated 8.0.3 knowledge-base JSON.
- *   2. Preserve each original JSON record unchanged.
- *   3. Retain the original record_type (JSON_ARRAY_ITEM / JSON_METADATA).
- *   4. Derive semantic_category from source_stage + section.
- *   5. Store records and searchable representations in PostgreSQL.
- *   6. Maintain source, relationship, catalogue and ingestion-run tables.
+ * Knowledge-base ingestion with:
  *
- * Run from project root:
- *   node app/utils/appflowgeneratorAI/commands/knowledgeBaseIngestion.js
+ * 1. Source registration.
+ * 2. Ingestion run tracking.
+ * 3. Run-to-source mapping.
+ * 4. Current-state record replacement.
+ * 5. Search indexing.
+ * 6. Relationship extraction and resolution.
+ * 7. Catalogue rebuilding.
+ * 8. IMMUTABLE historical record snapshots.
+ * 9. IMMUTABLE historical relationship snapshots.
+ * 10. Atomic ingestion and snapshot transaction.
+ *
+ * CURRENT STATE:
+ *   knowledge_records
+ *   knowledge_search
+ *   knowledge_relationships
+ *   knowledge_catalogue
+ *
+ * HISTORICAL STATE:
+ *   knowledge_ingestion_run_sources
+ *   knowledge_ingestion_run_records
+ *   knowledge_ingestion_run_relationships
+ *
+ * Run:
+ * node app/utils/appflowgeneratorAI/commands/knowledgeBaseIngestion.js
+ *
+ * Baseline filename:
+ * process.argv[4] (or process.argv[2] as fallback)
  */
 
 const fs = require('fs');
@@ -21,26 +40,26 @@ const path = require('path');
 const crypto = require('crypto');
 const { Pool } = require('pg');
 
-// -----------------------------------------------------------------------------
-// 1. PATHS AND CONFIGURATION
-// -----------------------------------------------------------------------------
+// ============================================================
+// 1. CONFIGURATION
+// ============================================================
 
 const CONFIG_PATH = path.resolve(
     __dirname,
     '../../../../../config/config.json'
 );
 
-let BASELINE_PATH = path.resolve(
-    __dirname,
-    '../aiOutput/'
-);
+const OUTPUT_DIR = path.resolve(__dirname, '../aiOutput');
 
 const ENVIRONMENT = process.env.NODE_ENV || 'development';
-
 const BATCH_SIZE = 100;
 
+let BASELINE_PATH;
+
 function log(message) {
-    console.log(`[KB INGESTION] ${new Date().toISOString()} ${message}`);
+    console.log(
+        `[KB INGESTION] ${new Date().toISOString()} ${message}`
+    );
 }
 
 function sha256(value) {
@@ -59,20 +78,20 @@ function stableJson(value) {
         return `[${value.map(stableJson).join(',')}]`;
     }
 
-    const keys = Object.keys(value).sort();
-
-    return `{${keys.map(key =>
+    return `{${Object.keys(value).sort().map(key =>
         `${JSON.stringify(key)}:${stableJson(value[key])}`
     ).join(',')}}`;
 }
 
-// -----------------------------------------------------------------------------
-// 2. LOAD CONFIGURATION
-// -----------------------------------------------------------------------------
+// ============================================================
+// 2. DATABASE CONFIGURATION
+// ============================================================
 
 function loadDatabaseConfig() {
     if (!fs.existsSync(CONFIG_PATH)) {
-        throw new Error(`Database config not found: ${CONFIG_PATH}`);
+        throw new Error(
+            `Database config not found: ${CONFIG_PATH}`
+        );
     }
 
     const config = JSON.parse(
@@ -100,16 +119,37 @@ function loadDatabaseConfig() {
     };
 }
 
-// -----------------------------------------------------------------------------
-// 3. LOAD AND IDENTIFY ORIGINAL KNOWLEDGE RECORDS
-// -----------------------------------------------------------------------------
+// ============================================================
+// 3. LOAD BASELINE
+// ============================================================
 
-function isKnowledgeRecord(value) {
-    if (!value || typeof value !== 'object' || Array.isArray(value)) {
-        return false;
+function resolveBaselinePath() {
+    const filename = process.argv[4] || process.argv[2];
+
+    if (!filename) {
+        throw new Error(
+            'Baseline filename missing. Expected process.argv[4] or process.argv[2].'
+        );
     }
 
-    return (
+    const resolved = path.isAbsolute(filename)
+        ? path.resolve(filename)
+        : path.resolve(OUTPUT_DIR, filename);
+
+    if (!fs.existsSync(resolved)) {
+        throw new Error(
+            `Baseline file not found: ${resolved}`
+        );
+    }
+
+    return resolved;
+}
+
+function isKnowledgeRecord(value) {
+    return Boolean(
+        value &&
+        typeof value === 'object' &&
+        !Array.isArray(value) &&
         typeof value.id === 'string' &&
         typeof value.source_stage === 'string' &&
         typeof value.source_file === 'string' &&
@@ -123,27 +163,21 @@ function extractKnowledgeRecords(root) {
     const records = [];
 
     function visit(value) {
-        if (value === null || typeof value !== 'object') {
+        if (!value || typeof value !== 'object') {
             return;
         }
 
         if (isKnowledgeRecord(value)) {
-            // Keep the original object. Do not modify its fields.
             records.push(value);
             return;
         }
 
         if (Array.isArray(value)) {
-            for (const item of value) {
-                visit(item);
-            }
-
+            value.forEach(visit);
             return;
         }
 
-        for (const child of Object.values(value)) {
-            visit(child);
-        }
+        Object.values(value).forEach(visit);
     }
 
     visit(root);
@@ -152,15 +186,9 @@ function extractKnowledgeRecords(root) {
 }
 
 function loadBaseline() {
+    BASELINE_PATH = resolveBaselinePath();
 
-
-     BASELINE_PATH =BASELINE_PATH+"/"+ path.basename(process.argv[4])
-     console.log("BASELINE_PATH",BASELINE_PATH)
-    if (!fs.existsSync(BASELINE_PATH)) {
-        throw new Error(`Baseline file not found: ${BASELINE_PATH}`);
-    }
-
-    log(`Reading baseline: ${BASELINE_PATH}`);
+    log(`Baseline path: ${BASELINE_PATH}`);
 
     const raw = fs.readFileSync(BASELINE_PATH, 'utf8');
     const parsed = JSON.parse(raw);
@@ -169,248 +197,204 @@ function loadBaseline() {
 
     if (!records.length) {
         throw new Error(
-            'No knowledge records found. ' +
-            'Expected records containing id, source_stage, source_file, ' +
-            'section, record_type and content.'
+            'No valid knowledge records found in baseline.'
         );
     }
 
-    const unique = new Map();
+    const unique = new Set();
 
     for (const record of records) {
         const key = `${record.source_file}::${record.id}`;
 
         if (unique.has(key)) {
-            throw new Error(`Duplicate source record detected: ${key}`);
+            throw new Error(
+                `Duplicate source record detected: ${key}`
+            );
         }
 
-        unique.set(key, record);
+        unique.add(key);
     }
 
-    log(`Baseline size: ${(Buffer.byteLength(raw) / 1024 / 1024).toFixed(2)} MB`);
     log(`Records discovered: ${records.length}`);
 
     return {
         raw,
         parsed,
-        records
+        records,
+        sourceHash: sha256(raw)
     };
 }
 
-// -----------------------------------------------------------------------------
+// ============================================================
 // 4. SEMANTIC CLASSIFICATION
-// -----------------------------------------------------------------------------
+// ============================================================
 
-/**
- * This classification is based on the actual source-stage and section
- * structure observed in the knowledge base.
- *
- * It does not overwrite the original record_type.
- *
- * Unknown structures remain UNCLASSIFIED instead of being guessed.
- */
+function deriveSemanticCategory(sourceStage, section) {
+    const stage = String(sourceStage || '')
+        .trim()
+        .toUpperCase();
 
-function deriveSemanticCategory(sourceStage, section, originalRecordType) {
-    const stage = String(sourceStage || '').trim().toUpperCase();
-    const sectionPath = String(section || '').trim();
+    const normalized = String(section || '')
+        .trim()
+        .toLowerCase();
 
-    const normalized = sectionPath.toLowerCase();
-
-    // STAGE 1: Business objects and operating model.
     if (stage === 'STAGE_1_OBJECTS') {
 
-        if (normalized.startsWith('business objects')) {
+        if (normalized.startsWith('business objects'))
             return 'BUSINESS_OBJECT';
-        }
 
-        if (normalized.includes('business operating model > participants')) {
+        if (normalized.includes('business operating model > participants'))
             return 'BUSINESS_PARTICIPANT';
-        }
 
-        if (normalized.includes('monetization streams')) {
+        if (normalized.includes('monetization streams'))
             return 'MONETIZATION_STREAM';
-        }
 
-        if (normalized.includes('value creation monetization')) {
+        if (normalized.includes('value creation monetization'))
             return 'BUSINESS_MONETIZATION_MODEL';
-        }
 
-        if (normalized === 'business operating model') {
+        if (normalized === 'business operating model')
             return 'BUSINESS_OPERATING_MODEL';
-        }
 
-        if (normalized.startsWith('derived lifecycle')) {
+        if (normalized.startsWith('derived lifecycle'))
             return 'BUSINESS_LIFECYCLE_STAGE';
-        }
 
-        if (normalized.includes('alternative operating models')) {
+        if (normalized.includes('alternative operating models'))
             return 'ALTERNATIVE_OPERATING_MODEL';
-        }
 
-        if (normalized.includes('evidence gaps')) {
+        if (normalized.includes('evidence gaps'))
             return 'EVIDENCE_GAP';
-        }
 
-        if (normalized.includes('key assumptions')) {
+        if (normalized.includes('key assumptions'))
             return 'BUSINESS_ASSUMPTION';
-        }
 
-        if (normalized.includes('unresolved dependencies')) {
+        if (normalized.includes('unresolved dependencies'))
             return 'UNRESOLVED_DEPENDENCY';
-        }
 
-        if (normalized === 'document content') {
+        if (normalized === 'document content')
             return 'SOURCE_DOCUMENT_CONTENT';
-        }
 
         return 'UNCLASSIFIED';
     }
 
-    // STAGE 2: Actor definitions.
     if (stage === 'STAGE_2_ACTORS') {
         return normalized.startsWith('document content')
             ? 'ACTOR_DEFINITION'
             : 'UNCLASSIFIED';
     }
 
-    // STAGE 3: Actor responsibilities and business context.
     if (stage === 'STAGE_3_RESPONSIBILITIES') {
 
-        if (normalized.startsWith('actor responsibilities')) {
+        if (normalized.startsWith('actor responsibilities'))
             return 'ACTOR_RESPONSIBILITY';
-        }
 
-        if (normalized.includes('business functions')) {
+        if (normalized.includes('business functions'))
             return 'BUSINESS_FUNCTION';
-        }
 
-        if (normalized.includes('business outcomes')) {
+        if (normalized.includes('business outcomes'))
             return 'BUSINESS_OUTCOME';
-        }
 
-        if (normalized.includes('customer and business participants')) {
+        if (normalized.includes('customer and business participants'))
             return 'BUSINESS_PARTICIPANT';
-        }
 
-        if (normalized.includes('products and services')) {
+        if (normalized.includes('products and services'))
             return 'BUSINESS_PRODUCT_SERVICE';
-        }
 
-        if (normalized === 'business context') {
+        if (normalized === 'business context')
             return 'BUSINESS_CONTEXT';
-        }
 
         return 'UNCLASSIFIED';
     }
 
-    // STAGE 4: Actor-to-business-object relationships.
     if (stage === 'STAGE_4_RELATIONSHIPS') {
-        return normalized.startsWith('actor business object relationships')
+        return normalized.startsWith(
+            'actor business object relationships'
+        )
             ? 'ACTOR_BUSINESS_OBJECT_RELATIONSHIP'
             : 'UNCLASSIFIED';
     }
 
-    // STAGE 5: Business activities.
     if (stage === 'STAGE_5_ACTIVITIES') {
         return normalized.startsWith('business activities')
             ? 'BUSINESS_ACTIVITY'
             : 'UNCLASSIFIED';
     }
 
-    // STAGE 7: Information requirements.
     if (stage === 'STAGE_7_MERGED_INFORMATION_REQUIREMENTS') {
         return normalized.startsWith('information requirements')
             ? 'INFORMATION_REQUIREMENT'
             : 'UNCLASSIFIED';
     }
 
-    // STAGE 8: Validation evidence and metadata.
     if (stage === 'STAGE_8_VALIDATION_INFORMATION_REQUIREMENTS') {
 
-        if (normalized.startsWith('reference findings')) {
+        if (normalized.startsWith('reference findings'))
             return 'REFERENCE_FINDING';
-        }
 
-        if (normalized.startsWith('structural findings')) {
+        if (normalized.startsWith('structural findings'))
             return 'STRUCTURAL_FINDING';
-        }
 
-        if (normalized.startsWith('validation findings')) {
+        if (normalized.startsWith('validation findings'))
             return 'VALIDATION_FINDING';
-        }
 
-        if (normalized.startsWith('source inventory')) {
+        if (normalized.startsWith('source inventory'))
             return 'SOURCE_INVENTORY';
-        }
 
-        if (normalized.startsWith('validation summary')) {
+        if (normalized.startsWith('validation summary'))
             return 'VALIDATION_SUMMARY';
-        }
 
-        if (normalized === 'validation metadata') {
+        if (normalized === 'validation metadata')
             return 'VALIDATION_METADATA';
-        }
 
         return 'UNCLASSIFIED';
     }
 
-    // Do not infer a semantic category from JSON_ARRAY_ITEM or JSON_METADATA.
     return 'UNCLASSIFIED';
 }
 
-// -----------------------------------------------------------------------------
-// 5. SEARCHABLE TEXT
-// -----------------------------------------------------------------------------
+// ============================================================
+// 5. SEARCHABLE TEXT AND RECORD PREPARATION
+// ============================================================
 
 function flattenText(value, output = []) {
     if (value === null || value === undefined) {
         return output;
     }
 
-    if (typeof value === 'string' || typeof value === 'number' ||
-        typeof value === 'boolean') {
+    if (['string', 'number', 'boolean'].includes(typeof value)) {
         output.push(String(value));
         return output;
     }
 
     if (Array.isArray(value)) {
-        for (const item of value) {
-            flattenText(item, output);
-        }
-
+        value.forEach(item => flattenText(item, output));
         return output;
     }
 
     if (typeof value === 'object') {
         for (const [key, child] of Object.entries(value)) {
-            // Exclude duplicated searchable text from nested traversal.
-            if (key === 'searchable_text') {
-                continue;
+            if (key !== 'searchable_text') {
+                flattenText(child, output);
             }
-
-            flattenText(child, output);
         }
     }
 
     return output;
 }
 
-function buildSearchableText(record, semanticCategory) {
+function buildSearchableText(record, category) {
     const originalSearchText =
         typeof record.searchable_text === 'string'
             ? record.searchable_text.trim()
             : '';
-
-    const contentText = flattenText(record.content).join(' ');
 
     return [
         record.id,
         record.source_stage,
         record.source_file,
         record.section,
-        semanticCategory,
+        category,
         originalSearchText,
-        contentText
+        flattenText(record.content).join(' ')
     ]
         .filter(Boolean)
         .join(' ')
@@ -418,37 +402,15 @@ function buildSearchableText(record, semanticCategory) {
         .trim();
 }
 
-// -----------------------------------------------------------------------------
-// 6. RECORD IDENTIFIERS AND METADATA
-// -----------------------------------------------------------------------------
-
-function createRecordId(record) {
-    const naturalKey = `${record.source_file}::${record.id}`;
-
-    return `rec_${sha256(naturalKey)}`;
-}
-
-function getRecordMetadata(record, semanticCategory) {
-    return {
-        original_id: record.id,
-        original_record_type: record.record_type,
-        semantic_category: semanticCategory,
-        source_stage: record.source_stage,
-        source_file: record.source_file,
-        section: record.section,
-        line_start: record.line_start ?? null,
-        line_end: record.line_end ?? null
-    };
-}
-
 function prepareRecord(record) {
-    const semanticCategory = deriveSemanticCategory(
+    const category = deriveSemanticCategory(
         record.source_stage,
-        record.section,
-        record.record_type
+        record.section
     );
 
-    const recordId = createRecordId(record);
+    const recordId = `rec_${sha256(
+        `${record.source_file}::${record.id}`
+    )}`;
 
     return {
         recordId,
@@ -457,24 +419,28 @@ function prepareRecord(record) {
         sourceFile: record.source_file,
         section: record.section,
         recordType: record.record_type,
-        semanticCategory,
-        searchableText: buildSearchableText(record, semanticCategory),
-
-        // Original JSON is retained without adding derived fields to it.
+        semanticCategory: category,
+        searchableText: buildSearchableText(record, category),
         content: record,
-
         contentHash: sha256(stableJson(record)),
-        recordMetadata: getRecordMetadata(record, semanticCategory)
+        recordMetadata: {
+            original_id: record.id,
+            original_record_type: record.record_type,
+            semantic_category: category,
+            source_stage: record.source_stage,
+            source_file: record.source_file,
+            section: record.section,
+            line_start: record.line_start ?? null,
+            line_end: record.line_end ?? null
+        }
     };
 }
 
-// -----------------------------------------------------------------------------
-// 7. DATABASE SCHEMA
-// -----------------------------------------------------------------------------
+// ============================================================
+// 6. DATABASE SCHEMA
+// ============================================================
 
 async function createSchema(client) {
-    log('Creating/verifying database schema.');
-
     await client.query(`
         CREATE TABLE IF NOT EXISTS knowledge_sources (
             source_id BIGSERIAL PRIMARY KEY,
@@ -576,6 +542,81 @@ async function createSchema(client) {
             created_at TIMESTAMPTZ DEFAULT NOW()
         );
 
+        -- ----------------------------------------------------
+        -- Run-to-source mapping
+        -- ----------------------------------------------------
+
+        CREATE TABLE IF NOT EXISTS knowledge_ingestion_run_sources (
+            ingestion_id BIGINT NOT NULL
+                REFERENCES knowledge_ingestion_runs(ingestion_id)
+                ON DELETE CASCADE,
+
+            source_id BIGINT NOT NULL
+                REFERENCES knowledge_sources(source_id)
+                ON DELETE CASCADE,
+
+            PRIMARY KEY (ingestion_id, source_id)
+        );
+
+        -- ----------------------------------------------------
+        -- NEW: Immutable historical record snapshots
+        --
+        -- No FK to knowledge_records.
+        -- Current records can be deleted without deleting history.
+        -- ----------------------------------------------------
+
+        CREATE TABLE IF NOT EXISTS knowledge_ingestion_run_records (
+            ingestion_id BIGINT NOT NULL
+                REFERENCES knowledge_ingestion_runs(ingestion_id)
+                ON DELETE CASCADE,
+
+            record_id TEXT NOT NULL,
+            source_id BIGINT,
+            source_file TEXT,
+            source_stage TEXT,
+            section TEXT,
+            record_type TEXT,
+            semantic_category TEXT,
+
+            content JSONB,
+            searchable_text TEXT,
+            content_hash TEXT,
+            record_metadata JSONB,
+
+            captured_at TIMESTAMPTZ DEFAULT NOW(),
+
+            PRIMARY KEY (ingestion_id, record_id)
+        );
+
+        -- ----------------------------------------------------
+        -- NEW: Immutable historical relationship snapshots
+        --
+        -- No FK to current records or relationships.
+        -- Target IDs remain available even if records change.
+        -- ----------------------------------------------------
+
+        CREATE TABLE IF NOT EXISTS knowledge_ingestion_run_relationships (
+            ingestion_id BIGINT NOT NULL
+                REFERENCES knowledge_ingestion_runs(ingestion_id)
+                ON DELETE CASCADE,
+
+            relationship_id BIGINT NOT NULL,
+            from_record_id TEXT NOT NULL,
+            relationship_type TEXT,
+            target_value TEXT,
+            target_record_id TEXT,
+            source_field TEXT,
+            relationship_metadata JSONB,
+
+            captured_at TIMESTAMPTZ DEFAULT NOW(),
+
+            PRIMARY KEY (ingestion_id, relationship_id)
+        );
+
+        -- ----------------------------------------------------
+        -- Indexes
+        -- ----------------------------------------------------
+
         CREATE INDEX IF NOT EXISTS idx_kb_records_source_stage
             ON knowledge_records(source_stage);
 
@@ -596,30 +637,144 @@ async function createSchema(client) {
 
         CREATE INDEX IF NOT EXISTS idx_kb_relationship_source
             ON knowledge_relationships(from_record_id);
+
+        CREATE INDEX IF NOT EXISTS idx_kb_run_sources_source
+            ON knowledge_ingestion_run_sources(source_id);
+
+        CREATE INDEX IF NOT EXISTS idx_kb_run_records_category
+            ON knowledge_ingestion_run_records(
+                ingestion_id,
+                semantic_category
+            );
+
+        CREATE INDEX IF NOT EXISTS idx_kb_run_records_source
+            ON knowledge_ingestion_run_records(
+                ingestion_id,
+                source_file
+            );
+
+        CREATE INDEX IF NOT EXISTS idx_kb_run_relationships_source
+            ON knowledge_ingestion_run_relationships(
+                ingestion_id,
+                from_record_id
+            );
+
+        CREATE INDEX IF NOT EXISTS idx_kb_run_relationships_target
+            ON knowledge_ingestion_run_relationships(
+                ingestion_id,
+                target_record_id
+            );
     `);
 
     log('Database schema ready.');
 }
 
-// -----------------------------------------------------------------------------
-// 8. SOURCE REGISTRATION
-// -----------------------------------------------------------------------------
+// ============================================================
+// 7. INGESTION RUN TRACKING
+// ============================================================
 
-async function registerSources(client, records, baselineHash) {
+async function createIngestionRun(
+    client,
+    baseline,
+    recordCount
+) {
+    const result = await client.query(
+        `
+        INSERT INTO knowledge_ingestion_runs (
+            source_file,
+            source_hash,
+            ingestion_status,
+            records_expected,
+            started_at
+        )
+        VALUES ($1, $2, 'RUNNING', $3, NOW())
+        RETURNING ingestion_id
+        `,
+        [
+            path.basename(BASELINE_PATH),
+            baseline.sourceHash,
+            recordCount
+        ]
+    );
+
+    return result.rows[0].ingestion_id;
+}
+
+async function completeIngestionRun(
+    client,
+    ingestionId,
+    stats
+) {
+    await client.query(
+        `
+        UPDATE knowledge_ingestion_runs
+        SET
+            ingestion_status = 'COMPLETED',
+            records_imported = $2,
+            relationships_created = $3,
+            catalogue_fields_created = $4,
+            error_count = 0,
+            error_details = '[]'::jsonb,
+            completed_at = NOW()
+        WHERE ingestion_id = $1
+        `,
+        [
+            ingestionId,
+            stats.recordsImported,
+            stats.relationshipsCreated,
+            stats.catalogueFieldsCreated
+        ]
+    );
+}
+
+async function failIngestionRun(
+    client,
+    ingestionId,
+    error
+) {
+    if (!ingestionId) return;
+
+    await client.query(
+        `
+        UPDATE knowledge_ingestion_runs
+        SET
+            ingestion_status = 'FAILED',
+            error_count = 1,
+            error_details = $2::jsonb,
+            completed_at = NOW()
+        WHERE ingestion_id = $1
+        `,
+        [
+            ingestionId,
+            JSON.stringify([{
+                message: error.message,
+                stack: error.stack
+            }])
+        ]
+    );
+}
+
+// ============================================================
+// 8. SOURCE REGISTRATION
+// ============================================================
+
+async function registerSources(
+    client,
+    records,
+    baseline
+) {
     const groups = new Map();
 
     for (const record of records) {
-        const key = record.source_file;
-
-        if (!groups.has(key)) {
-            groups.set(key, {
+        if (!groups.has(record.source_file)) {
+            groups.set(record.source_file, {
                 sourceFile: record.source_file,
                 sourceStage: record.source_stage,
                 records: []
             });
         }
 
-        groups.get(key).records.push(record);
+        groups.get(record.source_file).records.push(record);
     }
 
     const sourceIds = new Map();
@@ -671,36 +826,75 @@ async function registerSources(client, records, baselineHash) {
                         sum + JSON.stringify(item).length,
                     0
                 ),
-                baselineHash,
+                baseline.sourceHash,
                 JSON.stringify(sourceMetadata)
             ]
         );
 
-        sourceIds.set(group.sourceFile, result.rows[0].source_id);
+        sourceIds.set(
+            group.sourceFile,
+            result.rows[0].source_id
+        );
     }
 
     return sourceIds;
 }
 
-// -----------------------------------------------------------------------------
-// 9. RECORD INSERTION
-// -----------------------------------------------------------------------------
+async function registerRunSources(
+    client,
+    ingestionId,
+    sourceIds
+) {
+    for (const sourceId of sourceIds.values()) {
+        await client.query(
+            `
+            INSERT INTO knowledge_ingestion_run_sources (
+                ingestion_id,
+                source_id
+            )
+            VALUES ($1, $2)
+            ON CONFLICT DO NOTHING
+            `,
+            [ingestionId, sourceId]
+        );
+    }
 
-async function insertRecords(client, preparedRecords, sourceIds) {
+    log(
+        `Run-to-source mappings created: ${sourceIds.size}`
+    );
+}
+
+// ============================================================
+// 9. RECORD AND SEARCH INSERTION
+// ============================================================
+
+async function insertRecords(
+    client,
+    records,
+    sourceIds
+) {
     let imported = 0;
 
     for (
         let offset = 0;
-        offset < preparedRecords.length;
+        offset < records.length;
         offset += BATCH_SIZE
     ) {
-        const batch = preparedRecords.slice(
+        const batch = records.slice(
             offset,
             offset + BATCH_SIZE
         );
 
         for (const record of batch) {
-            const sourceId = sourceIds.get(record.sourceFile);
+            const sourceId = sourceIds.get(
+                record.sourceFile
+            );
+
+            if (!sourceId) {
+                throw new Error(
+                    `Missing source_id for ${record.sourceFile}`
+                );
+            }
 
             await client.query(
                 `
@@ -782,15 +976,17 @@ async function insertRecords(client, preparedRecords, sourceIds) {
             imported++;
         }
 
-        log(`Records imported: ${imported}/${preparedRecords.length}`);
+        log(
+            `Records imported: ${imported}/${records.length}`
+        );
     }
 
     return imported;
 }
 
-// -----------------------------------------------------------------------------
-// 10. RELATIONSHIP CANDIDATES
-// -----------------------------------------------------------------------------
+// ============================================================
+// 10. RELATIONSHIP INSERTION
+// ============================================================
 
 const RELATIONSHIP_FIELD_PATTERN =
     /(actor|object|activity|requirement|process|stage|module|parent|child|related|reference|dependency|source|target|entity|id)/i;
@@ -832,24 +1028,35 @@ function extractRelationshipCandidates(record) {
         }
     }
 
-    // Avoid extracting references from parser/provenance fields.
     visit(record.content);
 
     return candidates;
 }
 
-async function insertRelationships(client, preparedRecords) {
+async function insertRelationships(
+    client,
+    records
+) {
     const idLookup = new Map();
 
-    for (const record of preparedRecords) {
-        idLookup.set(record.originalId, record.recordId);
-        idLookup.set(record.recordId, record.recordId);
+    for (const record of records) {
+        idLookup.set(
+            record.originalId,
+            record.recordId
+        );
+
+        idLookup.set(
+            record.recordId,
+            record.recordId
+        );
     }
 
     let created = 0;
 
-    for (const record of preparedRecords) {
-        const candidates = extractRelationshipCandidates(record);
+    for (const record of records) {
+        const candidates = extractRelationshipCandidates(
+            record
+        );
 
         for (const candidate of candidates) {
             const targetRecordId =
@@ -874,8 +1081,7 @@ async function insertRelationships(client, preparedRecords) {
                 )
                 DO UPDATE SET
                     target_record_id = EXCLUDED.target_record_id,
-                    relationship_metadata =
-                        EXCLUDED.relationship_metadata
+                    relationship_metadata = EXCLUDED.relationship_metadata
                 `,
                 [
                     record.recordId,
@@ -899,14 +1105,15 @@ async function insertRelationships(client, preparedRecords) {
     return created;
 }
 
-// -----------------------------------------------------------------------------
-// 11. FIELD CATALOGUE
-// -----------------------------------------------------------------------------
+// ============================================================
+// 11. CATALOGUE
+// ============================================================
 
 function getValueType(value) {
     if (value === null) return 'null';
     if (Array.isArray(value)) return 'array';
     if (typeof value === 'object') return 'object';
+
     return typeof value;
 }
 
@@ -936,11 +1143,10 @@ function extractFieldCatalogue(record) {
             }
 
             for (const [key, child] of Object.entries(value)) {
-                const nextPath = fieldPath
-                    ? `${fieldPath}.${key}`
-                    : key;
-
-                visit(child, nextPath);
+                visit(
+                    child,
+                    fieldPath ? `${fieldPath}.${key}` : key
+                );
             }
 
             return;
@@ -960,14 +1166,16 @@ function extractFieldCatalogue(record) {
     return fields;
 }
 
-async function populateCatalogue(client, preparedRecords) {
+async function populateCatalogue(
+    client,
+    records
+) {
     const catalogue = new Map();
 
-    for (const record of preparedRecords) {
-        const fields = extractFieldCatalogue(record);
-
-        for (const field of fields) {
-            const key = `${record.recordType}::${field.fieldPath}`;
+    for (const record of records) {
+        for (const field of extractFieldCatalogue(record)) {
+            const key =
+                `${record.recordType}::${field.fieldPath}`;
 
             if (!catalogue.has(key)) {
                 catalogue.set(key, {
@@ -1020,86 +1228,181 @@ async function populateCatalogue(client, preparedRecords) {
     return catalogue.size;
 }
 
-// -----------------------------------------------------------------------------
-// 12. INGESTION RUN TRACKING
-// -----------------------------------------------------------------------------
+// ============================================================
+// 12. HISTORICAL SNAPSHOT CAPTURE
+// ============================================================
 
-async function createIngestionRun(client, sourceHash, recordCount) {
-    const result = await client.query(
-        `
-        INSERT INTO knowledge_ingestion_runs (
-            source_file,
-            source_hash,
-            ingestion_status,
-            records_expected,
-            started_at
-        )
-        VALUES ($1, $2, 'RUNNING', $3, NOW())
-        RETURNING ingestion_id
-        `,
-        [
-            path.basename(BASELINE_PATH),
-            sourceHash,
-            recordCount
-        ]
+/**
+ * Captures immutable copies of all records and relationships
+ * belonging to the current ingestion run.
+ *
+ * IMPORTANT:
+ * These snapshots do not reference current records or
+ * relationships through foreign keys.
+ *
+ * Therefore, subsequent deletion/replacement of current
+ * knowledge records cannot delete historical snapshots.
+ *
+ * Must execute inside the active ingestion transaction.
+ */
+
+async function captureRunSnapshot(
+    client,
+    ingestionId
+) {
+    log(
+        `Capturing historical snapshot for run ${ingestionId}`
     );
 
-    return result.rows[0].ingestion_id;
+    // --------------------------------------------------------
+    // 1. Snapshot records
+    // --------------------------------------------------------
+
+    const recordResult = await client.query(
+        `
+        INSERT INTO knowledge_ingestion_run_records (
+            ingestion_id,
+            record_id,
+            source_id,
+            source_file,
+            source_stage,
+            section,
+            record_type,
+            semantic_category,
+            content,
+            searchable_text,
+            content_hash,
+            record_metadata
+        )
+        SELECT
+            $1,
+            kr.record_id,
+            kr.source_id,
+            kr.source_file,
+            kr.source_stage,
+            kr.section,
+            kr.record_type,
+            kr.semantic_category,
+            kr.content,
+            kr.searchable_text,
+            kr.content_hash,
+            kr.record_metadata
+        FROM knowledge_ingestion_run_sources irs
+        JOIN knowledge_records kr
+            ON kr.source_id = irs.source_id
+        WHERE irs.ingestion_id = $1
+        ON CONFLICT (ingestion_id, record_id)
+        DO NOTHING
+        `,
+        [ingestionId]
+    );
+
+    const recordsCaptured = recordResult.rowCount;
+
+    // --------------------------------------------------------
+    // 2. Snapshot relationships
+    // --------------------------------------------------------
+
+    const relationshipResult = await client.query(
+        `
+        INSERT INTO knowledge_ingestion_run_relationships (
+            ingestion_id,
+            relationship_id,
+            from_record_id,
+            relationship_type,
+            target_value,
+            target_record_id,
+            source_field,
+            relationship_metadata
+        )
+        SELECT
+            $1,
+            rel.relationship_id,
+            rel.from_record_id,
+            rel.relationship_type,
+            rel.target_value,
+            rel.target_record_id,
+            rel.source_field,
+            rel.relationship_metadata
+        FROM knowledge_ingestion_run_sources irs
+        JOIN knowledge_records kr
+            ON kr.source_id = irs.source_id
+        JOIN knowledge_relationships rel
+            ON rel.from_record_id = kr.record_id
+        WHERE irs.ingestion_id = $1
+        ON CONFLICT (ingestion_id, relationship_id)
+        DO NOTHING
+        `,
+        [ingestionId]
+    );
+
+    const relationshipsCaptured =
+        relationshipResult.rowCount;
+
+    log(`Historical records captured: ${recordsCaptured}`);
+
+    log(
+        `Historical relationships captured: ${relationshipsCaptured}`
+    );
+
+    return {
+        recordsCaptured,
+        relationshipsCaptured
+    };
 }
 
-async function completeIngestionRun(
+// ============================================================
+// 13. INGESTION VALIDATION
+// ============================================================
+
+async function validateRunSnapshot(
     client,
     ingestionId,
-    stats
+    expectedRecords
 ) {
-    await client.query(
+    const result = await client.query(
         `
-        UPDATE knowledge_ingestion_runs
-        SET
-            ingestion_status = 'COMPLETED',
-            records_imported = $2,
-            relationships_created = $3,
-            catalogue_fields_created = $4,
-            error_count = 0,
-            error_details = '[]'::jsonb,
-            completed_at = NOW()
-        WHERE ingestion_id = $1
+        SELECT
+            (
+                SELECT COUNT(*)
+                FROM knowledge_ingestion_run_records
+                WHERE ingestion_id = $1
+            ) AS snapshot_records,
+
+            (
+                SELECT COUNT(*)
+                FROM knowledge_ingestion_run_relationships
+                WHERE ingestion_id = $1
+            ) AS snapshot_relationships
         `,
-        [
-            ingestionId,
-            stats.recordsImported,
-            stats.relationshipsCreated,
-            stats.catalogueFieldsCreated
-        ]
+        [ingestionId]
     );
+
+    const snapshotRecords = Number(
+        result.rows[0].snapshot_records
+    );
+
+    const snapshotRelationships = Number(
+        result.rows[0].snapshot_relationships
+    );
+
+    if (snapshotRecords !== expectedRecords) {
+        throw new Error(
+            `Snapshot validation failed. Expected ${expectedRecords} records, captured ${snapshotRecords}.`
+        );
+    }
+
+    log('Historical snapshot validation passed.');
+
+    return {
+        snapshotRecords,
+        snapshotRelationships
+    };
 }
 
-async function failIngestionRun(client, ingestionId, error) {
-    if (!ingestionId) return;
-
-    await client.query(
-        `
-        UPDATE knowledge_ingestion_runs
-        SET
-            ingestion_status = 'FAILED',
-            error_count = 1,
-            error_details = $2::jsonb,
-            completed_at = NOW()
-        WHERE ingestion_id = $1
-        `,
-        [
-            ingestionId,
-            JSON.stringify([{
-                message: error.message,
-                stack: error.stack
-            }])
-        ]
-    );
-}
-
-// -----------------------------------------------------------------------------
-// 13. MAIN
-// -----------------------------------------------------------------------------
+// ============================================================
+// 14. MAIN
+// ============================================================
 
 async function main() {
     let pool;
@@ -1109,18 +1412,27 @@ async function main() {
     try {
         log('Starting knowledge-base ingestion.');
 
+        // ----------------------------------------------------
+        // 1. Configuration
+        // ----------------------------------------------------
+
         const databaseConfig = loadDatabaseConfig();
 
         log(`Config: ${CONFIG_PATH}`);
         log(`Environment: ${ENVIRONMENT}`);
         log(`Database: ${databaseConfig.database}`);
-        log(`Host: ${databaseConfig.host}:${databaseConfig.port}`);
+        log(
+            `Host: ${databaseConfig.host}:${databaseConfig.port}`
+        );
+
+        // ----------------------------------------------------
+        // 2. Load baseline
+        // ----------------------------------------------------
 
         const baseline = loadBaseline();
 
-        const preparedRecords = baseline.records.map(prepareRecord);
-
-        const sourceHash = sha256(baseline.raw);
+        const preparedRecords =
+            baseline.records.map(prepareRecord);
 
         const categoryCounts = {};
 
@@ -1130,7 +1442,14 @@ async function main() {
         }
 
         log('Semantic classification completed.');
-        log(JSON.stringify(categoryCounts, null, 2));
+
+        log(
+            JSON.stringify(categoryCounts, null, 2)
+        );
+
+        // ----------------------------------------------------
+        // 3. Database connection
+        // ----------------------------------------------------
 
         pool = new Pool(databaseConfig);
 
@@ -1140,31 +1459,65 @@ async function main() {
 
         log('PostgreSQL connection successful.');
 
+        // ----------------------------------------------------
+        // 4. Ensure schema exists
+        // ----------------------------------------------------
+
         await createSchema(client);
+
+        // ----------------------------------------------------
+        // 5. Create ingestion run
+        //
+        // This is deliberately outside the data transaction.
+        // A failed ingestion can therefore be recorded.
+        // ----------------------------------------------------
 
         ingestionId = await createIngestionRun(
             client,
-            sourceHash,
+            baseline,
             preparedRecords.length
         );
 
         log(`Ingestion run ID: ${ingestionId}`);
 
+        // ----------------------------------------------------
+        // 6. Begin atomic transaction
+        // ----------------------------------------------------
+
         await client.query('BEGIN');
 
         try {
-            // Register all source files represented in the baseline.
+
+            // -----------------------------------------------
+            // A. Register sources
+            // -----------------------------------------------
+
             const sourceIds = await registerSources(
                 client,
                 baseline.records,
-                sourceHash
+                baseline
             );
 
             log(`Sources processed: ${sourceIds.size}`);
 
-            // Remove records from the same source files before rebuilding
-            // their contents. The transaction protects the existing data
-            // if ingestion fails.
+            // -----------------------------------------------
+            // B. Associate sources with this run
+            // -----------------------------------------------
+
+            await registerRunSources(
+                client,
+                ingestionId,
+                sourceIds
+            );
+
+            // -----------------------------------------------
+            // C. Delete previous current-state records
+            // for the sources being re-ingested.
+            //
+            // Historical snapshots are independent and
+            // will not be affected by this deletion.
+            // -----------------------------------------------
+
             const sourceFiles = [...sourceIds.keys()];
 
             await client.query(
@@ -1175,8 +1528,21 @@ async function main() {
                 [sourceFiles]
             );
 
-            // Remove old catalogue entries; rebuild from current records.
-            await client.query('DELETE FROM knowledge_catalogue');
+            log(
+                `Previous current-state records removed for ${sourceFiles.length} sources.`
+            );
+
+            // -----------------------------------------------
+            // D. Rebuild current catalogue
+            // -----------------------------------------------
+
+            await client.query(
+                'DELETE FROM knowledge_catalogue'
+            );
+
+            // -----------------------------------------------
+            // E. Insert current records and search entries
+            // -----------------------------------------------
 
             const recordsImported = await insertRecords(
                 client,
@@ -1184,56 +1550,154 @@ async function main() {
                 sourceIds
             );
 
-            const relationshipsCreated = await insertRelationships(
+            // -----------------------------------------------
+            // F. Insert relationships
+            // -----------------------------------------------
+
+            const relationshipsCreated =
+                await insertRelationships(
+                    client,
+                    preparedRecords
+                );
+
+            // -----------------------------------------------
+            // G. Populate catalogue
+            // -----------------------------------------------
+
+            const catalogueFieldsCreated =
+                await populateCatalogue(
+                    client,
+                    preparedRecords
+                );
+
+            // -----------------------------------------------
+            // H. Capture immutable historical snapshots
+            //
+            // IMPORTANT:
+            // This must occur after records and relationships
+            // have been inserted, but before COMMIT.
+            // -----------------------------------------------
+
+            const snapshotStats = await captureRunSnapshot(
                 client,
-                preparedRecords
+                ingestionId
             );
 
-            const catalogueFieldsCreated = await populateCatalogue(
+            // -----------------------------------------------
+            // I. Validate snapshot
+            // -----------------------------------------------
+
+            const validationStats = await validateRunSnapshot(
                 client,
-                preparedRecords
+                ingestionId,
+                recordsImported
             );
 
-            await client.query('COMMIT');
-
-            const stats = {
-                recordsImported,
-                relationshipsCreated,
-                catalogueFieldsCreated
-            };
+            // -----------------------------------------------
+            // J. Complete ingestion run inside transaction
+            //
+            // If COMMIT fails, this status update also rolls
+            // back, and the outer handler marks the run FAILED.
+            // -----------------------------------------------
 
             await completeIngestionRun(
                 client,
                 ingestionId,
-                stats
+                {
+                    recordsImported,
+                    relationshipsCreated,
+                    catalogueFieldsCreated
+                }
             );
 
-            log('INGESTION COMPLETED SUCCESSFULLY.');
-            log(`Sources processed: ${sourceIds.size}`);
-            log(`Records imported: ${recordsImported}`);
-            log(`Relationship candidates: ${relationshipsCreated}`);
-            log(`Catalogue fields: ${catalogueFieldsCreated}`);
-            log(`Semantic categories: ${Object.keys(categoryCounts).length}`);
+            // -----------------------------------------------
+            // K. Commit all current and historical data
+            // atomically.
+            // -----------------------------------------------
+
+            await client.query('COMMIT');
+
+            // ------------------------------------------------
+            // 7. Final result
+            // ------------------------------------------------
+
+            log('========================================');
+            log('INGESTION COMPLETED SUCCESSFULLY');
+            log('========================================');
+
+            log(`INGESTION ID: ${ingestionId}`);
+
+            log(`SOURCES PROCESSED: ${sourceIds.size}`);
+
+            log(`RECORDS IMPORTED: ${recordsImported}`);
+
+            log(
+                `RELATIONSHIP CANDIDATES: ${relationshipsCreated}`
+            );
+
+            log(
+                `CATALOGUE FIELDS: ${catalogueFieldsCreated}`
+            );
+
+            log(
+                `HISTORICAL RECORDS: ${snapshotStats.recordsCaptured}`
+            );
+
+            log(
+                `HISTORICAL RELATIONSHIPS: ${snapshotStats.relationshipsCaptured}`
+            );
+
+            log(
+                `VALIDATED SNAPSHOT RECORDS: ${validationStats.snapshotRecords}`
+            );
+
+            log(
+                `VALIDATED SNAPSHOT RELATIONSHIPS: ${validationStats.snapshotRelationships}`
+            );
+
+            log(
+                `SEMANTIC CATEGORIES: ${Object.keys(categoryCounts).length}`
+            );
+
+            log('========================================');
 
         } catch (error) {
-            await client.query('ROLLBACK');
+
+            // Roll back current state, run mappings,
+            // historical snapshots and completion status.
+            try {
+                await client.query('ROLLBACK');
+            } catch (rollbackError) {
+                log(
+                    `Rollback error: ${rollbackError.message}`
+                );
+            }
+
             throw error;
         }
 
     } catch (error) {
+
         log(`INGESTION FAILED: ${error.message}`);
 
         if (client && ingestionId) {
             try {
-                await failIngestionRun(client, ingestionId, error);
+                await failIngestionRun(
+                    client,
+                    ingestionId,
+                    error
+                );
             } catch (trackingError) {
-                log(`Could not update ingestion run: ${trackingError.message}`);
+                log(
+                    `Could not update ingestion run: ${trackingError.message}`
+                );
             }
         }
 
         process.exitCode = 1;
 
     } finally {
+
         if (client) {
             client.release();
         }
@@ -1247,5 +1711,3 @@ async function main() {
 }
 
 main();
-//console.log('Starting knowledge-base ingestion.');
-//console.log( path.basename(process.argv[2]));
