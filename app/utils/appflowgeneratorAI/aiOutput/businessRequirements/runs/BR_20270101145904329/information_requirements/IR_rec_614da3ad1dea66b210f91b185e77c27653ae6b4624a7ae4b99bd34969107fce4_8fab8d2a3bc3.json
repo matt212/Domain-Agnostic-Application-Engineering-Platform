@@ -1,0 +1,324 @@
+{
+  "status": "COMPLETED",
+  "run_id": "BR_20270101145904329",
+  "run_timestamp": "20270101145904329",
+  "generated_at": "2027-01-01T11:07:29.759Z",
+  "information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+  "information_requirement": "Merchant Operational Profile",
+  "information_requirement_traceability": {
+    "originating_information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+    "information_requirement": "Merchant Operational Profile",
+    "description": "Static and dynamic data defining the participating store, including its physical identity, location coordinates, operating hours, service capabilities, and partner contract terms."
+  },
+  "generated_count": 6,
+  "business_requirements": [
+    {
+      "name": "Merchant Onboarding and Profile Management",
+      "business_requirement": "The system shall enable the Store Operator to define and maintain a comprehensive operational profile that includes physical identity, location, operating hours, service capabilities, and contract terms.",
+      "business_objective": "To establish a verified and up-to-date digital representation of the merchant that serves as the foundational context for all subsequent operational activities.",
+      "business_value": "Ensures that the platform accurately reflects the merchant's reality, enabling correct zone mapping, order feasibility validation, and accurate financial settlements.",
+      "requirement_basis": "DOCUMENTED_FACT",
+      "basis_explanation": "The IR explicitly states the profile includes physical identity, location, hours, capabilities, and contract terms, and is required for zone mapping and settlement calculations.",
+      "originating_information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+      "originating_information_requirement": "Merchant Operational Profile",
+      "origin": {
+        "information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+        "information_requirement": "Merchant Operational Profile",
+        "description": "Static and dynamic data defining the participating store, including its physical identity, location coordinates, operating hours, service capabilities, and partner contract terms."
+      },
+      "stakeholders": [
+        "Store Operator / Retailer",
+        "Q-Commerce Platform Provider",
+        "Financial Settlement Agent"
+      ],
+      "success_measures": [
+        {
+          "measure": "Percentage of active merchants with complete and verified operational profiles",
+          "target": null,
+          "target_status": "NOT_SPECIFIED"
+        },
+        {
+          "measure": "Time elapsed between merchant agreement and profile activation",
+          "target": null,
+          "target_status": "NOT_SPECIFIED"
+        }
+      ],
+      "priority": "CRITICAL",
+      "policies_and_constraints": [
+        "Merchant profiles are valid only when associated with an active service area.",
+        "Profile updates requiring contract changes require platform approval."
+      ],
+      "assumptions": [
+        "Store Operators have access to internal systems to generate and maintain the required data."
+      ],
+      "risks_and_dependencies": [
+        "Inaccurate or outdated profile data leads to order routing failures and financial disputes.",
+        "Dependency on automated synchronization protocols for data freshness."
+      ],
+      "related_business_objects": [
+        "MerchantProfile",
+        "ServiceArea",
+        "ContractAgreement"
+      ],
+      "business_requirement_id": "BR-022"
+    },
+    {
+      "name": "Real-Time Inventory Synchronization",
+      "business_requirement": "The system shall maintain real-time synchronization of SKU inventory levels between the merchant's internal systems and the platform's central inventory system.",
+      "business_objective": "To ensure that stock availability is accurately reflected at the moment of order validation, preventing overselling and fulfillment failures.",
+      "business_value": "Protects revenue integrity by ensuring orders are only confirmed for items physically present and saleable, and enables accurate fulfillment planning.",
+      "requirement_basis": "LOGICAL_DEDUCTION",
+      "basis_explanation": "The IR states that the profile includes 'SKU Inventory Levels' and that this information is consumed by the Inventory System to 'verify stock locations' and 'prevent overselling'.",
+      "originating_information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+      "originating_information_requirement": "Merchant Operational Profile",
+      "origin": {
+        "information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+        "information_requirement": "Merchant Operational Profile",
+        "description": "Static and dynamic data defining the participating store, including its physical identity, location coordinates, operating hours, service capabilities, and partner contract terms."
+      },
+      "stakeholders": [
+        "Store Operator / Retailer",
+        "Inventory System",
+        "Picker",
+        "Customer"
+      ],
+      "success_measures": [
+        {
+          "measure": "Rate of overselling incidents per order cycle",
+          "target": null,
+          "target_status": "NOT_SPECIFIED"
+        },
+        {
+          "measure": "Latency between inventory update at source and platform visibility",
+          "target": null,
+          "target_status": "NOT_SPECIFIED"
+        }
+      ],
+      "priority": "CRITICAL",
+      "policies_and_constraints": [
+        "Operating hours must define both opening and closing times for order acceptance.",
+        "Merchant status must reflect current operational readiness for order fulfillment."
+      ],
+      "assumptions": [
+        "Automated synchronization protocols (API/webhooks) are available and reliable."
+      ],
+      "risks_and_dependencies": [
+        "Data synchronization failures result in customer dissatisfaction and refund liabilities.",
+        "Dependency on the reliability of the Store Operator's internal systems."
+      ],
+      "related_business_objects": [
+        "ProductCatalog",
+        "OrderRequest",
+        "InventorySnapshot"
+      ],
+      "business_requirement_id": "BR-023"
+    },
+    {
+      "name": "Dynamic Fulfillment Node Assignment",
+      "business_requirement": "The system shall automatically assign incoming orders to the most appropriate merchant or micro-fulfillment center based on proximity, stock availability, and operating hours.",
+      "business_objective": "To optimize delivery speed and operational efficiency by routing orders to the node best capable of fulfilling the request within speed constraints.",
+      "business_value": "Enhances customer experience through faster delivery and ensures optimal utilization of merchant capacity.",
+      "requirement_basis": "LOGICAL_DEDUCTION",
+      "basis_explanation": "The IR states that the profile supports 'Fulfillment Node Assignment' decisions based on 'proximity and stock availability' and is used to 'validate order feasibility'.",
+      "originating_information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+      "originating_information_requirement": "Merchant Operational Profile",
+      "origin": {
+        "information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+        "information_requirement": "Merchant Operational Profile",
+        "description": "Static and dynamic data defining the participating store, including its physical identity, location coordinates, operating hours, service capabilities, and partner contract terms."
+      },
+      "stakeholders": [
+        "Q-Commerce Platform Provider",
+        "Courier",
+        "Store Operator / Retailer",
+        "Customer"
+      ],
+      "success_measures": [
+        {
+          "measure": "Average order-to-fulfillment time",
+          "target": null,
+          "target_status": "NOT_SPECIFIED"
+        },
+        {
+          "measure": "Percentage of orders assigned to merchants with confirmed stock availability",
+          "target": null,
+          "target_status": "NOT_SPECIFIED"
+        }
+      ],
+      "priority": "HIGH",
+      "policies_and_constraints": [
+        "Merchant profiles are valid only when associated with an active service area.",
+        "Operating hours must not leave the store unavailable during peak demand windows."
+      ],
+      "assumptions": [
+        "Precise GPS or address data is available for all merchants."
+      ],
+      "risks_and_dependencies": [
+        "Incorrect routing leads to delayed deliveries and increased courier costs.",
+        "Dependency on real-time location data accuracy."
+      ],
+      "related_business_objects": [
+        "OrderRequest",
+        "FulfillmentPlan",
+        "MerchantProfile"
+      ],
+      "business_requirement_id": "BR-024"
+    },
+    {
+      "name": "Automated Financial Settlement Calculation",
+      "business_requirement": "The system shall calculate financial settlements, including commission rates and fee deductions, based on the specific merchant's contract terms and operational status.",
+      "business_objective": "To ensure accurate and timely financial reconciliation between the platform and the merchant.",
+      "business_value": "Prevents revenue leakage, ensures compliance with contractual agreements, and maintains trust between the platform and merchant partners.",
+      "requirement_basis": "DOCUMENTED_FACT",
+      "basis_explanation": "The IR explicitly states that the profile is used to 'ensure correct commission and settlement calculations' and includes 'Commission Contract Terms' to 'apply the correct commission structure'.",
+      "originating_information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+      "originating_information_requirement": "Merchant Operational Profile",
+      "origin": {
+        "information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+        "information_requirement": "Merchant Operational Profile",
+        "description": "Static and dynamic data defining the participating store, including its physical identity, location coordinates, operating hours, service capabilities, and partner contract terms."
+      },
+      "stakeholders": [
+        "Financial Settlement Agent",
+        "Store Operator / Retailer",
+        "Q-Commerce Platform Provider"
+      ],
+      "success_measures": [
+        {
+          "measure": "Accuracy rate of commission calculations",
+          "target": null,
+          "target_status": "NOT_SPECIFIED"
+        },
+        {
+          "measure": "Time elapsed between order completion and settlement initiation",
+          "target": null,
+          "target_status": "NOT_SPECIFIED"
+        }
+      ],
+      "priority": "HIGH",
+      "policies_and_constraints": [
+        "Merchant contract terms dictate commission rates and fee structures.",
+        "Profile updates requiring contract changes require platform approval."
+      ],
+      "assumptions": [
+        "Contract terms are clearly defined and unambiguous."
+      ],
+      "risks_and_dependencies": [
+        "Incorrect commission application leads to financial disputes and legal risks.",
+        "Dependency on the Financial Settlement Agent's systems."
+      ],
+      "related_business_objects": [
+        "FinancialTransaction",
+        "MerchantProfile",
+        "DisputeTicket"
+      ],
+      "business_requirement_id": "BR-025"
+    },
+    {
+      "name": "Operational Feasibility Validation",
+      "business_requirement": "The system shall validate the feasibility of an order request against the merchant's current operational status, including opening hours and service capabilities.",
+      "business_objective": "To prevent order acceptance for merchants that are closed, out of stock, or incapable of handling specific item types.",
+      "business_value": "Reduces operational exceptions, minimizes customer complaints, and ensures that only feasible orders are processed.",
+      "requirement_basis": "LOGICAL_DEDUCTION",
+      "basis_explanation": "The IR states that the profile is used to 'validate order feasibility against merchant availability' and includes 'Service Capability Flags' and 'Operating Schedule'.",
+      "originating_information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+      "originating_information_requirement": "Merchant Operational Profile",
+      "origin": {
+        "information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+        "information_requirement": "Merchant Operational Profile",
+        "description": "Static and dynamic data defining the participating store, including its physical identity, location coordinates, operating hours, service capabilities, and partner contract terms."
+      },
+      "stakeholders": [
+        "Q-Commerce Platform Provider",
+        "Store Operator / Retailer",
+        "Customer"
+      ],
+      "success_measures": [
+        {
+          "measure": "Percentage of orders rejected due to infeasibility before fulfillment",
+          "target": null,
+          "target_status": "NOT_SPECIFIED"
+        },
+        {
+          "measure": "Reduction in post-delivery dispute tickets related to availability",
+          "target": null,
+          "target_status": "NOT_SPECIFIED"
+        }
+      ],
+      "priority": "CRITICAL",
+      "policies_and_constraints": [
+        "Operating hours must define both opening and closing times for order acceptance.",
+        "Merchant status must reflect current operational readiness for order fulfillment."
+      ],
+      "assumptions": [
+        "Operating hours are accurately maintained by the Store Operator."
+      ],
+      "risks_and_dependencies": [
+        "Failure to validate feasibility results in failed deliveries and reputational damage.",
+        "Dependency on real-time status updates from the merchant."
+      ],
+      "related_business_objects": [
+        "OrderRequest",
+        "MerchantProfile",
+        "DisputeTicket"
+      ],
+      "business_requirement_id": "BR-026"
+    },
+    {
+      "name": "Service Capability and Category Management",
+      "business_requirement": "The system shall manage and enforce service capability flags that indicate whether a merchant can handle specific categories (e.g., hot food, fragile items) or requires specialized pickup procedures.",
+      "business_objective": "To ensure orders are routed to merchants equipped to handle the specific nature of the requested items.",
+      "business_value": "Improves delivery quality, reduces item damage, and ensures compliance with specialized handling requirements.",
+      "requirement_basis": "LOGICAL_DEDUCTION",
+      "basis_explanation": "The IR states that the profile includes 'Service Capability Flags' indicating if the merchant handles specific categories or requires specialized pickup procedures.",
+      "originating_information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+      "originating_information_requirement": "Merchant Operational Profile",
+      "origin": {
+        "information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+        "information_requirement": "Merchant Operational Profile",
+        "description": "Static and dynamic data defining the participating store, including its physical identity, location coordinates, operating hours, service capabilities, and partner contract terms."
+      },
+      "stakeholders": [
+        "Store Operator / Retailer",
+        "Picker",
+        "Courier",
+        "Q-Commerce Platform Provider"
+      ],
+      "success_measures": [
+        {
+          "measure": "Incident rate of item damage due to improper handling",
+          "target": null,
+          "target_status": "NOT_SPECIFIED"
+        },
+        {
+          "measure": "Compliance rate of orders routed to merchants with matching capabilities",
+          "target": null,
+          "target_status": "NOT_SPECIFIED"
+        }
+      ],
+      "priority": "MEDIUM",
+      "policies_and_constraints": [
+        "Merchant contract terms dictate commission rates and fee structures."
+      ],
+      "assumptions": [
+        "Service capabilities are clearly defined and do not change frequently."
+      ],
+      "risks_and_dependencies": [
+        "Routing to a merchant without the required capability leads to service failure.",
+        "Dependency on accurate definition of service categories."
+      ],
+      "related_business_objects": [
+        "MerchantProfile",
+        "ProductCatalog",
+        "OrderRequest"
+      ],
+      "business_requirement_id": "BR-027"
+    }
+  ],
+  "metadata": {
+    "model": "unsloth/Qwen3.5-9B-GGUF:Q4_K_M",
+    "run_id": "BR_20270101145904329",
+    "run_timestamp": "20270101145904329",
+    "generated_at": "2027-01-01T11:07:29.758Z"
+  }
+}

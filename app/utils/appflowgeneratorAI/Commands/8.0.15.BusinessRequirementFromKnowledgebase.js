@@ -73,47 +73,84 @@ const ACTIVE_RUN_FILE = path.join(OUTPUT_DIRECTORY, 'active_run.json');
 // 2. INFORMATION REQUIREMENT SQL
 // ============================================================
 const INFORMATION_REQUIREMENTS_SQL = `
+WITH latest_ingestion AS (
+    SELECT ingestion_id
+    FROM knowledge_ingestion_runs
+    WHERE ingestion_status = 'COMPLETED'
+    ORDER BY ingestion_id DESC
+    LIMIT 1
+)
+
 SELECT
-    record_id,
-    content -> 'content' ->> 'information_requirement'
+    kr.record_id,
+
+    kr.content -> 'content' ->> 'information_requirement'
         AS information_requirement,
-    content -> 'content' ->> 'description'
+
+    kr.content -> 'content' ->> 'description'
         AS description,
-    content -> 'content' ->> 'business_purpose'
+
+    kr.content -> 'content' ->> 'business_purpose'
         AS business_purpose,
-    content -> 'content' -> 'required_by_actors'
+
+    kr.content -> 'content' -> 'required_by_actors'
         AS required_by_actors,
-    content -> 'content' -> 'related_responsibilities'
+
+    kr.content -> 'content' -> 'related_responsibilities'
         AS related_responsibilities,
-    content -> 'content' -> 'related_activities'
+
+    kr.content -> 'content' -> 'related_activities'
         AS related_activities,
-    content -> 'content' -> 'related_business_objects'
+
+    kr.content -> 'content' -> 'related_business_objects'
         AS related_business_objects,
-    content -> 'content' ->> 'information_usage'
+
+    kr.content -> 'content' ->> 'information_usage'
         AS information_usage,
-    content -> 'content' ->> 'information_source'
+
+    kr.content -> 'content' ->> 'information_source'
         AS information_source,
-    content -> 'content' -> 'business_decisions_supported'
+
+    kr.content -> 'content' -> 'business_decisions_supported'
         AS business_decisions_supported,
-    content -> 'content' -> 'required_information_details'
+
+    kr.content -> 'content' -> 'required_information_details'
         AS required_information_details,
-    content -> 'content' -> 'functional_rules'
+
+    kr.content -> 'content' -> 'functional_rules'
         AS functional_rules,
-    content -> 'content' -> 'information_validation'
+
+    kr.content -> 'content' -> 'information_validation'
         AS information_validation,
-    content -> 'content' -> 'information_flow' ->> 'source'
+
+    kr.content -> 'content' -> 'information_flow' ->> 'source'
         AS information_flow_source,
-    content -> 'content' -> 'information_flow' ->> 'outcome'
+
+    kr.content -> 'content' -> 'information_flow' ->> 'outcome'
         AS information_flow_outcome,
-    content -> 'content' -> 'information_flow' ->> 'trigger'
+
+    kr.content -> 'content' -> 'information_flow' ->> 'trigger'
         AS information_flow_trigger,
-    content -> 'content' -> 'information_flow' -> 'consumer'
+
+    kr.content -> 'content' -> 'information_flow' -> 'consumer'
         AS information_flow_consumer
-FROM knowledge_records
+
+FROM latest_ingestion li
+
+INNER JOIN knowledge_ingestion_run_sources irs
+    ON irs.ingestion_id = li.ingestion_id
+
+INNER JOIN knowledge_sources ks
+    ON ks.source_id = irs.source_id
+
+INNER JOIN knowledge_records kr
+    ON kr.source_id = ks.source_id
+
 WHERE
-    semantic_category = 'INFORMATION_REQUIREMENT'
-    AND record_type = 'JSON_ARRAY_ITEM'
-ORDER BY record_id;
+    kr.semantic_category = 'INFORMATION_REQUIREMENT'
+    AND kr.record_type = 'JSON_ARRAY_ITEM'
+
+ORDER BY kr.record_id;
 `;
 // ============================================================
 // 3. ENUMERATIONS

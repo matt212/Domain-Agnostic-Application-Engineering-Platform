@@ -1,0 +1,1105 @@
+{
+  "run_id": "BR_20270101145904329",
+  "run_timestamp": "20270101145904329",
+  "created_at": "2027-01-01T09:29:04.329Z",
+  "model": "unsloth/Qwen3.5-9B-GGUF:Q4_K_M",
+  "information_requirements": [
+    {
+      "record_id": "rec_0ce1d0daa6bbb70f31c7d569120d621e35672c78b648c8352e2e0c089dd7399a",
+      "information_requirement": "Operational KPIs and Performance Metrics",
+      "description": "Quantitative data on order fulfillment times, inventory turnover rates, delivery success rates, and agent utilization efficiency.",
+      "business_purpose": "Enables the business to monitor operational health, identify bottlenecks in the Q-commerce value chain, and optimize network performance.",
+      "required_by_actors": [
+        "Q-Commerce Platform Provider",
+        "Financial Settlement Agent",
+        "Picker",
+        "Courier",
+        "Dispute Resolver",
+        "Store Operator / Retailer"
+      ],
+      "related_responsibilities": [
+        "Revenue Monetization and Settlement",
+        "Courier Assignment and Fleet Management",
+        "Dispute Resolution",
+        "Inventory Stocking and Maintenance",
+        "Order Processing and Fulfillment Execution",
+        "Last-Mile Transport and Delivery Execution"
+      ],
+      "related_activities": [
+        "Post-Delivery Financial Settlement",
+        "Courier Assignment and Fleet Management",
+        "Exception Handling and Dispute Resolution",
+        "Inventory Synchronization and Catalog Aggregation",
+        "Fulfillment Execution and Picking",
+        "Last-Mile Transport and Delivery Execution"
+      ],
+      "related_business_objects": [
+        "FinancialTransaction",
+        "OrderFulfillment",
+        "OrderDelivery",
+        "AgentPool",
+        "ProductCatalog",
+        "MerchantProfile"
+      ],
+      "information_usage": "This information enables the Platform Operator to monitor the health and efficiency of the network. It is used by management for strategic planning, by operations teams for real-time bottleneck identification, and by external auditors for compliance. KPIs such as delivery times, order volume per agent, and success rates drive the optimization of the network. Without this aggregated data, the platform cannot measure its value proposition of '15-45 minute delivery' or make informed decisions on expansion.",
+      "information_source": "Derived and calculated by the Q-Commerce Platform Provider's analytics engine from the core operational logs. It is acquired through the aggregation of timestamps, status changes, and route data from every transaction. The system continuously synthesizes raw event data into high-level metrics like order fulfillment time, agent utilization rates, and customer satisfaction scores.",
+      "business_decisions_supported": [
+        "Network Expansion Strategy: Decides which new geographic zones to enter based on current density and success rates.",
+        "Resource Optimization: Determines the optimal number of couriers and pickers to deploy in specific zones based on real-time demand.",
+        "Merchant Performance Review: Identifies underperforming stores that may need support or removal from the network."
+      ],
+      "required_information_details": [
+        "Order Fulfillment Time: The aggregate duration from order placement to delivery completion, broken down by zone or merchant.",
+        "Order Success Rate: The percentage of orders delivered successfully without exceptions or cancellations.",
+        "Agent Utilization Rate: The ratio of time agents are working on assigned orders versus idle time.",
+        "Inventory Turnover Rate: The frequency at which items move from stock to sale at specific merchants.",
+        "Customer Satisfaction Score: Aggregated feedback data (ratings, complaints) linked to specific transactions."
+      ],
+      "functional_rules": [
+        "Metrics must be calculated based on aggregated order data.",
+        "Reporting periods must align with business accounting cycles.",
+        "Data accuracy must be verified against source transaction records.",
+        "Trend analysis must compare current performance against historical baselines.",
+        "Access to sensitive metrics must be restricted to authorized roles."
+      ],
+      "information_validation": [
+        "Metric values must be within logical ranges for the given domain.",
+        "Calculation formulas must match the defined business logic.",
+        "Data timestamps must fall within the specified reporting period.",
+        "Metric names must adhere to standardized naming conventions."
+      ],
+      "information_flow_source": "Inventory System / Platform Operator",
+      "information_flow_outcome": "Enables monitoring of operational health, identifies bottlenecks in the value chain, and optimizes network performance.",
+      "information_flow_trigger": "Aggregation of completed transactions, delivery events, and inventory movements over a defined period",
+      "information_flow_consumer": [
+        "Q-Commerce Platform Provider",
+        "Store Operator / Retailer",
+        "Picker",
+        "Courier"
+      ]
+    },
+    {
+      "record_id": "rec_35dfa6fab8f7ed7d1aa25abfba9b99c9f5016e2f388f8453396bb97ea3145e65",
+      "information_requirement": "Product Catalog and Inventory State",
+      "description": "The structured list of sellable items with unique identifiers, pricing, descriptions, and real-time availability status (stock levels and freshness indicators).",
+      "business_purpose": "Serves as the primary input for order creation, validates stock availability to prevent overselling, and informs customers of purchase options.",
+      "required_by_actors": [
+        "End Consumer",
+        "Store Operator / Retailer",
+        "Q-Commerce Platform Provider",
+        "Picker",
+        "Inventory System",
+        "Dispute Resolver"
+      ],
+      "related_responsibilities": [
+        "Order Initiation and Requirement Specification",
+        "Inventory Stocking and Maintenance",
+        "Real-Time Inventory Synchronization",
+        "Order Validation and Availability Check",
+        "Order Processing and Fulfillment Execution",
+        "Dispute Resolution"
+      ],
+      "related_activities": [
+        "Inventory Synchronization and Catalog Aggregation",
+        "Order Demand Initiation and Specification",
+        "Order Validation and Feasibility Analysis",
+        "Fulfillment Execution and Picking",
+        "Exception Handling and Dispute Resolution"
+      ],
+      "related_business_objects": [
+        "ProductCatalog",
+        "MerchantProfile",
+        "OrderRequest",
+        "OrderFulfillment",
+        "FinancialTransaction",
+        "DisputeTicket"
+      ],
+      "information_usage": "This information serves as the foundational data for the entire transaction lifecycle, enabling customers to browse, place orders, and ensuring the platform only offers available items. It is used by the Customer to select products, by the Inventory System to validate demand, and by the Courier to understand item types for packaging. The system must maintain a consistent state between the catalog and physical shelves to prevent delivery of out-of-stock goods, directly impacting customer trust and return rates.",
+      "information_source": "Originates from the Store Operator / Retailer and Fulfillment Center / Micro-fulfillment Unit. It is acquired through continuous synchronization where merchants update their internal ERP or POS systems, which are then mirrored to the platform via real-time or near-real-time data feeds. The platform may also derive derived information (e.g., 'Low Stock' alerts) from these raw inventory counts.",
+      "business_decisions_supported": [
+        "Order Creation Validation: Prevents the customer from submitting an order for an item that is currently out of stock at the assigned merchant.",
+        "Dynamic Pricing Strategy: Determines if surge pricing or discounts are applicable based on the scarcity of specific items at the node.",
+        "Order Picking Strategy: Guides the picker on the sequence of items to retrieve to minimize travel time and maximize basket efficiency."
+      ],
+      "required_information_details": [
+        "Unique SKU Identifier: The definitive key linking the product to its price, image, and availability across the catalog.",
+        "Current Stock Quantity: The precise number of sellable units available at the specific merchant node to enable accurate allocation.",
+        "Unit of Measure: Specifies whether stock is tracked in pieces, boxes, or sets to ensure accurate order quantity calculation.",
+        "Freshness Indicator: Tracks the expiration date or 'best before' date for perishable items to prioritize recent stock and manage waste.",
+        "Pricing Information: The current sell price including taxes and any active promotional discounts to ensure accurate customer quoting."
+      ],
+      "functional_rules": [
+        "Stock levels must be updated in real-time to prevent overselling.",
+        "Freshness indicators must be tracked for perishable goods.",
+        "Price changes must be synchronized across all active channels instantly.",
+        "Out-of-stock items must be immediately hidden from the customer view.",
+        "Catalog items must be valid SKUs recognized by the platform and merchant systems."
+      ],
+      "information_validation": [
+        "Stock quantity must be a non-negative integer.",
+        "Product descriptions must match the standardized catalog schema.",
+        "Pricing must not be negative or exceed defined maximum thresholds.",
+        "Inventory state must be consistent with the last recorded transaction."
+      ],
+      "information_flow_source": "Merchant / Fulfillment Center",
+      "information_flow_outcome": "Serves as primary input for order creation, validates availability to prevent overselling, and informs purchase options.",
+      "information_flow_trigger": "Stock movement, item addition/removal, or price updates initiated by store personnel",
+      "information_flow_consumer": [
+        "End Consumer",
+        "Q-Commerce Platform Provider",
+        "Inventory System"
+      ]
+    },
+    {
+      "record_id": "rec_37b854e4f4724786dc44c939cf2be1627c58beb93d1e7450315321413fadac2f",
+      "information_requirement": "Fulfillment Allocation Strategy",
+      "description": "The calculated plan assigning a specific merchant node, picker, and courier to an order, including optimal routing and estimated time of arrival.",
+      "business_purpose": "Orchestrates the physical execution flow, maximizes fleet utilization, and ensures the order can be delivered within the promised speed constraints.",
+      "required_by_actors": [
+        "Q-Commerce Platform Provider",
+        "Picker",
+        "Courier",
+        "Fulfillment Center / Micro-fulfillment Unit",
+        "Inventory System"
+      ],
+      "related_responsibilities": [
+        "Order Validation and Allocation",
+        "Courier Assignment and Fleet Management",
+        "Inventory Allocation and Resource Assignment",
+        "Order Processing and Fulfillment Execution",
+        "Market Preparation and Zone Definition"
+      ],
+      "related_activities": [
+        "Order Validation and Feasibility Analysis",
+        "Inventory Allocation and Resource Assignment",
+        "Fulfillment Execution and Picking",
+        "Last-Mile Transport and Delivery Execution",
+        "Market Zone Definition and Partner Onboarding"
+      ],
+      "related_business_objects": [
+        "FulfillmentPlan",
+        "OrderRequest",
+        "AgentPool",
+        "MerchantProfile",
+        "OrderFulfillment",
+        "OrderDelivery",
+        "FinancialTransaction"
+      ],
+      "information_usage": "This information orchestrates the physical movement of goods by defining the path and resources required for an order. It is used by the Fulfillment Agent to execute picking tasks, by the Courier to begin transport, and by the Platform Operator to monitor progress against the promised delivery time. This plan is the central execution artifact that bridges the digital order with physical reality, ensuring that the right items go to the right place at the right time.",
+      "information_source": "Calculated and generated by the Q-Commerce Platform Provider's orchestration engine. It is derived logically from the Customer Demand Specification, Merchant Operational Profile, and Agent Resource State. The algorithm dynamically updates this plan in real-time if agent locations shift or if new orders arrive, requiring a low-latitude generation and distribution mechanism.",
+      "business_decisions_supported": [
+        "Resource Assignment: Assigns a specific Courier and Picker to the order to ensure optimal route efficiency and capacity balance.",
+        "Pick List Generation: Determines the exact sequence and location of items to be retrieved by the fulfillment agent to minimize walking time.",
+        "Delivery Time Commitment: Sets the guaranteed arrival time for the courier to manage customer expectations and internal SLAs."
+      ],
+      "required_information_details": [
+        "Assigned Courier ID: The specific identifier of the delivery agent responsible for the order.",
+        "Assigned Picker ID: The specific identifier of the agent responsible for picking the items (if separate from courier).",
+        "Pick List with Locations: Detailed instructions on which shelves or racks to check and quantities to retrieve.",
+        "Estimated Time of Arrival (ETA): The predicted time the courier will reach the customer's location.",
+        "Routing Instructions: Specific directions or notes for the courier (e.g., 'leave at door', 'ring bell') if not standardized."
+      ],
+      "functional_rules": [
+        "Allocation strategies must prioritize agents closest to the delivery address.",
+        "A single order cannot be split across multiple fulfillment nodes.",
+        "Courier assignment must adhere to the specific delivery time window.",
+        "Picking assignments must match the specific merchant node's capabilities.",
+        "Re-allocation is permitted only if the original agent becomes unavailable."
+      ],
+      "information_validation": [
+        "Assigned agent must be currently active and available for work.",
+        "Estimated time of arrival must fall within the requested delivery window.",
+        "Route sequence must be logically valid and physically traversable.",
+        "Agent capacity must be sufficient to handle the assigned order volume."
+      ],
+      "information_flow_source": "Q-Commerce Platform Provider / Inventory System",
+      "information_flow_outcome": "Orchestrates physical execution, maximizes fleet utilization, and ensures orders are delivered within speed constraints.",
+      "information_flow_trigger": "Successful validation and allocation of an OrderRequest against available agents and nodes",
+      "information_flow_consumer": [
+        "Picker",
+        "Courier",
+        "Fulfillment Center",
+        "End Consumer"
+      ]
+    },
+    {
+      "record_id": "rec_39f898358ecd4c6354bb7b2e215cb0c1ebfd450e6c2dd3418c38bc7f8347ee85",
+      "information_requirement": "Service Area Definition",
+      "description": "Geographical boundaries, operational constraints, and service radius parameters defining the specific zones where the business operates.",
+      "business_purpose": "Establishes the scope of service, optimizes inventory density and agent allocation, and validates customer and merchant eligibility before any transaction occurs.",
+      "required_by_actors": [
+        "Q-Commerce Platform Provider",
+        "Customer",
+        "Store Operator / Retailer",
+        "Picker",
+        "Courier",
+        "Inventory System",
+        "Dispute Resolver"
+      ],
+      "related_responsibilities": [
+        "Market Preparation and Zone Definition",
+        "Order Initiation and Requirement Specification",
+        "Inventory Stocking and Maintenance",
+        "Order Validation and Allocation",
+        "System Integration and Data Provision",
+        "Delivery Window Adherence",
+        "Proof of Delivery Verification",
+        "Dispute Resolution"
+      ],
+      "related_activities": [
+        "Market Zone Definition and Partner Onboarding",
+        "Order Demand Initiation and Specification",
+        "Order Validation and Feasibility Analysis",
+        "Inventory Synchronization and Catalog Aggregation",
+        "Last-Mile Transport and Delivery Execution",
+        "Proof of Delivery Verification",
+        "Exception Handling and Dispute Resolution"
+      ],
+      "related_business_objects": [
+        "ServiceArea",
+        "MerchantProfile",
+        "ProductCatalog",
+        "OrderRequest",
+        "OrderFulfillment",
+        "OrderDelivery",
+        "DisputeTicket"
+      ],
+      "information_usage": "This information establishes the operational boundaries for demand-supply matching, determining which customers are eligible for service and which merchants can fulfill orders within the promised time window. It is used by the Platform Operator and Inventory System to filter potential orders during validation, calculate dynamic delivery times, and optimize the density of agent deployment. Without accurate service area definitions, the platform cannot validate feasibility, leading to failed deliveries or unmanageable logistics costs.",
+      "information_source": "The information originates from the Q-Commerce Platform Provider's strategic planning and network design functions. It is acquired through manual configuration by architects and periodically updated based on expansion decisions or density analysis. The source is the internal business rule set defining hyperlocal clusters (e.g., 1-3km radius), which must be synchronized across the network to ensure consistent zone enforcement for all merchants and agents.",
+      "business_decisions_supported": [
+        "Eligibility Decision: Determines whether a customer's delivery address falls within the valid operational zone and is eligible to place orders.",
+        "Merchant Allocation Decision: Selects the nearest or most optimal merchant node or micro-fulfillment center capable of fulfilling an order within the required timeframe.",
+        "Inventory Feasibility Decision: Validates if available stock at a specific merchant is sufficient to meet demand within the defined service radius constraints."
+      ],
+      "required_information_details": [
+        "Geographic Boundary Polygon: Defines the precise latitudinal and longitudinal limits of the service zone to prevent overselling outside operational capacity.",
+        "Service Radius Parameter: Specifies the maximum distance (e.g., 3km) from a fulfillment node for delivery agents to reach customers reliably.",
+        "Operating Hours Constraint: Defines the specific time windows during which the service area is active and capable of fulfilling orders.",
+        "Merchant Node Mapping: Links specific merchants or micro-fulfillment centers to their respective service area coordinates for accurate routing.",
+        "Density Threshold: Establishes the minimum order volume or transaction value required to sustain service in a specific zone segment."
+      ],
+      "functional_rules": [
+        "Service areas must align with dense population density and logistics capacity.",
+        "No transactions can occur outside defined geographical boundaries.",
+        "Operational constraints must be updated only by authorized platform administrators.",
+        "Service area definitions must remain static unless a strategic expansion is approved.",
+        "Merchant eligibility is contingent upon physical location within an active service area."
+      ],
+      "information_validation": [
+        "Service area boundaries must be valid geographical polygons or radius definitions.",
+        "Operational constraints must not conflict with existing merchant operating hours.",
+        "Defined service areas must match current merchant and agent coverage maps."
+      ],
+      "information_flow_source": "Platform Operator",
+      "information_flow_outcome": "Establishes operational boundaries, validates eligibility, and optimizes network density for the service zone.",
+      "information_flow_trigger": "Strategic decision to launch or expand into a new geo-territory",
+      "information_flow_consumer": [
+        "Customer",
+        "Merchant",
+        "Platform Operator",
+        "Agent Pool",
+        "Inventory System"
+      ]
+    },
+    {
+      "record_id": "rec_4dd69708d66f737d2e47c7f064062b50b1810235ff68702628d9ccdaae039835",
+      "information_requirement": "Compliance and Regulatory Status",
+      "description": "Information regarding the legal status of agents (e.g., gig-worker classification), tax obligations for transactions, and adherence to local food safety or labor regulations.",
+      "business_purpose": "Ensures the business operates within legal frameworks, mitigates liability risks, and maintains necessary certifications for handling food products.",
+      "required_by_actors": [
+        "Q-Commerce Platform Provider",
+        "Financial Settlement Agent",
+        "Picker",
+        "Courier",
+        "Store Operator / Retailer",
+        "Dispute Resolver"
+      ],
+      "related_responsibilities": [
+        "Revenue Monetization and Settlement",
+        "Courier Assignment and Fleet Management",
+        "Order Processing and Fulfillment Execution",
+        "Market Preparation and Zone Definition",
+        "Dispute Resolution",
+        "Last-Mile Transport and Delivery Execution"
+      ],
+      "related_activities": [
+        "Market Zone Definition and Partner Onboarding",
+        "Courier Assignment and Fleet Management",
+        "Order Validation and Feasibility Analysis",
+        "Fulfillment Execution and Picking",
+        "Last-Mile Transport and Delivery Execution",
+        "Exception Handling and Dispute Resolution"
+      ],
+      "related_business_objects": [
+        "AgentPool",
+        "MerchantProfile",
+        "OrderRequest",
+        "FinancialTransaction",
+        "DisputeTicket",
+        "ServiceArea"
+      ],
+      "information_usage": "This information ensures the business operates within legal frameworks and mitigates significant liability risks. It is used by the Legal/Compliance team to ensure proper agent classification, by the Finance team to handle tax obligations, and by the Operations team to ensure food safety standards are met. In Q-commerce, handling fresh food and gig-workers introduces strict regulatory requirements; maintaining this status is non-negotiable for business continuity and customer trust.",
+      "information_source": "Generated by the Platform Operator's Legal and Compliance functions and updated based on external regulatory changes. It is acquired through internal policy documents, external regulatory filings, and third-party audits. The status of agents (gig vs. employee) and tax compliance is often static but requires periodic verification, while food safety certifications must be continuously monitored and renewed.",
+      "business_decisions_supported": [
+        "Agent Classification Decision: Determines the legal status of delivery agents (independent contractor vs. employee) for tax and labor purposes.",
+        "Tax Withholding Decision: Calculates and applies the correct tax deductions and remittance obligations for transactions.",
+        "Operational Restriction Decision: Enforces temporary or permanent bans on merchants or agents who fail to meet food safety or legal standards."
+      ],
+      "required_information_details": [
+        "Agent Classification Status: The legal determination of whether an agent is an independent contractor or employee for tax and labor laws.",
+        "Food Safety Certification: Valid certificates of compliance for food handling and storage standards held by merchants and pickers.",
+        "Tax Compliance ID: The unique tax identification numbers and filing status for the platform, merchants, and agents.",
+        "Local Regulatory Approval: Proof of licensing to operate in specific geographic jurisdictions or zones.",
+        "Insurance Coverage Status: Verification that all agents and the platform maintain required liability and vehicle insurance."
+      ],
+      "functional_rules": [
+        "Agent classifications must adhere to local labor laws.",
+        "Tax obligations must be calculated based on current regulations.",
+        "Food safety certifications must be valid and up-to-date.",
+        "Regulatory changes must trigger immediate review of operational data.",
+        "Non-compliance must be flagged for immediate remediation."
+      ],
+      "information_validation": [
+        "Certification dates must not have expired.",
+        "Tax IDs must match official government records.",
+        "Compliance status must reflect the latest audit results.",
+        "Jurisdiction codes must match the operational location."
+      ],
+      "information_flow_source": "External Regulatory Bodies / Legal Team / Insurance Providers",
+      "information_flow_outcome": "Ensures legal operation, mitigates liability risks, and maintains necessary certifications for handling food products.",
+      "information_flow_trigger": "Changes in local laws, labor classifications, tax regulations, or food safety standards",
+      "information_flow_consumer": [
+        "Q-Commerce Platform Provider",
+        "Picker",
+        "Courier",
+        "Financial Settlement Agent"
+      ]
+    },
+    {
+      "record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+      "information_requirement": "Merchant Operational Profile",
+      "description": "Static and dynamic data defining the participating store, including its physical identity, location coordinates, operating hours, service capabilities, and partner contract terms.",
+      "business_purpose": "Enables zone mapping, validates order feasibility against merchant availability, and ensures correct commission and settlement calculations.",
+      "required_by_actors": [
+        "Store Operator / Retailer",
+        "Q-Commerce Platform Provider",
+        "Picker",
+        "Courier",
+        "Inventory System",
+        "Financial Settlement Agent",
+        "Dispute Resolver"
+      ],
+      "related_responsibilities": [
+        "System Integration and Data Provision",
+        "Inventory Stocking and Maintenance",
+        "Order Processing and Fulfillment Execution",
+        "Market Preparation and Zone Definition",
+        "Revenue Monetization and Settlement",
+        "Dispute Resolution"
+      ],
+      "related_activities": [
+        "Market Zone Definition and Partner Onboarding",
+        "Inventory Synchronization and Catalog Aggregation",
+        "Order Validation and Feasibility Analysis",
+        "Fulfillment Execution and Picking",
+        "Post-Delivery Financial Settlement",
+        "Exception Handling and Dispute Resolution"
+      ],
+      "related_business_objects": [
+        "MerchantProfile",
+        "ProductCatalog",
+        "OrderRequest",
+        "OrderFulfillment",
+        "FulfillmentPlan",
+        "FinancialTransaction",
+        "DisputeTicket"
+      ],
+      "information_usage": "This information provides the critical context for validating order feasibility and calculating financial settlements. It is consumed by the Inventory System to verify stock locations, by the Platform Operator to assign orders to the correct fulfillment node, and by the Financial Settlement Agent to determine commission rates and payout eligibility. Accurate merchant profiles prevent overselling and ensure that orders are routed to merchants that can actually fulfill the request within the speed constraints.",
+      "information_source": "Generated and maintained by the Store Operator / Retailer and the Fulfillment Center / Micro-fulfillment Unit through their internal systems. Data is acquired via automated synchronization protocols (API/webhooks) that push inventory snapshots, address coordinates, and operational status (open/closed) to the Platform Operator's central inventory system. The information must be verified for freshness to ensure real-time availability.",
+      "business_decisions_supported": [
+        "Fulfillment Node Assignment: Decides which specific merchant or micro-fulfillment center should execute the order based on proximity and stock availability.",
+        "Stock Availability Validation: Determines if specific SKUs are physically present and saleable at the merchant before order confirmation.",
+        "Commission Rate Application: Applies the correct commission structure and fee deductions based on the merchant's tier and contract terms."
+      ],
+      "required_information_details": [
+        "Physical Location Coordinates: Precise GPS or address data required to calculate distance and optimize courier routing for the courier.",
+        "Operating Schedule: Defines the specific opening and closing hours to validate if a merchant is currently capable of fulfilling orders.",
+        "SKU Inventory Levels: Real-time stock quantities for each product to enable accurate order validation and prevent overselling.",
+        "Service Capability Flags: Indicates if the merchant handles specific categories (e.g., hot food, fragile items) or requires specialized pickup procedures.",
+        "Commission Contract Terms: Defines the fee percentage or fixed fees applicable to this merchant for accurate financial settlement."
+      ],
+      "functional_rules": [
+        "Merchant profiles are valid only when associated with an active service area.",
+        "Operating hours must define both opening and closing times for order acceptance.",
+        "Merchant contract terms dictate commission rates and fee structures.",
+        "Profile updates requiring contract changes require platform approval.",
+        "Merchant status must reflect current operational readiness for order fulfillment."
+      ],
+      "information_validation": [
+        "Location coordinates must fall within an active service area boundary.",
+        "Operating hours must not leave the store unavailable during peak demand windows.",
+        "Contact details must be reachable for urgent operational notifications.",
+        "Merchant ID must be unique and linked to an existing merchant profile."
+      ],
+      "information_flow_source": "Store Operator / Retailer",
+      "information_flow_outcome": "Enables zone mapping, validates order feasibility, and ensures accurate commission and settlement calculations.",
+      "information_flow_trigger": "Merchant agreement to participate or changes in operating hours and capabilities",
+      "information_flow_consumer": [
+        "Q-Commerce Platform Provider",
+        "Inventory System",
+        "Merchant",
+        "Customer"
+      ]
+    },
+    {
+      "record_id": "rec_829c28975c8ca3a223d9c63c220c495f604a897171b2baabfd044f528ae87025",
+      "information_requirement": "Proof of Delivery (POD) Evidence",
+      "description": "Verifiable evidence confirming successful handover, such as digital signatures, geolocation timestamps, photographs, or biometric verification.",
+      "business_purpose": "Validates the completion of the delivery obligation, serves as the trigger for final payment release, and provides legal proof of service execution.",
+      "required_by_actors": [
+        "Delivery Rider / Courier",
+        "End Consumer",
+        "Q-Commerce Platform Provider",
+        "Financial Settlement Agent",
+        "Dispute Resolver"
+      ],
+      "related_responsibilities": [
+        "Proof of Delivery Verification",
+        "Last-Mile Transport and Delivery Execution",
+        "Revenue Monetization and Settlement",
+        "Dispute Resolution",
+        "Delivery Window Adherence"
+      ],
+      "related_activities": [
+        "Last-Mile Transport and Delivery Execution",
+        "Proof of Delivery Verification",
+        "Post-Delivery Financial Settlement",
+        "Exception Handling and Dispute Resolution"
+      ],
+      "related_business_objects": [
+        "OrderDelivery",
+        "FinancialTransaction",
+        "DisputeTicket"
+      ],
+      "information_usage": "This information provides the immutable proof that the delivery obligation has been fulfilled. It is used by the Customer to confirm receipt and by the Platform to legally close the contract. In Q-commerce, where speed is paramount, POD evidence (often a geotagged photo or signature) is the definitive trigger that allows the courier to complete their shift and the merchant to get paid. It also serves as the primary evidence in any subsequent legal or financial dispute regarding delivery failure.",
+      "information_source": "Generated by the Delivery Rider / Courier through their mobile device at the point of handover. It is acquired by capturing sensor data (GPS, timestamp) and user input (signature, photo upload) directly from the field. The evidence must be secure and tamper-resistant to be legally and operationally valid.",
+      "business_decisions_supported": [
+        "Delivery Completion Finalization: Authorizes the order to move from 'in transit' to 'delivered' status.",
+        "Payment Release for Courier: Unlocks the final payment for the delivery agent based on verified service completion.",
+        "Dispute Preclusion: Provides the definitive evidence needed to close out cases where customers claim non-delivery or damage."
+      ],
+      "required_information_details": [
+        "Digital Signature or Biometric Verification: Cryptographic confirmation that an authorized recipient received the item.",
+        "Geolocation Stamp: The GPS coordinates of the delivery location at the exact time of POD to prove arrival.",
+        "Timestamp: The precise time the POD was captured to verify adherence to delivery windows.",
+        "Photographic Evidence: Optional but recommended images of the item or delivery location for dispute resolution.",
+        "Delivery Method: Indication of whether the delivery was drop-off, handover, or pickup by the customer."
+      ],
+      "functional_rules": [
+        "POD evidence must be captured upon physical handover.",
+        "Digital signatures or biometric verification must be unique to the recipient.",
+        "Geolocation timestamps must confirm delivery at the specified address.",
+        "Photographic evidence must clearly show the delivered items.",
+        "Missing or invalid POD evidence must trigger a dispute workflow."
+      ],
+      "information_validation": [
+        "Image files must be of sufficient resolution for verification.",
+        "Timestamps must be synchronized with server time.",
+        "GPS coordinates must match the customer's delivery address.",
+        "Evidence must be linked to a specific order ID."
+      ],
+      "information_flow_source": "Courier / End Consumer",
+      "information_flow_outcome": "Validates completion of delivery obligation, serves as the trigger for final payment release, and provides legal proof.",
+      "information_flow_trigger": "Formal acknowledgment of receipt by the consumer or completion of handover by the courier",
+      "information_flow_consumer": [
+        "Q-Commerce Platform Provider",
+        "Financial Settlement Agent",
+        "Dispute Resolver"
+      ]
+    },
+    {
+      "record_id": "rec_ba0a43926b3476832d257168f1fa1214586c96dce1a027d4f52a58c164aa7516",
+      "information_requirement": "Physical Fulfillment Execution Record",
+      "description": "Evidence of the item retrieval, assembly, and packing process, including item verification, quality checks, and handover readiness.",
+      "business_purpose": "Confirms that the digital order has been physically realized, validates inventory deduction, and prepares the order for last-mile transport.",
+      "required_by_actors": [
+        "Store Operator / Retailer",
+        "Fulfillment Center / Micro-fulfillment Unit",
+        "Picker",
+        "Q-Commerce Platform Provider",
+        "Inventory System",
+        "Courier",
+        "Dispute Resolver"
+      ],
+      "related_responsibilities": [
+        "Order Processing and Fulfillment Execution",
+        "Inventory Stocking and Maintenance",
+        "Courier Assignment and Fleet Management",
+        "Real-Time Inventory Synchronization",
+        "Last-Mile Transport and Delivery Execution",
+        "Dispute Resolution"
+      ],
+      "related_activities": [
+        "Fulfillment Execution and Picking",
+        "Inventory Allocation and Resource Assignment",
+        "Last-Mile Transport and Delivery Execution",
+        "Exception Handling and Dispute Resolution",
+        "Market Zone Definition and Partner Onboarding"
+      ],
+      "related_business_objects": [
+        "OrderFulfillment",
+        "FulfillmentPlan",
+        "ProductCatalog",
+        "OrderRequest",
+        "FinancialTransaction",
+        "DisputeTicket"
+      ],
+      "information_usage": "This information confirms that the digital order has been successfully transformed into a physical package, validating the deduction of inventory and triggering the next stage (delivery). It is used by the Platform Operator to update order status from 'pending' to 'ready for pickup', by the Financial System to verify that the order is complete before final settlement, and by the Dispute Resolver to verify if items were actually picked. This record is crucial for preventing phantom deliveries and ensuring accurate inventory management.",
+      "information_source": "Generated by the Store Operator / Retailer or the Fulfillment Center / Micro-fulfillment Unit. It is acquired through the completion of the physical picking task, often captured via a terminal scan, barcode check-in, or a mobile app confirmation by the picker. The system records the timestamp and the specific items counted to ensure accuracy.",
+      "business_decisions_supported": [
+        "Order Status Transition: Changes the order lifecycle from 'being picked' to 'ready for dispatch', triggering courier assignment or waiting state.",
+        "Inventory Deduction: Finalizes the removal of stock from the system to reflect the actual physical reduction.",
+        "Financial Proration: Adjusts the financial settlement to reflect that the order is complete and eligible for final payment processing."
+      ],
+      "required_information_details": [
+        "Completion Timestamp: The exact time the picking process finished and the order was marked ready.",
+        "Items Counted and Verified: A list of the exact SKUs and quantities physically picked, compared against the pick list.",
+        "Fulfillment Node Identifier: The specific merchant or micro-fulfillment center where the items were assembled.",
+        "Quality Check Results: Any notes on damaged items found during packing or items requiring special handling.",
+        "Handover Readiness Flag: A boolean status indicating the order is packed and waiting for the courier."
+      ],
+      "functional_rules": [
+        "Fulfillment records must be created only after order validation.",
+        "Picking must be completed before the order can be handed to a courier.",
+        "Quality checks must be documented to validate item condition.",
+        "Record updates must be timestamped to track process duration.",
+        "Discrepancies found during picking must be flagged immediately."
+      ],
+      "information_validation": [
+        "Timestamp must be sequential with the order creation time.",
+        "Picked quantity must match the ordered quantity exactly.",
+        "Item verification status must confirm receipt of correct SKUs.",
+        "Handover readiness must be confirmed by authorized store staff."
+      ],
+      "information_flow_source": "Picker / Fulfillment Center",
+      "information_flow_outcome": "Confirms digital-to-physical transformation, validates inventory deduction, and prepares the order for last-mile transport.",
+      "information_flow_trigger": "Completion of item retrieval, assembly, and packing verified by store staff or internal unit",
+      "information_flow_consumer": [
+        "Q-Commerce Platform Provider",
+        "Courier",
+        "Dispute Resolver"
+      ]
+    },
+    {
+      "record_id": "rec_c851895a7daaeff2f0fa0656b2ed9c84cc739fada301e937ff312fda35f2d387",
+      "information_requirement": "Merchant Inventory Sync Status",
+      "description": "Real-time feedback on the synchronization health between the merchant's internal systems and the platform's inventory view.",
+      "business_purpose": "Ensures data accuracy to prevent overselling, identifies latency issues that could delay order validation, and maintains network reliability.",
+      "required_by_actors": [
+        "Store Operator / Retailer",
+        "Q-Commerce Platform Provider",
+        "Inventory System",
+        "Picker",
+        "Courier",
+        "Financial Settlement Agent"
+      ],
+      "related_responsibilities": [
+        "System Integration and Data Provision",
+        "Real-Time Inventory Synchronization",
+        "Order Validation and Availability Check",
+        "Inventory Stocking and Maintenance",
+        "Order Processing and Fulfillment Execution",
+        "Revenue Monetization and Settlement"
+      ],
+      "related_activities": [
+        "Inventory Synchronization and Catalog Aggregation",
+        "Order Validation and Feasibility Analysis",
+        "Fulfillment Execution and Picking",
+        "Post-Delivery Financial Settlement",
+        "Exception Handling and Dispute Resolution"
+      ],
+      "related_business_objects": [
+        "ProductCatalog",
+        "MerchantProfile",
+        "OrderRequest",
+        "OrderFulfillment",
+        "FinancialTransaction",
+        "DisputeTicket"
+      ],
+      "information_usage": "This information acts as a health check for the data pipeline between merchants and the platform. It is used by the System Architect to detect latency or connectivity issues, by the Inventory System to flag potential overselling risks, and by the Merchant Success Manager to ensure partners are compliant. In a fast-paced Q-commerce environment, a lag in inventory sync can lead to selling items that are already sold elsewhere, causing massive operational chaos. Monitoring sync status is critical for maintaining data integrity.",
+      "information_source": "Generated by the Inventory System based on the heartbeat and failure logs of the data feeds from merchants. It is acquired through polling mechanisms that check the last update timestamp, the number of successful data packets received, and the discrepancy between the platform's view and the merchant's reported stock. The system flags anomalies when these metrics fall below defined thresholds.",
+      "business_decisions_supported": [
+        "Data Integrity Alert: Decides if a merchant's data is stale enough to require immediate manual intervention or a system override.",
+        "Feed Reliability Assessment: Determines if a merchant's connection is unstable and if additional support resources are needed.",
+        "Overselling Prevention: Triggers a hold on new orders for a merchant if their sync status indicates high risk of inaccurate stock data."
+      ],
+      "required_information_details": [
+        "Last Sync Timestamp: The exact time the merchant last successfully pushed inventory data to the platform.",
+        "Sync Success Rate: The percentage of data packets successfully transmitted within a defined period.",
+        "Data Lag Duration: The calculated delay between a change in merchant stock and its reflection in the platform's database.",
+        "Discrepancy Count: The number of items where the platform's inventory count differs from the merchant's reported count.",
+        "Connection Health Status: A binary indicator of whether the merchant's API or webhook connection is active and responsive."
+      ],
+      "functional_rules": [
+        "Sync status must reflect the health of the merchant's connection.",
+        "Latency alerts must be triggered when data is not updated timely.",
+        "Manual overrides must be recorded for forced inventory updates.",
+        "Sync failures must be logged for technical troubleshooting.",
+        "Status updates must be pushed to the platform in real-time."
+      ],
+      "information_validation": [
+        "Status values must indicate whether the sync is successful or failed.",
+        "Latency times must be measurable and comparable.",
+        "Error codes must correspond to specific known system issues.",
+        "Last sync timestamp must be recent enough to prevent stockouts."
+      ],
+      "information_flow_source": "Inventory System / Store Operator",
+      "information_flow_outcome": "Ensures data accuracy to prevent overselling, identifies latency issues delaying validation, and maintains network reliability.",
+      "information_flow_trigger": "Real-time data ingestion cycles or detection of latency between merchant systems and platform view",
+      "information_flow_consumer": [
+        "Q-Commerce Platform Provider",
+        "End Consumer",
+        "Picker"
+      ]
+    },
+    {
+      "record_id": "rec_d7f59b5f913ecb37b347fcae5ffce900e8a3f154cacba9663282cef7d9cf6cb6",
+      "information_requirement": "Last-Mile Delivery Execution Record",
+      "description": "Evidence of the transportation process, including courier movement, adherence to the delivery window, and final handover details.",
+      "business_purpose": "Closes the core value loop, verifies service delivery against the time promise, and triggers the financial settlement process.",
+      "required_by_actors": [
+        "Q-Commerce Platform Provider",
+        "Delivery Rider / Courier",
+        "End Consumer",
+        "Financial Settlement Agent",
+        "Dispute Resolver"
+      ],
+      "related_responsibilities": [
+        "Courier Assignment and Fleet Management",
+        "Last-Mile Transport and Delivery Execution",
+        "Proof of Delivery Verification",
+        "Revenue Monetization and Settlement",
+        "Dispute Resolution"
+      ],
+      "related_activities": [
+        "Last-Mile Transport and Delivery Execution",
+        "Proof of Delivery Verification",
+        "Post-Delivery Financial Settlement",
+        "Exception Handling and Dispute Resolution",
+        "Order Validation and Feasibility Analysis"
+      ],
+      "related_business_objects": [
+        "OrderDelivery",
+        "FulfillmentPlan",
+        "FinancialTransaction",
+        "Proof of Delivery (POD) Evidence",
+        "DisputeTicket"
+      ],
+      "information_usage": "This information closes the core value loop by confirming the successful delivery of goods to the customer. It is used by the Platform Operator to mark the order as complete, by the Courier to claim payment and complete their shift, and by the Dispute Resolver to verify the delivery event. This record proves that the service promise (speed and receipt) has been met, serving as the primary trigger for final financial settlement and customer satisfaction verification.",
+      "information_source": "Generated by the Delivery Rider / Courier. It is acquired through the action of handing over the order, typically captured via a digital signature, geolocation pin drop, or photo evidence upon customer receipt. The data is submitted immediately upon completion of the physical handover.",
+      "business_decisions_supported": [
+        "Delivery Success Validation: Confirms the order has reached its destination and can be marked as 'Delivered'.",
+        "Financial Settlement Trigger: Authorizes the final release of funds to the courier and the customer's payment to the platform.",
+        "SLA Compliance Check: Evaluates whether the delivery was made within the promised time window to assess performance."
+      ],
+      "required_information_details": [
+        "Delivery Timestamp: The precise time of the handover or arrival at the delivery coordinates.",
+        "Proof of Delivery (POD) Evidence: Digital signature, photo, or GPS confirmation proving the customer received the item.",
+        "Delivery Coordinates: The specific latitude and longitude where the order was dropped off.",
+        "Customer Verification Status: Confirmation that the recipient was present or an authorized person received the package.",
+        "Exception Notes: Any discrepancies found during handover (e.g., customer refused, item missing from box)."
+      ],
+      "functional_rules": [
+        "Delivery must occur strictly within the assigned time window.",
+        "Courier movement must be logged for route verification.",
+        "Handover details must be captured to prove successful delivery.",
+        "Failed deliveries must be recorded with the reason for failure.",
+        "Record updates must be completed upon final customer acceptance."
+      ],
+      "information_validation": [
+        "Delivery timestamp must match the courier's GPS arrival time.",
+        "Proof of delivery evidence must be attached to the record.",
+        "Courier ID must match the assigned agent in the fulfillment plan.",
+        "Delivery status must transition logically from pending to completed."
+      ],
+      "information_flow_source": "Courier / Delivery Rider",
+      "information_flow_outcome": "Closes the core value loop, verifies service against time promises, and triggers financial settlement processes.",
+      "information_flow_trigger": "Courier arrival at delivery coordinates and handover initiation",
+      "information_flow_consumer": [
+        "End Consumer",
+        "Q-Commerce Platform Provider",
+        "Financial Settlement Agent"
+      ]
+    },
+    {
+      "record_id": "rec_d8d5251c9f19b301fa20cafa2059b7871d0aefc8dcd12ff1f229a4bae15e49e6",
+      "information_requirement": "Customer Preference and Behavioral Data",
+      "description": "Historical data on customer ordering patterns, preferred product categories, delivery time preferences, and response to promotional offers.",
+      "business_purpose": "Supports personalized marketing, optimizes inventory stocking at specific nodes, and improves the customer experience through relevant recommendations.",
+      "required_by_actors": [
+        "Q-Commerce Platform Provider",
+        "Inventory System",
+        "Fulfillment Center / Micro-fulfillment Unit",
+        "End Consumer",
+        "Store Operator / Retailer",
+        "Picker",
+        "Courier"
+      ],
+      "related_responsibilities": [
+        "Real-Time Inventory Synchronization",
+        "Inventory Stocking and Maintenance",
+        "Order Processing and Fulfillment Execution",
+        "Last-Mile Transport and Delivery Execution",
+        "Order Initiation and Requirement Specification",
+        "Market Preparation and Zone Definition"
+      ],
+      "related_activities": [
+        "Inventory Synchronization and Catalog Aggregation",
+        "Order Demand Initiation and Specification",
+        "Fulfillment Execution and Picking",
+        "Last-Mile Transport and Delivery Execution",
+        "Market Zone Definition and Partner Onboarding",
+        "Order Validation and Feasibility Analysis"
+      ],
+      "related_business_objects": [
+        "ProductCatalog",
+        "MerchantProfile",
+        "OrderRequest",
+        "OrderFulfillment",
+        "OrderDelivery",
+        "FinancialTransaction"
+      ],
+      "information_usage": "This information allows the platform to personalize the experience and optimize supply chains proactively. It is used by the Marketing team for targeted promotions, by the Inventory System to pre-stock popular items at specific nodes, and by the Recommendation Engine to suggest relevant products. Understanding customer behavior helps reduce decision fatigue for the consumer and ensures that merchants in a zone have the right products in stock, reducing stockouts and improving conversion rates.",
+      "information_source": "Generated by the Customer through their interaction history with the platform. It is acquired via the platform's data warehouse, capturing browsing history, past orders, delivery time preferences, and promotional responses. This data is enriched with demographic data if available and analyzed using machine learning models to predict future behavior.",
+      "business_decisions_supported": [
+        "Dynamic Pricing and Promotion: Determines when to offer discounts or surge pricing based on customer historical demand patterns.",
+        "Inventory Pre-positioning: Decides which high-demand items should be stocked at specific micro-fulfillment centers.",
+        "Personalized Recommendations: Suggests complementary products or alternative delivery times based on user preferences."
+      ],
+      "required_information_details": [
+        "Purchase History: A record of past orders including items bought, frequencies, and average spend.",
+        "Preferred Delivery Time Slots: Customer's historical preference for early morning, evening, or specific time windows.",
+        "Favorite Categories: The types of products (e.g., snacks, fresh produce, household) the customer frequently buys.",
+        "Promotion Response: Data on which discounts or offers the customer has accepted or ignored in the past.",
+        "Device and Location Preferences: Information on which apps or devices the customer uses and their typical delivery addresses."
+      ],
+      "functional_rules": [
+        "Preferences must be stored only with explicit customer consent.",
+        "Behavioral data must be anonymized where possible to protect privacy.",
+        "Recommendation algorithms must use updated preference data.",
+        "Data retention periods must comply with privacy regulations.",
+        "User opt-out requests must be honored immediately."
+      ],
+      "information_validation": [
+        "Data fields must conform to the defined privacy schema.",
+        "Timestamps must indicate when data was last updated.",
+        "Source identifiers must link back to specific customer sessions.",
+        "Data integrity must be maintained during aggregation processes."
+      ],
+      "information_flow_source": "End Consumer",
+      "information_flow_outcome": "Supports personalized marketing, optimizes inventory stocking at specific nodes, and improves the customer experience.",
+      "information_flow_trigger": "Completion of orders, browsing history, and explicit feedback provided by the customer over time",
+      "information_flow_consumer": [
+        "Q-Commerce Platform Provider",
+        "Inventory System",
+        "Marketing Team"
+      ]
+    },
+    {
+      "record_id": "rec_f22d6b02192473eb71470277cc932771f139c40c1c7b3b383910df6debd4400b",
+      "information_requirement": "Customer Demand Specification",
+      "description": "The customer's intent to purchase, detailing selected products, quantities, delivery address, contact details, and requested delivery time window.",
+      "business_purpose": "Initiates the fulfillment lifecycle, provides the constraints for resource allocation, and establishes the contractual agreement between customer and platform.",
+      "required_by_actors": [
+        "End Consumer",
+        "Q-Commerce Platform Provider",
+        "Inventory System",
+        "Fulfillment Center / Micro-fulfillment Unit",
+        "Courier",
+        "Dispute Resolver"
+      ],
+      "related_responsibilities": [
+        "Order Initiation and Requirement Specification",
+        "Order Validation and Allocation",
+        "Real-Time Inventory Synchronization",
+        "Fulfillment Execution and Picking",
+        "Last-Mile Transport and Delivery Execution",
+        "Proof of Delivery Verification",
+        "Exception Handling and Dispute Resolution"
+      ],
+      "related_activities": [
+        "Order Demand Initiation and Specification",
+        "Order Validation and Feasibility Analysis",
+        "Inventory Allocation and Resource Assignment",
+        "Fulfillment Execution and Picking",
+        "Last-Mile Transport and Delivery Execution",
+        "Proof of Delivery Verification",
+        "Exception Handling and Dispute Resolution"
+      ],
+      "related_business_objects": [
+        "OrderRequest",
+        "ProductCatalog",
+        "ServiceArea",
+        "OrderFulfillment",
+        "OrderDelivery",
+        "DisputeTicket"
+      ],
+      "information_usage": "This information initiates the fulfillment lifecycle and acts as the constraint set for resource allocation. It is consumed by the Order Validation engine to check feasibility, by the Fulfillment Allocation Strategy to route the order, and by the Courier to navigate to the correct location. This data transforms a digital intent into a physical requirement, driving the subsequent picking and delivery activities. Without precise demand specs, the platform cannot match supply to demand efficiently.",
+      "information_source": "Generated directly by the End Consumer through the platform's digital interface (App/Web). It is acquired via user input events captured by the platform's order management system. The system may also enrich this input with default values (e.g., preferred address) stored in the customer profile, but the core demand details originate from the consumer's action.",
+      "business_decisions_supported": [
+        "Order Feasibility Check: Determines if the requested items are available within the requested time window before confirming the order.",
+        "Delivery Window Assignment: Calculates the earliest possible delivery slot based on the order complexity and assigned fulfillment node location.",
+        "Merchant Selection: Chooses the optimal merchant to fulfill the order based on the specific items requested and their availability at the nearest node."
+      ],
+      "required_information_details": [
+        "Selected SKU List: The specific list of products requested by the customer, mapped to their unique identifiers.",
+        "Requested Quantities: The exact number of units of each SKU required to calculate total weight and volume for logistics.",
+        "Delivery Address and Coordinates: The precise location where the order must be handed over for courier routing.",
+        "Preferred Delivery Window: The specific time slot or duration range the customer is willing to accept for service.",
+        "Contact Information: Phone number and email required for delivery updates and emergency communication with the courier."
+      ],
+      "functional_rules": [
+        "Delivery addresses must fall within the platform's current service coverage.",
+        "Requested delivery windows must be feasible based on current agent availability.",
+        "Orders cannot be placed for merchants that do not supply the requested items.",
+        "Customer contact details must be accurate for delivery confirmation.",
+        "Special instructions must be formatted clearly for picker and courier visibility."
+      ],
+      "information_validation": [
+        "Delivery address must resolve to a valid GPS coordinate.",
+        "Phone number must match a recognized mobile or landline format.",
+        "Product quantities must not exceed available stock at the selected merchant.",
+        "Delivery time window must be within the merchant's operating hours."
+      ],
+      "information_flow_source": "End Consumer",
+      "information_flow_outcome": "Initiates the fulfillment lifecycle, provides constraints for resource allocation, and establishes the contractual agreement.",
+      "information_flow_trigger": "User interaction with the platform interface to add items and select delivery parameters",
+      "information_flow_consumer": [
+        "Q-Commerce Platform Provider",
+        "Inventory System",
+        "Fulfillment Center",
+        "Courier"
+      ]
+    },
+    {
+      "record_id": "rec_f6355dc31d363fce310a732ca7e35d3e20c4db3cf26b740c82e37985f0080964",
+      "information_requirement": "Agent Resource State and Location",
+      "description": "Real-time data on the availability, current location, capacity, and status of pickers and couriers within the network.",
+      "business_purpose": "Enables dynamic matching of orders to agents, allows for efficient route optimization, and supports capacity planning during peak demand.",
+      "required_by_actors": [
+        "Q-Commerce Platform Provider",
+        "Picker",
+        "Courier",
+        "Fulfillment Center / Micro-fulfillment Unit",
+        "Inventory System"
+      ],
+      "related_responsibilities": [
+        "Courier Assignment and Fleet Management",
+        "Market Preparation and Zone Definition",
+        "Inventory Allocation and Resource Assignment",
+        "Order Processing and Fulfillment Execution",
+        "Real-Time Inventory Synchronization"
+      ],
+      "related_activities": [
+        "Inventory Allocation and Resource Assignment",
+        "Fulfillment Execution and Picking",
+        "Last-Mile Transport and Delivery Execution",
+        "Market Zone Definition and Partner Onboarding",
+        "Order Validation and Feasibility Analysis"
+      ],
+      "related_business_objects": [
+        "AgentPool",
+        "FulfillmentPlan",
+        "OrderRequest",
+        "MerchantProfile",
+        "ServiceArea",
+        "OrderDelivery"
+      ],
+      "information_usage": "This information enables the real-time matching of supply (agents) to demand (orders). It is consumed by the Allocation Engine to select the nearest available courier, by the Dispatcher to monitor fleet health, and by the Courier to update their own status. In a Q-commerce model where speed is critical, knowing the live location and capacity of every agent is essential for maintaining the 15-45 minute delivery promise and preventing bottlenecks.",
+      "information_source": "Generated by the Courier and Picker agents themselves through mobile application interactions. It is acquired via a telemetry feed (GPS, status toggles, capacity updates) pushed to the Platform Operator. The system relies on frequent polling or event-driven updates to maintain the high frequency required for dynamic routing.",
+      "business_decisions_supported": [
+        "Dynamic Agent Scheduling: Decides which agent to assign to an order based on proximity, current load, and availability.",
+        "Capacity Planning: Determines if additional agents need to be recruited or routed to a specific zone to handle peak demand.",
+        "Route Optimization: Adjusts the sequence of deliveries for a single agent to minimize total travel time."
+      ],
+      "required_information_details": [
+        "Current GPS Location: The real-time coordinates of the agent to enable nearest-neighbor matching for orders.",
+        "Availability Status: A binary or graded indicator of whether the agent is online, available for pickup, or on a delivery run.",
+        "Current Capacity/Load: The number of active orders or items currently being handled by the agent.",
+        "Vehicle Status: Information regarding the courier's vehicle availability and compliance (e.g., helmet, insurance) if relevant.",
+        "Skill Level: Classification of the agent's ability to handle specific items (e.g., hot food, large appliances) if applicable."
+      ],
+      "functional_rules": [
+        "Agent status must reflect real-time availability for order assignment.",
+        "Location updates must be frequent enough to support accurate routing.",
+        "Capacity limits must be respected to prevent agent overload.",
+        "Inactive agents must be excluded from the active resource pool.",
+        "Agent permissions must restrict access to specific zones or order types."
+      ],
+      "information_validation": [
+        "GPS coordinates must be valid and correspond to a known location.",
+        "Status values must be from a predefined set of operational states.",
+        "Capacity numbers must be positive integers within logical limits.",
+        "Agent ID must link to an active profile in the agent pool."
+      ],
+      "information_flow_source": "Picker / Courier",
+      "information_flow_outcome": "Enables dynamic matching of orders to agents, supports route optimization, and aids capacity planning during peaks.",
+      "information_flow_trigger": "Agent status change, movement, or login/logout events recorded by the workforce management system",
+      "information_flow_consumer": [
+        "Q-Commerce Platform Provider",
+        "Fulfillment Center",
+        "Inventory System"
+      ]
+    },
+    {
+      "record_id": "rec_f824ed0622af04f89b5c3bb14f35d866d6f762903975684b3134c3236c9db5a7",
+      "information_requirement": "Exception and Dispute Context",
+      "description": "Detailed records of deviations from the expected flow, including root causes, evidence of failure (e.g., missing items, damage), and stakeholder claims.",
+      "business_purpose": "Enables accurate resolution of post-transaction issues, restores trust between parties, and ensures financial corrections (refunds/replacements) are applied correctly.",
+      "required_by_actors": [
+        "Dispute Resolver",
+        "End Consumer",
+        "Store Operator / Retailer",
+        "Picker",
+        "Courier",
+        "Delivery Rider / Courier",
+        "Q-Commerce Platform Provider"
+      ],
+      "related_responsibilities": [
+        "Dispute Resolution",
+        "Proof of Delivery Verification",
+        "Order Processing and Fulfillment Execution",
+        "Last-Mile Transport and Delivery Execution",
+        "Order Validation and Allocation",
+        "Revenue Monetization and Settlement"
+      ],
+      "related_activities": [
+        "Exception Handling and Dispute Resolution",
+        "Proof of Delivery Verification",
+        "Order Validation and Feasibility Analysis",
+        "Fulfillment Execution and Picking",
+        "Last-Mile Transport and Delivery Execution",
+        "Post-Delivery Financial Settlement"
+      ],
+      "related_business_objects": [
+        "DisputeTicket",
+        "OrderFulfillment",
+        "FinancialTransaction",
+        "OrderDelivery",
+        "OrderRequest"
+      ],
+      "information_usage": "This information manages the breakdown scenarios that inevitably occur in high-velocity delivery networks. It is used by the Dispute Resolver to investigate claims, by the Customer to track refund status, and by the Platform Operator to adjust performance metrics. This data is critical for maintaining customer trust after a failure, determining liability (merchant vs. platform vs. courier), and applying appropriate financial corrections (refunds, replacements). Without this context, post-transaction support would be reactive rather than resolved.",
+      "information_source": "Generated by the Dispute Resolver or triggered by the End Consumer/Store Operator submitting a formal claim. It is acquired through the collection of evidence (photos, logs) and the recording of the claim details. The system may also ingest automated alerts from sensors (e.g., package temperature logs for perishables) that indicate potential issues before a human claims them.",
+      "business_decisions_supported": [
+        "Liability Assignment: Determines which party (merchant, platform, courier) is responsible for the failure.",
+        "Refund Amount Calculation: Decides the exact financial correction required (full refund, partial refund, or credit).",
+        "Service Escalation: Decides if the order requires immediate re-delivery or replacement at the merchant's cost."
+      ],
+      "required_information_details": [
+        "Claim Type: Classification of the issue (e.g., missing item, damaged goods, wrong address, late delivery).",
+        "Evidence Media: Links to photos, videos, or sensor data uploaded by the customer or agent supporting the claim.",
+        "Root Cause Indicator: An initial assessment of why the failure occurred (e.g., 'item out of stock', 'wrong address').",
+        "Resolution Status: The current state of the dispute (open, under review, resolved, closed).",
+        "Financial Adjustment: The proposed or applied monetary value of the refund or credit being processed."
+      ],
+      "functional_rules": [
+        "Disputes must be logged only after delivery completion.",
+        "Root causes must be categorized to identify systemic issues.",
+        "Resolution decisions must be authorized by appropriate personnel.",
+        "Financial corrections must be applied immediately upon resolution.",
+        "Historical context must be retained for audit and analysis."
+      ],
+      "information_validation": [
+        "Dispute type must match a predefined category of issues.",
+        "Evidence must be attached to substantiate the claim.",
+        "Resolution status must reflect the current state of the dispute.",
+        "Related order ID must link to the original transaction."
+      ],
+      "information_flow_source": "End Consumer / Store Operator / Courier",
+      "information_flow_outcome": "Enables accurate resolution of post-transaction issues, restores trust, and ensures financial corrections are applied.",
+      "information_flow_trigger": "Identification of a deviation from expected flow, such as missing items, damage, or delivery failure",
+      "information_flow_consumer": [
+        "Dispute Resolver",
+        "Q-Commerce Platform Provider",
+        "Financial Settlement Agent"
+      ]
+    },
+    {
+      "record_id": "rec_ff88ef37be9fd5952e503ec94f5bce318e1d2f61da96ca6541dd8541cbe87e77",
+      "information_requirement": "Financial Transaction Ledger",
+      "description": "Records of all monetary exchanges, including customer payments, commission deductions, delivery fees, and settlement payments to partners and agents.",
+      "business_purpose": "Ensures accurate revenue capture, facilitates fair financial settlement between all parties, and provides an audit trail for financial obligations.",
+      "required_by_actors": [
+        "Q-Commerce Platform Provider",
+        "Financial Settlement Agent",
+        "End Consumer",
+        "Store Operator / Retailer",
+        "Delivery Rider / Courier",
+        "Picker",
+        "Courier"
+      ],
+      "related_responsibilities": [
+        "Revenue Monetization and Settlement",
+        "System Integration and Data Provision",
+        "Order Initiation and Requirement Specification",
+        "Delivery Window Acceptance and Payment",
+        "Order Processing and Fulfillment Execution",
+        "Last-Mile Transport and Delivery Execution",
+        "Dispute Resolution"
+      ],
+      "related_activities": [
+        "Post-Delivery Financial Settlement",
+        "Revenue Monetization and Settlement",
+        "Order Demand Initiation and Specification",
+        "Exception Handling and Dispute Resolution",
+        "Market Zone Definition and Partner Onboarding"
+      ],
+      "related_business_objects": [
+        "FinancialTransaction",
+        "OrderRequest",
+        "MerchantProfile",
+        "OrderDelivery",
+        "DisputeTicket"
+      ],
+      "information_usage": "This information ensures the accurate movement of value between all parties in the ecosystem. It is used by the Financial Settlement Agent to process payments, by the Merchant to receive commissions, by the Courier to get paid, and by the Customer to see charges. It serves as the ultimate audit trail for revenue recognition, cost allocation, and dispute resolution regarding payments. Without a robust ledger, trust between platform, merchants, and agents collapses.",
+      "information_source": "Generated by the Q-Commerce Platform Provider and the Financial Settlement Agent. It is acquired through the processing of payment transactions (card, wallet, cash) and the subsequent settlement flows. The system aggregates all fees, commissions, delivery charges, and refunds into a chronological record of monetary exchange.",
+      "business_decisions_supported": [
+        "Payment Authorization: Determines if a customer's payment method is valid and sufficient before finalizing the order.",
+        "Commission Calculation: Computes the exact amount owed to merchants and couriers based on the transaction value and contract terms.",
+        "Refund Processing: Decides the amount to be reversed and the method of refund based on the outcome of a dispute or cancellation."
+      ],
+      "required_information_details": [
+        "Transaction ID: A unique identifier for the specific monetary event linking it to the parent Order.",
+        "Amount Involved: The total charge or credit amount, broken down by party (customer fee, merchant commission, courier pay).",
+        "Currency and Settlement Date: The currency of the transaction and the date funds were cleared or scheduled to be cleared.",
+        "Counterparty IDs: Identifiers for the customer, merchant, and courier involved in this specific financial flow.",
+        "Settlement Status: The current state of the funds (pending, authorized, captured, settled, refunded)."
+      ],
+      "functional_rules": [
+        "All monetary exchanges must be recorded with immutable timestamps.",
+        "Commission calculations must align with current merchant contract terms.",
+        "Settlement payments must be triggered only upon successful delivery.",
+        "Refunds must be processed only for valid dispute resolutions.",
+        "Ledger entries must balance against total order value."
+      ],
+      "information_validation": [
+        "Transaction amounts must be positive or zero.",
+        "Currency codes must be valid and consistent.",
+        "Party IDs must reference active customers, merchants, or agents.",
+        "Transaction status must reflect the current financial state."
+      ],
+      "information_flow_source": "Financial Settlement Agent / Payment Gateway",
+      "information_flow_outcome": "Ensures accurate revenue capture, facilitates fair settlement between parties, and provides an audit trail.",
+      "information_flow_trigger": "Authorization of customer payment or completion of a delivery service event",
+      "information_flow_consumer": [
+        "Q-Commerce Platform Provider",
+        "Merchant",
+        "Courier",
+        "Customer"
+      ]
+    }
+  ],
+  "statistics": {
+    "information_requirements": 15
+  }
+}
