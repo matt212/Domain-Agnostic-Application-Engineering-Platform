@@ -1029,7 +1029,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
-const C = require('./8.5.0.DiagramCommon.js');
+const C = require('../8.5.0.DiagramCommon.js');
 
 const ROOT = process.cwd();
 const MODEL = process.env.MODEL_NAME || 'unsloth/Qwen3.5-9B-GGUF';

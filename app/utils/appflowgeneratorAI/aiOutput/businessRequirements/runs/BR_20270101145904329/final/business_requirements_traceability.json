@@ -1,0 +1,490 @@
+{
+  "run_id": "BR_20270101145904329",
+  "run_timestamp": "20270101145904329",
+  "generated_at": "2027-01-01T12:49:46.180Z",
+  "traceability": [
+    {
+      "business_requirement_id": "BR-001",
+      "name": "Real-Time Operational Health Monitoring",
+      "originating_information_requirement_record_id": "rec_0ce1d0daa6bbb70f31c7d569120d621e35672c78b648c8352e2e0c089dd7399a",
+      "originating_information_requirement": "Operational KPIs and Performance Metrics",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-002",
+      "name": "Network Expansion Decision Support",
+      "originating_information_requirement_record_id": "rec_0ce1d0daa6bbb70f31c7d569120d621e35672c78b648c8352e2e0c089dd7399a",
+      "originating_information_requirement": "Operational KPIs and Performance Metrics",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-003",
+      "name": "Resource Optimization and Fleet Management",
+      "originating_information_requirement_record_id": "rec_0ce1d0daa6bbb70f31c7d569120d621e35672c78b648c8352e2e0c089dd7399a",
+      "originating_information_requirement": "Operational KPIs and Performance Metrics",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-004",
+      "name": "Merchant Performance Review and Management",
+      "originating_information_requirement_record_id": "rec_0ce1d0daa6bbb70f31c7d569120d621e35672c78b648c8352e2e0c089dd7399a",
+      "originating_information_requirement": "Operational KPIs and Performance Metrics",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-005",
+      "name": "Customer Satisfaction and Feedback Integration",
+      "originating_information_requirement_record_id": "rec_0ce1d0daa6bbb70f31c7d569120d621e35672c78b648c8352e2e0c089dd7399a",
+      "originating_information_requirement": "Operational KPIs and Performance Metrics",
+      "requirement_basis": "PROPOSED_REQUIREMENT"
+    },
+    {
+      "business_requirement_id": "BR-006",
+      "name": "Real-Time Inventory Synchronization",
+      "originating_information_requirement_record_id": "rec_35dfa6fab8f7ed7d1aa25abfba9b99c9f5016e2f388f8453396bb97ea3145e65",
+      "originating_information_requirement": "Product Catalog and Inventory State",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-007",
+      "name": "Product Catalog Data Integrity",
+      "originating_information_requirement_record_id": "rec_35dfa6fab8f7ed7d1aa25abfba9b99c9f5016e2f388f8453396bb97ea3145e65",
+      "originating_information_requirement": "Product Catalog and Inventory State",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-008",
+      "name": "Perishable Inventory Freshness Management",
+      "originating_information_requirement_record_id": "rec_35dfa6fab8f7ed7d1aa25abfba9b99c9f5016e2f388f8453396bb97ea3145e65",
+      "originating_information_requirement": "Product Catalog and Inventory State",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-009",
+      "name": "Dynamic Pricing Synchronization",
+      "originating_information_requirement_record_id": "rec_35dfa6fab8f7ed7d1aa25abfba9b99c9f5016e2f388f8453396bb97ea3145e65",
+      "originating_information_requirement": "Product Catalog and Inventory State",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-010",
+      "name": "Order Creation Validation",
+      "originating_information_requirement_record_id": "rec_35dfa6fab8f7ed7d1aa25abfba9b99c9f5016e2f388f8453396bb97ea3145e65",
+      "originating_information_requirement": "Product Catalog and Inventory State",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-011",
+      "name": "Unit of Measure Standardization",
+      "originating_information_requirement_record_id": "rec_35dfa6fab8f7ed7d1aa25abfba9b99c9f5016e2f388f8453396bb97ea3145e65",
+      "originating_information_requirement": "Product Catalog and Inventory State",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-012",
+      "name": "Dynamic Resource Assignment Capability",
+      "originating_information_requirement_record_id": "rec_37b854e4f4724786dc44c939cf2be1627c58beb93d1e7450315321413fadac2f",
+      "originating_information_requirement": "Fulfillment Allocation Strategy",
+      "requirement_basis": "The IR specifies that allocation strategies must prioritize agents closest to the delivery address and that the plan is derived from Agent Resource State."
+    },
+    {
+      "business_requirement_id": "BR-013",
+      "name": "Guaranteed Delivery Time Commitment Management",
+      "originating_information_requirement_record_id": "rec_37b854e4f4724786dc44c939cf2be1627c58beb93d1e7450315321413fadac2f",
+      "originating_information_requirement": "Fulfillment Allocation Strategy",
+      "requirement_basis": "The IR states that 'Delivery Time Commitment: Sets the guaranteed arrival time for the courier to manage customer expectations and internal SLAs' and that 'Estimated time of arrival must fall within the requested delivery window.'"
+    },
+    {
+      "business_requirement_id": "BR-014",
+      "name": "Optimized Picking Sequence and Route Generation",
+      "originating_information_requirement_record_id": "rec_37b854e4f4724786dc44c939cf2be1627c58beb93d1e7450315321413fadac2f",
+      "originating_information_requirement": "Fulfillment Allocation Strategy",
+      "requirement_basis": "The IR specifies that 'Pick List Generation: Determines the exact sequence and location of items to be retrieved by the fulfillment agent to minimize walking time' and 'Routing Instructions: Specific directions or notes for the courier'."
+    },
+    {
+      "business_requirement_id": "BR-015",
+      "name": "Single-Node Fulfillment Integrity Control",
+      "originating_information_requirement_record_id": "rec_37b854e4f4724786dc44c939cf2be1627c58beb93d1e7450315321413fadac2f",
+      "originating_information_requirement": "Fulfillment Allocation Strategy",
+      "requirement_basis": "The IR explicitly states the functional rule: 'A single order cannot be split across multiple fulfillment nodes.'"
+    },
+    {
+      "business_requirement_id": "BR-016",
+      "name": "Real-Time Re-allocation Mechanism",
+      "originating_information_requirement_record_id": "rec_37b854e4f4724786dc44c939cf2be1627c58beb93d1e7450315321413fadac2f",
+      "originating_information_requirement": "Fulfillment Allocation Strategy",
+      "requirement_basis": "The IR states the functional rule: 'Re-allocation is permitted only if the original agent becomes unavailable.'"
+    },
+    {
+      "business_requirement_id": "BR-017",
+      "name": "BR-01",
+      "originating_information_requirement_record_id": "rec_39f898358ecd4c6354bb7b2e215cb0c1ebfd450e6c2dd3418c38bc7f8347ee85",
+      "originating_information_requirement": "Service Area Definition",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-018",
+      "name": "BR-02",
+      "originating_information_requirement_record_id": "rec_39f898358ecd4c6354bb7b2e215cb0c1ebfd450e6c2dd3418c38bc7f8347ee85",
+      "originating_information_requirement": "Service Area Definition",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-019",
+      "name": "BR-03",
+      "originating_information_requirement_record_id": "rec_39f898358ecd4c6354bb7b2e215cb0c1ebfd450e6c2dd3418c38bc7f8347ee85",
+      "originating_information_requirement": "Service Area Definition",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-020",
+      "name": "BR-04",
+      "originating_information_requirement_record_id": "rec_39f898358ecd4c6354bb7b2e215cb0c1ebfd450e6c2dd3418c38bc7f8347ee85",
+      "originating_information_requirement": "Service Area Definition",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-021",
+      "name": "BR-05",
+      "originating_information_requirement_record_id": "rec_39f898358ecd4c6354bb7b2e215cb0c1ebfd450e6c2dd3418c38bc7f8347ee85",
+      "originating_information_requirement": "Service Area Definition",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-022",
+      "name": "Merchant Onboarding and Profile Management",
+      "originating_information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+      "originating_information_requirement": "Merchant Operational Profile",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-023",
+      "name": "Real-Time Inventory Synchronization",
+      "originating_information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+      "originating_information_requirement": "Merchant Operational Profile",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-024",
+      "name": "Dynamic Fulfillment Node Assignment",
+      "originating_information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+      "originating_information_requirement": "Merchant Operational Profile",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-025",
+      "name": "Automated Financial Settlement Calculation",
+      "originating_information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+      "originating_information_requirement": "Merchant Operational Profile",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-026",
+      "name": "Operational Feasibility Validation",
+      "originating_information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+      "originating_information_requirement": "Merchant Operational Profile",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-027",
+      "name": "Service Capability and Category Management",
+      "originating_information_requirement_record_id": "rec_614da3ad1dea66b210f91b185e77c27653ae6b4624a7ae4b99bd34969107fce4",
+      "originating_information_requirement": "Merchant Operational Profile",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-028",
+      "name": "BR-01",
+      "originating_information_requirement_record_id": "rec_829c28975c8ca3a223d9c63c220c495f604a897171b2baabfd044f528ae87025",
+      "originating_information_requirement": "Proof of Delivery (POD) Evidence",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-029",
+      "name": "BR-02",
+      "originating_information_requirement_record_id": "rec_829c28975c8ca3a223d9c63c220c495f604a897171b2baabfd044f528ae87025",
+      "originating_information_requirement": "Proof of Delivery (POD) Evidence",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-030",
+      "name": "BR-03",
+      "originating_information_requirement_record_id": "rec_829c28975c8ca3a223d9c63c220c495f604a897171b2baabfd044f528ae87025",
+      "originating_information_requirement": "Proof of Delivery (POD) Evidence",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-031",
+      "name": "BR-04",
+      "originating_information_requirement_record_id": "rec_829c28975c8ca3a223d9c63c220c495f604a897171b2baabfd044f528ae87025",
+      "originating_information_requirement": "Proof of Delivery (POD) Evidence",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-032",
+      "name": "BR-05",
+      "originating_information_requirement_record_id": "rec_829c28975c8ca3a223d9c63c220c495f604a897171b2baabfd044f528ae87025",
+      "originating_information_requirement": "Proof of Delivery (POD) Evidence",
+      "requirement_basis": "PROPOSED_REQUIREMENT"
+    },
+    {
+      "business_requirement_id": "BR-033",
+      "name": "BR-01",
+      "originating_information_requirement_record_id": "rec_ba0a43926b3476832d257168f1fa1214586c96dce1a027d4f52a58c164aa7516",
+      "originating_information_requirement": "Physical Fulfillment Execution Record",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-034",
+      "name": "BR-02",
+      "originating_information_requirement_record_id": "rec_ba0a43926b3476832d257168f1fa1214586c96dce1a027d4f52a58c164aa7516",
+      "originating_information_requirement": "Physical Fulfillment Execution Record",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-035",
+      "name": "BR-03",
+      "originating_information_requirement_record_id": "rec_ba0a43926b3476832d257168f1fa1214586c96dce1a027d4f52a58c164aa7516",
+      "originating_information_requirement": "Physical Fulfillment Execution Record",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-036",
+      "name": "BR-04",
+      "originating_information_requirement_record_id": "rec_ba0a43926b3476832d257168f1fa1214586c96dce1a027d4f52a58c164aa7516",
+      "originating_information_requirement": "Physical Fulfillment Execution Record",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-037",
+      "name": "Real-Time Inventory Synchronization Integrity",
+      "originating_information_requirement_record_id": "rec_c851895a7daaeff2f0fa0656b2ed9c84cc739fada301e937ff312fda35f2d387",
+      "originating_information_requirement": "Merchant Inventory Sync Status",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-038",
+      "name": "Merchant Connection Reliability Monitoring",
+      "originating_information_requirement_record_id": "rec_c851895a7daaeff2f0fa0656b2ed9c84cc739fada301e937ff312fda35f2d387",
+      "originating_information_requirement": "Merchant Inventory Sync Status",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-039",
+      "name": "Automated Overselling Risk Mitigation",
+      "originating_information_requirement_record_id": "rec_c851895a7daaeff2f0fa0656b2ed9c84cc739fada301e937ff312fda35f2d387",
+      "originating_information_requirement": "Merchant Inventory Sync Status",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-040",
+      "name": "Merchant Compliance and Data Freshness Assurance",
+      "originating_information_requirement_record_id": "rec_c851895a7daaeff2f0fa0656b2ed9c84cc739fada301e937ff312fda35f2d387",
+      "originating_information_requirement": "Merchant Inventory Sync Status",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-041",
+      "name": "BR-001: Verify Delivery Success and SLA Compliance",
+      "originating_information_requirement_record_id": "rec_d7f59b5f913ecb37b347fcae5ffce900e8a3f154cacba9663282cef7d9cf6cb6",
+      "originating_information_requirement": "Last-Mile Delivery Execution Record",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-042",
+      "name": "BR-002: Authorize Financial Settlement and Revenue Recognition",
+      "originating_information_requirement_record_id": "rec_d7f59b5f913ecb37b347fcae5ffce900e8a3f154cacba9663282cef7d9cf6cb6",
+      "originating_information_requirement": "Last-Mile Delivery Execution Record",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-043",
+      "name": "BR-003: Validate Proof of Delivery (POD) Evidence Integrity",
+      "originating_information_requirement_record_id": "rec_d7f59b5f913ecb37b347fcae5ffce900e8a3f154cacba9663282cef7d9cf6cb6",
+      "originating_information_requirement": "Last-Mile Delivery Execution Record",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-044",
+      "name": "BR-004: Manage Delivery Exceptions and Dispute Resolution",
+      "originating_information_requirement_record_id": "rec_d7f59b5f913ecb37b347fcae5ffce900e8a3f154cacba9663282cef7d9cf6cb6",
+      "originating_information_requirement": "Last-Mile Delivery Execution Record",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-045",
+      "name": "BR-005: Ensure Courier Identity and Route Verification",
+      "originating_information_requirement_record_id": "rec_d7f59b5f913ecb37b347fcae5ffce900e8a3f154cacba9663282cef7d9cf6cb6",
+      "originating_information_requirement": "Last-Mile Delivery Execution Record",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-046",
+      "name": "Customer Consent and Privacy Compliance Management",
+      "originating_information_requirement_record_id": "rec_d8d5251c9f19b301fa20cafa2059b7871d0aefc8dcd12ff1f229a4bae15e49e6",
+      "originating_information_requirement": "Customer Preference and Behavioral Data",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-047",
+      "name": "Dynamic Inventory Pre-positioning Strategy",
+      "originating_information_requirement_record_id": "rec_d8d5251c9f19b301fa20cafa2059b7871d0aefc8dcd12ff1f229a4bae15e49e6",
+      "originating_information_requirement": "Customer Preference and Behavioral Data",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-048",
+      "name": "Personalized Marketing and Promotion Optimization",
+      "originating_information_requirement_record_id": "rec_d8d5251c9f19b301fa20cafa2059b7871d0aefc8dcd12ff1f229a4bae15e49e6",
+      "originating_information_requirement": "Customer Preference and Behavioral Data",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-049",
+      "name": "Enhanced Customer Experience and Decision Support",
+      "originating_information_requirement_record_id": "rec_d8d5251c9f19b301fa20cafa2059b7871d0aefc8dcd12ff1f229a4bae15e49e6",
+      "originating_information_requirement": "Customer Preference and Behavioral Data",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-050",
+      "name": "Data Integrity and Validation Governance",
+      "originating_information_requirement_record_id": "rec_d8d5251c9f19b301fa20cafa2059b7871d0aefc8dcd12ff1f229a4bae15e49e6",
+      "originating_information_requirement": "Customer Preference and Behavioral Data",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-051",
+      "name": "BR-01",
+      "originating_information_requirement_record_id": "rec_f22d6b02192473eb71470277cc932771f139c40c1c7b3b383910df6debd4400b",
+      "originating_information_requirement": "Customer Demand Specification",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-052",
+      "name": "BR-02",
+      "originating_information_requirement_record_id": "rec_f22d6b02192473eb71470277cc932771f139c40c1c7b3b383910df6debd4400b",
+      "originating_information_requirement": "Customer Demand Specification",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-053",
+      "name": "BR-03",
+      "originating_information_requirement_record_id": "rec_f22d6b02192473eb71470277cc932771f139c40c1c7b3b383910df6debd4400b",
+      "originating_information_requirement": "Customer Demand Specification",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-054",
+      "name": "BR-04",
+      "originating_information_requirement_record_id": "rec_f22d6b02192473eb71470277cc932771f139c40c1c7b3b383910df6debd4400b",
+      "originating_information_requirement": "Customer Demand Specification",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-055",
+      "name": "BR-05",
+      "originating_information_requirement_record_id": "rec_f22d6b02192473eb71470277cc932771f139c40c1c7b3b383910df6debd4400b",
+      "originating_information_requirement": "Customer Demand Specification",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-056",
+      "name": "Dynamic Agent Assignment Capability",
+      "originating_information_requirement_record_id": "rec_f6355dc31d363fce310a732ca7e35d3e20c4db3cf26b740c82e37985f0080964",
+      "originating_information_requirement": "Agent Resource State and Location",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-057",
+      "name": "Real-Time Fleet Visibility and Monitoring",
+      "originating_information_requirement_record_id": "rec_f6355dc31d363fce310a732ca7e35d3e20c4db3cf26b740c82e37985f0080964",
+      "originating_information_requirement": "Agent Resource State and Location",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-058",
+      "name": "Agent Capacity Management and Load Balancing",
+      "originating_information_requirement_record_id": "rec_f6355dc31d363fce310a732ca7e35d3e20c4db3cf26b740c82e37985f0080964",
+      "originating_information_requirement": "Agent Resource State and Location",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-059",
+      "name": "Compliance and Qualification Verification",
+      "originating_information_requirement_record_id": "rec_f6355dc31d363fce310a732ca7e35d3e20c4db3cf26b740c82e37985f0080964",
+      "originating_information_requirement": "Agent Resource State and Location",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-060",
+      "name": "Real-Time Inventory and Resource Synchronization",
+      "originating_information_requirement_record_id": "rec_f6355dc31d363fce310a732ca7e35d3e20c4db3cf26b740c82e37985f0080964",
+      "originating_information_requirement": "Agent Resource State and Location",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-061",
+      "name": "Dispute Resolution Workflow Management",
+      "originating_information_requirement_record_id": "rec_f824ed0622af04f89b5c3bb14f35d866d6f762903975684b3134c3236c9db5a7",
+      "originating_information_requirement": "Exception and Dispute Context",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-062",
+      "name": "Evidence Collection and Validation",
+      "originating_information_requirement_record_id": "rec_f824ed0622af04f89b5c3bb14f35d866d6f762903975684b3134c3236c9db5a7",
+      "originating_information_requirement": "Exception and Dispute Context",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-063",
+      "name": "Liability Assignment and Financial Settlement",
+      "originating_information_requirement_record_id": "rec_f824ed0622af04f89b5c3bb14f35d866d6f762903975684b3134c3236c9db5a7",
+      "originating_information_requirement": "Exception and Dispute Context",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-064",
+      "name": "Systemic Issue Identification and Reporting",
+      "originating_information_requirement_record_id": "rec_f824ed0622af04f89b5c3bb14f35d866d6f762903975684b3134c3236c9db5a7",
+      "originating_information_requirement": "Exception and Dispute Context",
+      "requirement_basis": "LOGICAL_DEDUCTION"
+    },
+    {
+      "business_requirement_id": "BR-065",
+      "name": "Immutable Financial Audit Trail",
+      "originating_information_requirement_record_id": "rec_ff88ef37be9fd5952e503ec94f5bce318e1d2f61da96ca6541dd8541cbe87e77",
+      "originating_information_requirement": "Financial Transaction Ledger",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-066",
+      "name": "Dynamic Commission and Fee Calculation",
+      "originating_information_requirement_record_id": "rec_ff88ef37be9fd5952e503ec94f5bce318e1d2f61da96ca6541dd8541cbe87e77",
+      "originating_information_requirement": "Financial Transaction Ledger",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-067",
+      "name": "Conditional Settlement Triggering",
+      "originating_information_requirement_record_id": "rec_ff88ef37be9fd5952e503ec94f5bce318e1d2f61da96ca6541dd8541cbe87e77",
+      "originating_information_requirement": "Financial Transaction Ledger",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-068",
+      "name": "Multi-Party Financial Visibility",
+      "originating_information_requirement_record_id": "rec_ff88ef37be9fd5952e503ec94f5bce318e1d2f61da96ca6541dd8541cbe87e77",
+      "originating_information_requirement": "Financial Transaction Ledger",
+      "requirement_basis": "DOCUMENTED_FACT"
+    },
+    {
+      "business_requirement_id": "BR-069",
+      "name": "Refund and Dispute Resolution Support",
+      "originating_information_requirement_record_id": "rec_ff88ef37be9fd5952e503ec94f5bce318e1d2f61da96ca6541dd8541cbe87e77",
+      "originating_information_requirement": "Financial Transaction Ledger",
+      "requirement_basis": "DOCUMENTED_FACT"
+    }
+  ]
+}

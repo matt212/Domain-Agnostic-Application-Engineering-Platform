@@ -18,7 +18,7 @@
 
 const path = require('path');
 const fs = require('fs');
-const C = require('./8.5.0.DiagramCommon.js');
+const C = require('../8.5.0.DiagramCommon.js');
 
 const OUTPUT_DIR = process.env.DIAGRAM_OUTPUT_DIR ||
     path.join(process.cwd(), 'app/utils/appflowgeneratorAI/aiOutput/diagrams/deterministic');

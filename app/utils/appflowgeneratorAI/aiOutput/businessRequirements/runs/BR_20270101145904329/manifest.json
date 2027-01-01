@@ -3,7 +3,7 @@
   "run_timestamp": "20270101145904329",
   "model": "unsloth/Qwen3.5-9B-GGUF:Q4_K_M",
   "created_at": "2027-01-01T09:29:04.329Z",
-  "updated_at": "2027-01-01T12:01:14.800Z",
+  "updated_at": "2027-01-01T12:49:46.182Z",
   "run_directory": "/Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/aiOutput/businessRequirements/runs/BR_20270101145904329",
   "context_file": "/Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/aiOutput/businessRequirements/runs/BR_20270101145904329/context.json",
   "information_requirements_directory": "/Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/aiOutput/businessRequirements/runs/BR_20270101145904329/information_requirements",
@@ -11,16 +11,40 @@
   "statistics": {
     "information_requirements": 15
   },
-  "status": "LOADED",
+  "status": "MERGED_WITH_ERRORS",
   "generation_progress": {
     "selected": 15,
-    "completed": 10,
+    "completed": 14,
     "skipped": 0,
     "failed": 1,
-    "last_processed_record_id": "rec_d8d5251c9f19b301fa20cafa2059b7871d0aefc8dcd12ff1f229a4bae15e49e6",
-    "updated_at": "2027-01-01T12:01:14.800Z"
+    "last_processed_record_id": "rec_ff88ef37be9fd5952e503ec94f5bce318e1d2f61da96ca6541dd8541cbe87e77",
+    "updated_at": "2027-01-01T12:49:46.112Z"
   },
-  "generation_summary": null,
-  "merge_summary": null,
-  "failures": []
+  "generation_summary": {
+    "selected": 15,
+    "completed": 14,
+    "skipped": 0,
+    "failed": 1,
+    "failures": [
+      {
+        "record_id": "rec_4dd69708d66f737d2e47c7f064062b50b1810235ff68702628d9ccdaae039835",
+        "error": "No complete JSON object containing information_requirement_traceability and business_requirements was found.",
+        "failed_at": "2027-01-01T10:55:33.060Z"
+      }
+    ]
+  },
+  "merge_summary": {
+    "processed_information_requirements": 14,
+    "generated_business_requirements": 69,
+    "merged_at": "2027-01-01T12:49:46.182Z"
+  },
+  "failures": [
+    {
+      "record_id": "rec_4dd69708d66f737d2e47c7f064062b50b1810235ff68702628d9ccdaae039835",
+      "error": "No complete JSON object containing information_requirement_traceability and business_requirements was found.",
+      "failed_at": "2027-01-01T10:55:33.060Z"
+    }
+  ],
+  "final_file": "/Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/aiOutput/businessRequirements/runs/BR_20270101145904329/final/business_requirements.json",
+  "traceability_file": "/Users/apple/Documents/Projects/fastify/Nodejs_Postgresql_VanillaJS_Fastify/app/utils/appflowgeneratorAI/aiOutput/businessRequirements/runs/BR_20270101145904329/final/business_requirements_traceability.json"
 }
